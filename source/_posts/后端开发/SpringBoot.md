@@ -4538,7 +4538,7 @@ public class AuthorizeController {
 3. �? **Controller** 类上添加 `@Validated` 注解
 
 ```java
-@Validated //Controller�?
+@Validated //Controller或方法的形参�?
 @Pattern(regexp = "^\\S{4,16}$", message = "用户名格式不正确") String username //方法参数�?
 ```
 
@@ -4552,6 +4552,45 @@ e.printStackTrace();
 return Result.error(StringUtils.hasLength(e.getMessage())?e.getMessage():"操作失败")�?
 ```
 
+==实体参数校验==
+�?要在**实体类的属�?�上添加校验规则**，然后在**方法的形参前添加** `@Validated` 注解�?
+```java
+// 实体类的属�?�添加校验规�?
+@Pattern(regexp = "^\\S{4,16}$", message = "用户名格式不正确")  
+private String username;
+@Email  
+@NotEmpty  
+private String email;
+// 方法形参添加校验注解
+@PutMapping("/update")  
+public Result update(@Validated @RequestBody User user) {  
+    userService.update(user);  
+    // 返回用户信息  
+    return Result.success();  
+}
+```
+
+`jakarta.validation.constraints` 包中的常用校验注解如下表�?示：
+
+| 注解         | 解释                                                 |      |
+| ------------ | ---------------------------------------------------- | ---- |
+| @AssertTrue  | 被注解的元素必须为true                               |      |
+| @AssertFalse | 被注解的元素必须为false                              |      |
+| @DecimalMax  | 被注解的元素必须小于或等于指定的�?大�??               |      |
+| @DecimalMin  | 被注解的元素必须大于或等于指定的�?小�??               |      |
+| @Digits      | 被注解的元素必须是数字，并且限制整数和小数部分的位数 |      |
+| @Future      | 被注解的元素必须是将来的日期                         |      |
+| @Max         | 被注解的元素必须小于或等于指定的�?大�??               |      |
+| @Min         | 被注解的元素必须大于或等于指定的�?小�??               |      |
+| @NotNull     | 被注解的元素不能为null                               |      |
+| @Null        | 被注解的元素必须为null                               |      |
+| @Pattern     | 被注解的元素必须符合指定正则表达�?                   |      |
+| @Size        | 被注解的元素必须在指定范围内                         | <br> |
+| @NotEmpty    | 被注解的元素非null，且非空                           |      |
+| @Email       | 被注解的元素必须是邮箱格�?                                                     |      |
+
+
+
 - **登录认证**
 采用 JWT 认证方式控制认证，登录后会返回给用户�?�? jwt 令牌，令牌就是一段字符串�?
 1. 承载业务数据，减少后续请求查询数据库的次数�??
@@ -4560,17 +4599,19 @@ return Result.error(StringUtils.hasLength(e.getMessage())?e.getMessage():"操作
 JWT（JSON Web Token�?
 https://jwt.io/
 1. 定义了一种简洁的、自包含的格式，用于通信双方�? jso 数据格式安全的传输信息�??
-2. 组成�?
-🥇第一部分�?**Header**(�?)，记�?*令牌类型、签名算�?*等�?�例如：{"alg":"HS256","type":"JWT")
-🥈第二部分�?**Payload**(有效载荷)，携带一�? *自定义信息�?�默认信息（不包括密码等私密数据�?* 等�?�例如：`{"id":"1","username":"Tom"}`
-🥉第三部分�?**Signature**(签名)，防�? Token 被篡改�?�确保安全�?��?�将 *header、payload,并加入指定秘钥，通过指定签名算法计算而来*�?
+1. 组成�?  
+    🥇第一部分�?**Header**(�?)，记录_令牌类型、签名算法_等�?�例如：{“alg�?:”HS256�?,”type�?:”JWT�?)  
+    🥈第二部分�?**Payload**(有效载荷)，携带一�? _自定义信息�?�默认信息（不包括密码等私密数据）_ 等�?�例如：`{"id":"1","username":"Tom"}`  
+    🥉第三部分�?**Signature**(签名)，防�? Token 被篡改�?�确保安全�?��?�将 _header、payload,并加入指定秘钥，通过指定签名算法计算而来_�?
 
-![](https://qnpicmap.fcsluck.top/pics/202312260031612.png)
+[![](https://qnpicmap.fcsluck.top/pics/202312260031612.png)](https://qnpicmap.fcsluck.top/pics/202312260031612.png)
 
 载荷采用 `Base64` 编码，便于传输数据，中文 json 数据不支持直接传输�??
+
 > `Base64`：是�?�?==基于 64 个可打印字符(A-Za-z0-9+)来表示二进制数据==的编码方式�??
 
-采用 java-jwt 或�?? hutool 都可以：
+采用` java-jwt `或�?�` hutool `都可以：
+
 ```xml
 java-jwt：最基础的jwt�?
 <dependency>
@@ -4590,8 +4631,9 @@ hutool-jwt：高度封装的jwt�?
     <artifactId>hutool-jwt</artifactId>
     <version>5.8.16</version>
 </dependency>
-```
 
+```
+ 
 - **编写 Jwt 工具类，实现 token 生成、验证等方法**
 
 1. JWT 校验时使用的签名秘钥，必须和生成 WT 令牌时使用的秘钥是配套的�?
@@ -4671,6 +4713,123 @@ hutool-jwt：高度封装的jwt�?
 
 
 
+## 细节要点
+
+1. 在用户实体上的密码字段添�? `@JsonIgnore` 设置密码在序列化转换�? json 字符串时忽略，从而在 json 字符串结果在不包含密码来保证信息安全�?
+```java
+@Pattern(regexp = "^\\S{4,16}$")  
+@JsonIgnore  
+private String password;
+```
+2. 在实体的日期相关属�?�上�?般可以添�? `@JsonFormat`对序列化的json字符串格式进行设置，对日期一般设置以下格式：
+```java
+@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+```
+3. **分组校验**：对同一个实体类被复用于不同的业务作为参数时分组采用不同的校验规则，以隔离校验条件实现不同业务�?�辑�?
+>    **未指定分组的校验项默认属�? `Default` 分组，并且分组可以继承，子类可以继承父类�?有校验项**�?
+```java
+@Data
+@Builder
+public class Category extends BaseEntity {
+    /**
+     * 主键ID
+     */
+    @NotNull(message = "主键ID不能为空", groups = {Edit.class})
+    private Integer id;
+    /**
+     * 分类名称
+     */
+    @NotEmpty(message = "分类名称不能为空", groups = {Add.class, Edit.class})
+    @Length(min = 2, max = 10, groups = {Add.class, Edit.class})
+    private String categoryName;
+    /**
+     * 分类别名
+     */
+    @NotEmpty(message = "分类别名不能为空", groups = {Add.class, Edit.class})
+    @Length(min = 1, max = 10, groups = {Add.class, Edit.class})
+    private String categoryAlias;
+
+    /**
+     * 新增分组
+     */
+    public interface Add {
+    }
+
+    /**
+     * 修改分组
+     */
+    public interface Edit {
+    }
+}  
+```
+==controller�?==�?
+```java
+@PostMapping("/add")
+    public Result<?> add(@Validated(Category.Add.class) @RequestBody Category category) {
+        categoryService.add(category);
+        return Result.success();
+    }
+@PutMapping("/update")
+    public Result<?> edit(@Validated(Category.Edit.class) @RequestBody Category category) {
+        categoryService.edit(category);
+        return Result.success();
+    }
+```
+
+4. 自定义校验，已有的Valid校验不满足需求时可以自定义校验注解进行定制化校验，自定义校验�?要包括以下几点：
+   
+
+5. 在配置文件中**�?启数据库下划线命名字段到驼峰命名变量的自动转�?**，否则无法接收到数据库字段信息，数据库字段名通过下划线连接，�? java 程序中变量名遵循驼峰原则，因此两者需要进行转换�??
+```yml
+# mybatis配置  
+mybatis:  
+  configuration:  
+    #  �?启驼峰命名与下划线命名的自动转换  
+    map-underscore-to-camel-case: true  
+    # 日志实现类，�?启后�?有数据库操作都会在控制台打印出sql语句
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   
+```
+
+4. **springboot 每个 web 请求都是�?个线�?**，spring boot web 层基�? servlet，servlet 的每�? request 是一个线程，因此用户每次请求都会从线程池中获取一个线程，从�?�隔离不同请求�??
+
+5. ThreadLocal，提供线程局部变量，每次设置新键值都是独立的，不会修改原来的键�?�，==常用于存储登录用户的信息==�?
+	- 用来存取数据：`set()/get()`�?*减少参数传�??*
+	- 使用 ThreadLocal 存储的数据，*线程安全，同�?线程参数共享，不同线程参数隔离�??*
+	- 用完记得调用`remove`方法释放数据�?*否则会�?�成内存泄漏*�?
+
+![](https://qnpicmap.fcsluck.top/pics/202312281217348.png)
+
+> 每个请求都隔离在各自的线程中，因�? userId 的存取都是线程安全的获取到各自正确的值�??
+
+```java
+@SuppressWarnings("all")  
+public class ThreadLocalUtil {  
+    //提供ThreadLocal对象,  
+    private static final ThreadLocal THREAD_LOCAL = new ThreadLocal();  
+  
+    //根据键获取�??  
+    public static <T> T get() {  
+        return (T) THREAD_LOCAL.get();  
+    }  
+  
+    //存储键�?�对  
+    public static void set(Object value) {  
+        THREAD_LOCAL.set(value);  
+    }  
+  
+  
+    //清除ThreadLocal 防止内存泄漏  
+    public static void remove() {  
+        THREAD_LOCAL.remove();  
+    }  
+}
+// 存取用户信息：拦截器中请求处理前存储用户数据，请求中获取数据，请求完成释放数据�??
+ThreadLocalUtil.set(userInfo);
+JSONObject userJsonObj = ThreadLocalUtil.get();
+ThreadLocalUtil.remove();
+```
+
+6. 
 
 
 
@@ -4678,12 +4837,7 @@ hutool-jwt：高度封装的jwt�?
 
 
 
-
-
-
-
-
-
+---
 # 常用第三方库
 
 
