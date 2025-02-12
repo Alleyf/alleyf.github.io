@@ -437641,17 +437641,17 @@ var FilePath = class {
   }
   getPluginDirectory(vault) {
     const fileSystem = vault.adapter;
-    const path = (0, import_obsidian.normalizePath)(`${fileSystem.getBasePath()}/${vault.configDir}/plugins/marp-slides`) + "/";
+    const path = `${fileSystem.getBasePath()}/${(0, import_obsidian.normalizePath)(vault.configDir)}/plugins/marp-slides/`;
     return path;
   }
   getLibDirectory(vault) {
     const pluginDirectory = this.getPluginDirectory(vault);
-    const path = (0, import_obsidian.normalizePath)(`${pluginDirectory}lib3`) + "/";
+    const path = `${pluginDirectory}lib3/`;
     return path;
   }
   getMarpEngine(vault) {
     const libDirectory = this.getLibDirectory(vault);
-    const path = (0, import_obsidian.normalizePath)(`${libDirectory}/marp.config.js`);
+    const path = `${libDirectory}marp.config.js`;
     return path;
   }
 };
@@ -438810,3 +438810,5 @@ strip-bom-string/index.js:
    * Released under the MIT License.
    *)
 */
+
+/* nosourcemap */
