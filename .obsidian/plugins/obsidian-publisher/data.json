@@ -16,7 +16,65 @@
       "authenticated": false
     }
   },
-  "publishHistory": [],
+  "publishHistory": [
+    {
+      "id": "1767804426188",
+      "noteId": "source/_posts/中间件和工具/未命名.md",
+      "notePath": "source/_posts/中间件和工具/未命名.md",
+      "noteTitle": "未命名",
+      "platforms": [
+        "weixin"
+      ],
+      "timestamp": 1767804426188,
+      "results": {
+        "weixin": {
+          "success": true,
+          "postId": "100000410",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000410&***REMOVED***&lang=zh_CN",
+          "message": "草稿已保存，请在微信公众号后台手动发布",
+          "timestamp": 1767804426188
+        }
+      }
+    },
+    {
+      "id": "1767804384072",
+      "noteId": "source/_posts/中间件和工具/未命名.md",
+      "notePath": "source/_posts/中间件和工具/未命名.md",
+      "noteTitle": "未命名",
+      "platforms": [
+        "weixin"
+      ],
+      "timestamp": 1767804384072,
+      "results": {
+        "weixin": {
+          "success": true,
+          "postId": "100000409",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000409&***REMOVED***&lang=zh_CN",
+          "message": "草稿已保存，请在微信公众号后台手动发布",
+          "timestamp": 1767804384072
+        }
+      }
+    },
+    {
+      "id": "1767789316177",
+      "noteId": "source/_posts/中间件和工具/小林coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站.md",
+      "notePath": "source/_posts/中间件和工具/小林coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站.md",
+      "noteTitle": "🎉 小林 coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站 🚀",
+      "platforms": [
+        "weixin"
+      ],
+      "timestamp": 1767789316177,
+      "results": {
+        "weixin": {
+          "success": true,
+          "postId": "100000400",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000400&***REMOVED***&lang=zh_CN",
+          "message": "草稿已保存，请在微信公众号后台手动发布",
+          "timestamp": 1767789316176
+        }
+      }
+    }
+  ],
   "defaultPlatforms": [
     "weixin"
   ],
