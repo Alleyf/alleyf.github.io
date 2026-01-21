@@ -22,20 +22,7 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [
-    {
-      "filepath": "conflict-files-obsidian-git.md",
-      "timestamp": 1768988556594
-    },
-    {
-      "filepath": "source/_posts/科研学习/调研报告/AI热点技术趋势.md",
-      "timestamp": 1768987441394
-    },
-    {
-      "filepath": "source/_posts/运维开发/运维排忧解难.md",
-      "timestamp": 1768987422740
-    }
-  ],
+  "recentFilesStore": [],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
