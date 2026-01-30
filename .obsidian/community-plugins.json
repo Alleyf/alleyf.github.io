@@ -32,5 +32,7 @@
   "templater-obsidian",
   "floating-toc",
   "duplicate-line",
-  "obsidian-publisher"
+  "obsidian-publisher",
+  "node-auto-resize",
+  "advanced-canvas"
 ]

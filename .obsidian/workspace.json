@@ -8,37 +8,23 @@
         "type": "tabs",
         "children": [
           {
-            "id": "be67d389e0ab8f8c",
+            "id": "abbdd73537c33d6b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "source/_posts/运维开发/运维排忧解难.md",
-                "mode": "preview",
-                "source": true,
-                "backlinks": false
+                "file": "canvas/滑动窗口5道题.canvas",
+                "viewState": {
+                  "x": 478.3633810320769,
+                  "y": 1804.292750782323,
+                  "zoom": -1.6666666666666665
+                }
               },
-              "icon": "lucide-file",
-              "title": "运维排忧解难"
-            }
-          },
-          {
-            "id": "c0639cb71d5ef7e6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/科研学习/调研报告/AI热点技术趋势.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "AI热点技术趋势"
+              "icon": "lucide-layout-dashboard",
+              "title": "滑动窗口5道题"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -57,13 +43,30 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/科研学习/调研报告/AI热点技术趋势.md",
+                "file": "canvas/滑动窗口5道题.canvas",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "AI热点技术趋势 的大纲"
+              "title": "滑动窗口5道题 的大纲"
+            }
+          },
+          {
+            "id": "b1b2e25567892e16",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           }
         ]
@@ -143,6 +146,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-publisher:发布文章": false,
       "bases:新建数据库": false,
       "templater-obsidian:Templater": false,
       "markdown-importer:打开 Markdown 格式转换器": false,
@@ -159,17 +163,38 @@
       "obsidian42-brat:BRAT": false,
       "note-publish:笔记预览": false,
       "marp-slides:Show Slide Preview": false,
-      "infio-copilot:打开 Infio Copilot": false
+      "infio-copilot:打开 Infio Copilot": false,
+      "canvas:新建白板": false
     }
   },
-  "active": "3d08a715f28b0d85",
+  "active": "abbdd73537c33d6b",
   "lastOpenFiles": [
-    "conflict-files-obsidian-git.md",
+    "canvas/金字塔原理.canvas",
+    "canvas/滑动窗口5道题.canvas",
+    "canvas/Java双链表特性.canvas",
     "README.md",
+    "source/_posts/中间件和工具/未命名.md",
+    "canvas/review plans.canvas",
+    "canvas/AI学习思路.canvas",
     "source/_posts/科研学习/调研报告/AI热点技术趋势.md",
+    "opencode.json",
+    "obsidian-skills-temp/skills/obsidian-markdown/SKILL.md",
+    "obsidian-skills-temp/skills/json-canvas/SKILL.md",
+    "obsidian-skills-temp/skills/obsidian-bases/SKILL.md",
+    "obsidian-skills-temp/skills/obsidian-markdown",
+    "obsidian-skills-temp/skills/json-canvas",
+    "obsidian-skills-temp/skills/obsidian-bases",
+    "obsidian-skills-temp/skills",
+    "obsidian-skills-temp",
+    "source/_posts/运维开发/运维排忧解难.md",
+    "source/about/index.md",
+    "public/2022/11/sedeM2uRd",
+    "source/_posts/科研学习/会议讨论/sedlZmqVb",
+    "source/_posts/后端开发/sedTV5ppx",
+    "node_modules/prismjs/sedUcP0Dl",
+    "conflict-files-obsidian-git.md",
     "source/_posts/中间件和工具/小林coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站.md",
     "diary/2026-01-21.md",
-    "source/_posts/运维开发/运维排忧解难.md",
     "未命名.md",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_posts/运维开发/GPU使用指南.md",
@@ -177,7 +202,6 @@
     "source/_posts/运维开发/运维问题记录.md",
     "source/_posts/运维开发/Kubernetes入门.md",
     "source/_posts/竞赛挑战/基于Qwen2.5-VL-3B的电路图问答模型构建方案.md",
-    "source/_posts/竞赛挑战",
     "source/_posts/科研学习/研究思考-毕业/基于 LLM 的时序知识图谱推理与可解释性增强研究.md",
     "source/_posts/科研学习/论文总结/《MetaTKG：让“时间知识图谱”秒变“元学习小机灵”》  ——一篇能让研一萌新看懂 EMNLP’22 最佳“穿越”外挂的脱口秀.md",
     "source/_posts/科研学习/研究思考-毕业/未命名.md",
@@ -185,21 +209,6 @@
     "source/_posts/科研学习/论文总结/Temporal Knowledge Graph Completion A Survey.md",
     "source/_posts/科研学习/论文总结/A Survey on Temporal Knowledge Graph Representation Learning and Applications.md",
     "source/_posts/科研学习/论文总结/zrLLM：当大模型化身时空侦探——零样本关系预测破案实录.md",
-    "source/_posts/科研学习/论文总结/​《历史链推理：让LLM像侦探一样破解时序知识图谱！高阶信息+分步推理=预测开挂》.md",
-    "source/_posts/科研学习/研究思考-毕业/研究思路.md",
-    "source/_posts/科研学习/研究思考-毕业/选题预选方案.md",
-    "source/_posts/科研学习/论文总结/让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单​.md",
-    "source/_posts/科研学习/研究思考-毕业/基于大语言模型的时序知识图谱推理研究.md",
-    "source/_posts/科研学习/论文总结/《时序图谱遇上大模型 TGL-LLM如何用 时空双修 突破预测瓶颈》.md",
-    "基于 LLM 的少样本时序知识图谱推理与可解释性增强研究.html",
-    "source/_posts/科研学习/论文总结/sed1XcmBT",
-    "基于大语言模型的少样本时间知识图谱推理与可解释性增强研究.html",
-    "_infio_prompts",
-    "学术汇报模板.html",
-    "基于大语言模型的时序知识图谱推理研究.html",
-    "themes/fluid/source/css/_pages/_base/_widget/qrcode.styl",
-    "themes/fluid/source/css/_pages/_base/_widget/toc.styl",
-    "themes/fluid/source/css/_pages/_base/_widget/search.styl",
     "source/gallery/images/桌面壁纸/sunset.png",
     "source/gallery/images/桌面壁纸/fire.jpg",
     "source/gallery/images/徒步旅行/FCS00907.jpeg",
@@ -211,8 +220,6 @@
     "source/gallery/images/朋友挚交/FCS01676.jpeg",
     "source/gallery/images/徒步旅行/FCS01646.jpeg",
     "source/_posts/英语学习/EnglishWords.canvas",
-    "source/_posts/英语学习/PaperWords.canvas",
-    "canvas/review plans.canvas",
-    "canvas/AI学习思路.canvas"
+    "source/_posts/英语学习/PaperWords.canvas"
   ]
 }

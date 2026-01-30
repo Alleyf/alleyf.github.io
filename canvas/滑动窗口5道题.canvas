@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"root","type":"text","text":"# 🪟 滑动窗口算法\n## Sliding Window\n\n\n**双指针技巧 · 子串问题利器**\n\n`O(N)`时间 · `O(K)`空间","x":500,"y":50,"width":306,"height":256,"color":"1"},
+		{"id":"problem3","type":"text","text":"## 3️⃣ 无重复字符最长子串\n**Medium · 高频**\n\n**题目：**\n不含重复字符的最长子串\n\n**关键：**\n• 不需要need map\n• window.get(c) > 1时收缩\n• 记录最大长度\n\n**优化：**\n用数组代替HashMap\n\n**代码要点：**\n```java\nwhile (window.get(c) > 1) {\n    window.put(d, window.get(d)-1);\n    left++;\n}\n```\n\n**难度：** ⭐⭐","x":920,"y":800,"width":360,"height":400,"color":"6"},
+		{"id":"problem4","type":"text","text":"## 4️⃣ 最长重复字符替换\n**Medium · 变形题**\n\n**题目：**\n替换k个字符后的最长重复子串\n\n**关键：**\n• maxCount记录窗口内最多字符\n• 窗口大小 - maxCount = 需替换数\n• 需替换数 > k 时收缩\n\n**代码要点：**\n```java\nwhile (right-left+1 - maxCount > k) {\n    count[s.charAt(left)-'A']--;\n    left++;\n}\n```\n\n**难度：** ⭐⭐⭐⭐","x":320,"y":1250,"width":360,"height":400,"color":"4"},
+		{"id":"problem5","type":"text","text":"## 5️⃣ K个不同字符最长子串\n**Medium · 变形题**\n\n**题目：**\n最多包含k个不同字符的最长子串\n\n**关键：**\n• 控制window.size()\n• size > k时收缩\n• HashMap记录频次\n\n**代码要点：**\n```java\nwhile (window.size() > k) {\n    window.put(d, window.get(d)-1);\n    if (window.get(d) == 0)\n        window.remove(d);\n    left++;\n}\n```\n\n**难度：** ⭐⭐⭐","x":720,"y":1250,"width":360,"height":400,"color":"5"},
+		{"id":"schedule","type":"text","text":"## 📅 5天刷题计划\n\n| 天数 | 题目 | 目标 |\n|------|------|------|\n| **Day 1** | 第3题 | 最简单，熟悉模板 |\n| **Day 2** | 第2题 | 固定窗口大小 |\n| **Day 3** | 第5题 | 控制不同字符数 |\n| **Day 4** | 第4题 | 理解替换逻辑 |\n| **Day 5** | 第1题 | 综合模板题 |\n\n**复习策略：**\n• 第1天：背模板 → 默写第3题\n• 第3天：对比第2题和第5题差异\n• 第5天：限时25分钟完成第1题\n\n**面试口述：**\n\"这题用滑动窗口，维护[left,right)区间，right扩大window，满足条件时left收缩，HashMap记录字符频次，valid记录满足条件的字符数。\"","x":500,"y":1700,"width":580,"height":520,"color":"2"},
+		{"id":"tips","type":"text","text":"## 💡 关键技巧\n\n**1. 何时收缩窗口？**\n• 找到可行解时（valid == need.size()）\n• 窗口不满足条件时（window.get(c) > 1）\n• 窗口过大时（right-left >= fixedSize）\n\n**2. 优化技巧：**\n• 字符范围小？用int[128]代替HashMap\n• 固定窗口？用while控制窗口大小\n• 只需长度？不用记录start索引\n\n**3. 常见错误：**\n• 忘记更新valid计数器\n• 收缩时没判断need.containsKey()\n• 返回时边界计算错误（substring左闭右开）","x":500,"y":2280,"width":580,"height":380,"color":"3"},
+		{"id":"problem1","type":"text","text":"## 1️⃣ 最小覆盖子串\n**Hard · 模板题**\n\n**题目：**\n找s中涵盖t所有字符的最小子串\n\n**关键：**\n• 标准滑动窗口\n• valid计数器\n• 更新最小窗口\n\n**代码要点：**\n```java\nif (right-left < len) {\n    start = left;\n    len = right-left;\n}\n```\n\n**难度：** ⭐⭐⭐⭐","x":-760,"y":800,"width":560,"height":560,"color":"4"},
+		{"id":"problem2","type":"text","text":"## 2️⃣ 字母异位词\n**Medium · 固定窗口**\n\n**题目：**\n找s中所有p的异位词起始索引\n\n\n**关键：**\n• 窗口大小固定\n• right-left >= p.length()\n• valid == need.size()\n\n**代码要点：**\n```java\nwhile (right - left >= p.length()) {\n    if (valid == need.size())\n        result.add(left);\n    // 收缩...\n}\n```\n\n**难度：** ⭐⭐⭐","x":-120,"y":772,"width":440,"height":616,"color":"5"},
+		{"id":"template","type":"text","text":"## 📋 Java模板\n\n```java\n// 初始化\nMap<Character, Integer> need = new HashMap<>();\nMap<Character, Integer> window = new HashMap<>();\nint left = 0, right = 0, valid = 0;\n\nwhile (right < s.length()) {\n    // 1. 扩大窗口\n    char c = s.charAt(right++);\n    window.put(c, window.getOrDefault(c,0)+1);\n    if (window.get(c).equals(need.get(c)))\n        valid++;\n    \n    // 2. 收缩窗口\n    while (valid == need.size()) {\n        // 更新结果...\n        char d = s.charAt(left++);\n        if (window.get(d).equals(need.get(d)))\n            valid--;\n        window.put(d, window.get(d)-1);\n    }\n}\n```","x":465,"y":360,"width":520,"height":480,"color":"3"}
+	],
+	"edges":[
+		{"id":"e2","fromNode":"root","fromSide":"bottom","toNode":"template","toSide":"top","color":"1","label":"代码模板"},
+		{"id":"e6","fromNode":"template","fromSide":"bottom","toNode":"problem4","toSide":"top","color":"3"},
+		{"id":"e7","fromNode":"template","fromSide":"bottom","toNode":"problem5","toSide":"top","color":"3"},
+		{"id":"e8","fromNode":"problem1","fromSide":"bottom","toNode":"schedule","toSide":"left","color":"4"},
+		{"id":"e9","fromNode":"problem2","fromSide":"bottom","toNode":"schedule","toSide":"top","color":"5"},
+		{"id":"e10","fromNode":"problem3","fromSide":"bottom","toNode":"schedule","toSide":"right","color":"6"},
+		{"id":"e11","fromNode":"problem4","fromSide":"bottom","toNode":"schedule","toSide":"left","color":"4"},
+		{"id":"e12","fromNode":"problem5","fromSide":"bottom","toNode":"schedule","toSide":"right","color":"5"},
+		{"id":"e13","fromNode":"schedule","fromSide":"bottom","toNode":"tips","toSide":"top","color":"2"}
+	],
+	"metadata":{
+		"version":"1.0-1.0",
+		"frontmatter":{},
+		"startNode":"a7ffa18a066b1a4e"
+	}
+}

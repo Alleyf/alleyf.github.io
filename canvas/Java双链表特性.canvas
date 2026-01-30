@@ -1,0 +1,25 @@
+{
+	"nodes":[
+		{"id":"root","type":"text","text":"# 🔗 Java 双链表\n## Doubly Linked List\n\n**双向链接 · 高效操作 · 灵活遍历**","x":500,"y":50,"width":400,"height":100,"color":"1"},
+		{"id":"structure","type":"text","text":"## 📐 节点结构\n\n```java\nclass Node {\n    int data;          // 数据域\n    Node prev;         // ⬅️ 前驱指针\n    Node next;         // ➡️ 后继指针\n}\n```\n\n**双向链接特性：**\n✅ 头节点 prev = null\n✅ 尾节点 next = null\n✅ 中间节点双向连接\n\n**内存开销：**\n📊 比单链表多 ~50%\n（64位 JVM：每个指针 8 字节）","x":200,"y":250,"width":320,"height":280,"color":"2"},
+		{"id":"operations","type":"text","text":"## ⚡ 操作性能\n\n### 插入操作 ⏱️ O(1)\n```java\n// 头部插入\nnewNode.next = head;\nhead.prev = newNode;\nhead = newNode;\n\n// 尾部插入\nnewNode.prev = tail;\n tail.next = newNode;\ntail = newNode;\n\n// 中间插入（已知位置）\nnewNode.prev = node;\nnewNode.next = node.next;\nnode.next.prev = newNode;\nnode.next = newNode;\n```\n\n### 删除操作 ⏱️ O(1)\n```java\n// 无需遍历找前驱！\nnode.prev.next = node.next;\nnode.next.prev = node.prev;\n```","x":580,"y":250,"width":340,"height":280,"color":"3"},
+		{"id":"traversal","type":"text","text":"## 🔄 遍历方式\n\n### 正向遍历 ➡️\n```java\nNode curr = head;\nwhile (curr != null) {\n    System.out.println(curr.data);\n    curr = curr.next;  // 向后移动\n}\n```\n\n### 反向遍历 ⬅️\n```java\nNode curr = tail;\nwhile (curr != null) {\n    System.out.println(curr.data);\n    curr = curr.prev;  // 向前移动\n}\n```\n\n**💡 优势：**\n• 查找前驱节点 O(1)\n• 支持双向迭代器\n• 适合需要回退的场景","x":980,"y":250,"width":300,"height":280,"color":"4"},
+		{"id":"java-impl","type":"text","text":"## ☕ Java 标准实现\n\n### LinkedList 类\n```java\nLinkedList<Integer> list = \n    new LinkedList<>();\n\n// 双端操作（Deque 接口）\nlist.addFirst(1);     // ⏱️ O(1)\nlist.addLast(2);      // ⏱️ O(1)\nlist.removeFirst();   // ⏱️ O(1)\nlist.removeLast();    // ⏱️ O(1)\n\n// 获取首尾\nInteger first = list.getFirst();  // ⏱️ O(1)\nInteger last = list.getLast();    // ⏱️ O(1)\n\n// 随机访问（低效）\nlist.get(5);          // ⏱️ O(n) ❌\n```","x":200,"y":600,"width":320,"height":260,"color":"5"},
+		{"id":"scenarios","type":"text","text":"## 🎯 适用场景\n\n### 1. 队列/栈实现\n• 完美实现双端队列 (Deque)\n• 栈：addFirst/removeFirst\n• 队列：addLast/removeFirst\n\n### 2. LRU 缓存\n• LinkedHashMap 底层实现\n• 维护访问顺序\n• 快速移动节点位置\n\n### 3. 需要频繁\n• 反向遍历\n• 删除任意节点\n• 在已知位置插入\n\n### 4. 文本编辑器\n• 撤销/重做功能\n• 光标前后移动","x":580,"y":600,"width":340,"height":260,"color":"6"},
+		{"id":"comparison","type":"text","text":"## ⚖️ 单链表 vs 双链表\n\n| 特性 | 单链表 | 双链表 |\n|------|--------|--------|\n| **内存** | 较少 ✅ | 较多 📈 |\n| **反向遍历** | ❌ 不支持 | ✅ 支持 |\n| **删除节点** | O(n) 需找前驱 | O(1) 直接操作 |\n| **实现难度** | 简单 | 稍复杂 |\n| **适用场景** | 简单序列 | 双向操作 |\n\n**选择建议：**\n• 只需单向操作 → 单链表\n• 需要双向遍历/快速删除 → 双链表","x":980,"y":600,"width":300,"height":260,"color":"2"},
+		{"id":"visual","type":"text","text":"## 🎨 结构可视化\n\n```\nnull ← [prev| data |next] ↔ [prev| data |next] ↔ [prev| data |next] → null\n         ↑                    ↑                    ↑\n       head                中间节点               tail\n\n        ⬅️ prev              prev/next ➡️⬅️            next ➡️\n```\n\n**核心优势：**\n🔑 每个节点都知道自己的前一个和后一个节点\n🔑 删除时无需从头遍历找前驱\n🔑 支持双向快速遍历","x":500,"y":920,"width":480,"height":200,"color":"3"},
+		{"id":"tips","type":"text","text":"## 💡 最佳实践\n\n✅ 使用 LinkedList 实现栈/队列/双端队列\n✅ 利用 ListIterator 实现双向遍历\n❌ 避免使用 get(index) 进行随机访问（O(n) 低效）\n✅ 优先使用迭代器进行遍历操作","x":500,"y":1160,"width":480,"height":120,"color":"4"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"root","fromSide":"bottom","toNode":"structure","toSide":"top","color":"1","label":"基础结构"},
+		{"id":"e2","fromNode":"root","fromSide":"bottom","toNode":"operations","toSide":"top","color":"1","label":"核心操作"},
+		{"id":"e3","fromNode":"root","fromSide":"bottom","toNode":"traversal","toSide":"top","color":"1","label":"遍历特性"},
+		{"id":"e4","fromNode":"structure","fromSide":"bottom","toNode":"java-impl","toSide":"top","color":"2"},
+		{"id":"e5","fromNode":"operations","fromSide":"bottom","toNode":"scenarios","toSide":"top","color":"3"},
+		{"id":"e6","fromNode":"traversal","fromSide":"bottom","toNode":"comparison","toSide":"top","color":"4"},
+		{"id":"e7","fromNode":"java-impl","fromSide":"bottom","toNode":"visual","toSide":"left","color":"5"},
+		{"id":"e8","fromNode":"scenarios","fromSide":"bottom","toNode":"visual","toSide":"top","color":"6"},
+		{"id":"e9","fromNode":"comparison","fromSide":"bottom","toNode":"visual","toSide":"right","color":"2"},
+		{"id":"e10","fromNode":"visual","fromSide":"bottom","toNode":"tips","toSide":"top","color":"3"}
+	]
+}
