@@ -1,23 +1,23 @@
 {
   "main": {
-    "id": "4e1d48d78a3603d3",
+    "id": "5324373015726ba8",
     "type": "split",
     "children": [
       {
-        "id": "702062a6d7a26328",
+        "id": "4509724f8bf84da7",
         "type": "tabs",
         "children": [
           {
-            "id": "abbdd73537c33d6b",
+            "id": "6cc01f765ba6ae08",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
                 "file": "canvas/滑动窗口5道题.canvas",
                 "viewState": {
-                  "x": 478.3633810320769,
-                  "y": 1804.292750782323,
-                  "zoom": -1.6666666666666665
+                  "x": 260,
+                  "y": 1355,
+                  "zoom": -1.5331413048203069
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -146,6 +146,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "homepage:Open homepage": false,
       "obsidian-publisher:发布文章": false,
       "bases:新建数据库": false,
       "templater-obsidian:Templater": false,
@@ -167,11 +168,11 @@
       "canvas:新建白板": false
     }
   },
-  "active": "abbdd73537c33d6b",
+  "active": "6cc01f765ba6ae08",
   "lastOpenFiles": [
-    "canvas/金字塔原理.canvas",
-    "canvas/滑动窗口5道题.canvas",
     "canvas/Java双链表特性.canvas",
+    "canvas/滑动窗口5道题.canvas",
+    "canvas/金字塔原理.canvas",
     "README.md",
     "source/_posts/中间件和工具/未命名.md",
     "canvas/review plans.canvas",

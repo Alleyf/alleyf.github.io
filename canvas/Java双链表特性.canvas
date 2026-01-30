@@ -21,5 +21,9 @@
 		{"id":"e8","fromNode":"scenarios","fromSide":"bottom","toNode":"visual","toSide":"top","color":"6"},
 		{"id":"e9","fromNode":"comparison","fromSide":"bottom","toNode":"visual","toSide":"right","color":"2"},
 		{"id":"e10","fromNode":"visual","fromSide":"bottom","toNode":"tips","toSide":"top","color":"3"}
-	]
+	],
+	"metadata":{
+		"version":"1.0-1.0",
+		"frontmatter":{}
+	}
 }
