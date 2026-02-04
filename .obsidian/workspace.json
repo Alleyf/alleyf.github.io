@@ -8,20 +8,18 @@
         "type": "tabs",
         "children": [
           {
-            "id": "6cc01f765ba6ae08",
+            "id": "ebf45d99914c3cea",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "canvas/滑动窗口5道题.canvas",
-                "viewState": {
-                  "x": 260,
-                  "y": 1355,
-                  "zoom": -1.5331413048203069
-                }
+                "file": "source/_posts/科研学习/Agent开发应知应会.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "滑动窗口5道题"
+              "icon": "lucide-file",
+              "title": "Agent开发应知应会"
             }
           }
         ]
@@ -43,13 +41,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "canvas/滑动窗口5道题.canvas",
+                "file": "source/_posts/科研学习/Agent开发应知应会.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "滑动窗口5道题 的大纲"
+              "title": "Agent开发应知应会 的大纲"
             }
           },
           {
@@ -168,7 +166,7 @@
       "canvas:新建白板": false
     }
   },
-  "active": "6cc01f765ba6ae08",
+  "active": "ebf45d99914c3cea",
   "lastOpenFiles": [
     "canvas/Java双链表特性.canvas",
     "canvas/滑动窗口5道题.canvas",
