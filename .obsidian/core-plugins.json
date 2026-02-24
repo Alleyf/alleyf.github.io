@@ -1,10 +1,10 @@
 {
   "file-explorer": true,
-  "global-search": false,
+  "global-search": true,
   "switcher": false,
   "graph": true,
   "backlink": false,
-  "canvas": false,
+  "canvas": true,
   "outgoing-link": false,
   "tag-pane": false,
   "page-preview": false,

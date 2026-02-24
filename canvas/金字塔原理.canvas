@@ -1,0 +1,25 @@
+{
+	"nodes":[
+		{"id":"root","type":"text","text":"# 📊 金字塔原理\n\n### The Pyramid Principle\n\n**明托 · 麦肯锡经典**","x":400,"y":100,"width":350,"height":90,"color":"6"},
+		{"id":"core","type":"text","text":"## ⭐ 核心思想\n\n**自上而下的表达方式**\n\n> 结论先行 · 以上统下\n> 分组归类 · 逻辑递进","x":400,"y":260,"width":320,"height":110,"color":"4"},
+		{"id":"scqa","type":"text","text":"## 🎯 SCQA模型\n\n\n---\n\n**S**ituation  → 情境\n描述当前状况\n\n**C**omplication → 冲突\n发现问题与挑战\n\n**Q**uestion   → 问题\n提出核心问题\n\n**A**nswer     → 答案\n给出解决方案","x":150,"y":450,"width":262,"height":454,"color":"1"},
+		{"id":"mece","type":"text","text":"## 🔷 MECE原则\n\n---\n\n**M**utually Exclusive\n**相互独立**\n不重叠、不交叉\n\n**C**ollectively Exhaustive\n**完全穷尽**\n无遗漏、全覆盖\n\n*分类的金标准*","x":460,"y":450,"width":260,"height":180,"color":"1"},
+		{"id":"logic","type":"text","text":"## 🔄 推理方式\n\n---\n\n📌 **归纳法**\n从个别到一般\n多个事实→共同结论\n\n📌 **演绎法**\n从一般到个别\n大前提→小前提→结论\n\n*逻辑闭环的基础*","x":770,"y":450,"width":260,"height":180,"color":"1"},
+		{"id":"process","type":"text","text":"## ✍️ 写作流程\n\n---\n\n1️⃣ **确定目标**\n明确受众与目的\n\n2️⃣ **构建框架**\n搭建金字塔结构\n\n3️⃣ **SCQA开场**\n吸引注意与兴趣\n\n4️⃣ **MECE分类**\n组织关键论点\n\n5️⃣ **逻辑展开**\n填充支撑事实","x":460,"y":700,"width":260,"height":200,"color":"3"},
+		{"id":"value","type":"text","text":"## 💎 核心价值\n\n---\n\n✅ **清晰表达**\n一针见血，直击要点\n\n✅ **逻辑严密**\n条理分明，无懈可击\n\n✅ **易于理解**\n降低认知负担\n\n✅ **高效沟通**\n提升说服力\n\n✅ **快速决策**\n支撑数据驱动","x":770,"y":700,"width":260,"height":200,"color":"3"},
+		{"id":"quote","type":"text","text":"> 💡 **记住**：好的思考结构造就好的表达。金字塔原理不仅是写作技巧，更是一种思维方式。","x":400,"y":980,"width":600,"height":80,"color":"5"},
+		{"id":"structure","type":"text","text":"## 📐 金字塔结构\n\n---\n\n### 顶层\n**中心思想/结论**\n\n### 中层\n**关键论点**\n分组归类\n\n### 底层\n**支撑事实**\n具体数据与案例","x":140,"y":940,"width":260,"height":200,"color":"3"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"root","fromSide":"bottom","toNode":"core","toSide":"top","label":"核心基石"},
+		{"id":"e2","fromNode":"core","fromSide":"bottom","toNode":"scqa","toSide":"top","color":"6","label":"表达框架"},
+		{"id":"e3","fromNode":"core","fromSide":"bottom","toNode":"mece","toSide":"top","color":"6","label":"分类原则"},
+		{"id":"e4","fromNode":"core","fromSide":"bottom","toNode":"logic","toSide":"top","color":"6","label":"逻辑方法"},
+		{"id":"e5","fromNode":"scqa","fromSide":"bottom","toNode":"structure","toSide":"top"},
+		{"id":"e6","fromNode":"mece","fromSide":"bottom","toNode":"process","toSide":"top"},
+		{"id":"e7","fromNode":"logic","fromSide":"bottom","toNode":"value","toSide":"top"},
+		{"id":"e8","fromNode":"structure","fromSide":"bottom","toNode":"quote","toSide":"top","color":"2"},
+		{"id":"e9","fromNode":"process","fromSide":"bottom","toNode":"quote","toSide":"top","color":"2"},
+		{"id":"e10","fromNode":"value","fromSide":"bottom","toNode":"quote","toSide":"top","color":"2"}
+	]
+}
