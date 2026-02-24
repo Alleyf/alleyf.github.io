@@ -376,5 +376,13 @@
       ],
       "key": "ArrowDown"
     }
+  ],
+  "claudian:open-view": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "C"
+    }
   ]
 }
