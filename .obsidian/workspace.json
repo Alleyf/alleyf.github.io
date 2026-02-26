@@ -28,32 +28,17 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
+                "file": "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "VmWare 虚拟机集群平替方案"
-            }
-          },
-          {
-            "id": "b5696fd9f99546e6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "conflict-files-obsidian-git.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "conflict-files-obsidian-git"
+              "title": "20260225_实验室ssl证书更新步骤"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -72,13 +57,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
+                "file": "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "conflict-files-obsidian-git 的大纲"
+              "title": "20260225_实验室ssl证书更新步骤 的大纲"
             }
           },
           {
@@ -197,9 +182,10 @@
       "canvas:新建白板": false
     }
   },
-  "active": "b5696fd9f99546e6",
+  "active": "56f147d5e8cd839e",
   "lastOpenFiles": [
     "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
+    "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/中间件和工具/Captainbed.cn 人工智能教程.md",
     "source/_posts/运维开发/测试环境搭建方案.md",
@@ -239,7 +225,6 @@
     "source/_posts/竞赛挑战/基于Qwen2.5-VL-3B的电路图问答模型构建方案.md",
     "source/_posts/科研学习/研究思考-毕业/基于 LLM 的时序知识图谱推理与可解释性增强研究.md",
     "source/_posts/科研学习/论文总结/《MetaTKG：让“时间知识图谱”秒变“元学习小机灵”》  ——一篇能让研一萌新看懂 EMNLP’22 最佳“穿越”外挂的脱口秀.md",
-    "source/_posts/科研学习/研究思考-毕业/未命名.md",
     "source/gallery/images/桌面壁纸/sunset.png",
     "source/gallery/images/桌面壁纸/fire.jpg",
     "source/gallery/images/徒步旅行/FCS00907.jpeg",
