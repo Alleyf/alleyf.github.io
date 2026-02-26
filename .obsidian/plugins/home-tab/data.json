@@ -24,7 +24,11 @@
   "unresolvedLinks": false,
   "recentFilesStore": [
     {
-      "filepath": "source/_posts/运维开发/未命名.md",
+      "filepath": "conflict-files-obsidian-git.md",
+      "timestamp": 1772067860159
+    },
+    {
+      "filepath": "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
       "timestamp": 1772067476586
     },
     {
@@ -38,10 +42,6 @@
     {
       "filepath": "source/_posts/中间件和工具/常用软件和环境.md",
       "timestamp": 1772067380269
-    },
-    {
-      "filepath": "canvas/Java双链表特性.canvas",
-      "timestamp": 1772067354310
     }
   ],
   "bookmarkedFileStore": [],
