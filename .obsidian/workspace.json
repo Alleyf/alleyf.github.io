@@ -4,41 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "4509724f8bf84da7",
+        "id": "707a0499c9f2a630",
         "type": "tabs",
         "children": [
           {
-            "id": "91789d819f1f70c9",
+            "id": "149d995e8cfb6ebf",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/中间件和工具/常用软件和环境.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "常用软件和环境"
-            }
-          },
-          {
-            "id": "56f147d5e8cd839e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "VmWare 虚拟机集群平替方案"
+              "type": "home-tab-view",
+              "state": {},
+              "icon": "search",
+              "title": "Home tab"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -57,13 +36,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "VmWare 虚拟机集群平替方案 的大纲"
+              "title": "大纲"
             }
           },
           {
@@ -132,8 +110,8 @@
             "state": {
               "type": "advanced-tables-toolbar",
               "state": {},
-              "icon": "spreadsheet",
-              "title": "Advanced Tables"
+              "icon": "lucide-ghost",
+              "title": "advanced-tables-toolbar"
             }
           }
         ]
@@ -160,41 +138,45 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "homepage:Open homepage": false,
-      "obsidian-publisher:发布文章": false,
       "bases:新建数据库": false,
-      "templater-obsidian:Templater": false,
       "markdown-importer:打开 Markdown 格式转换器": false,
       "workspaces:管理工作区布局": false,
       "graph:查看关系图谱": false,
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
-      "obsidian42-text-transporter:Text Transporter": false,
+      "canvas:新建白板": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-projects:打开项目": false,
       "omnisearch:Omnisearch": false,
-      "table-editor-obsidian:Advanced Tables Toolbar": false,
-      "obsidian-file-cleaner:清理文件": false,
+      "obsidian-kanban:创建新看板": false,
+      "homepage:Open homepage": false,
+      "hide-folders:Show hidden folders": false,
       "obsidian-git:Open Git source control": false,
-      "obsidian42-brat:BRAT": false,
-      "note-publish:笔记预览": false,
-      "marp-slides:Show Slide Preview": false,
-      "infio-copilot:打开 Infio Copilot": false,
-      "canvas:新建白板": false
+      "obsidian-file-cleaner:清理文件": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false
     }
   },
-  "active": "56f147d5e8cd839e",
+  "active": "149d995e8cfb6ebf",
   "lastOpenFiles": [
-    "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
+    "source/_posts/算法学习/未命名.md",
+    "source/_posts/中间件和工具/常用软件和环境.md",
+    "source/_posts/算法学习/未命名.base",
+    "source/_posts/算法学习/Dateframe—Algorithm.md",
+    "source/_posts/算法学习/algorithm.md",
+    "source/_posts/后端开发/站内信、活动、公告和推送技术调研.md",
+    "source/_posts/后端开发/网页开发.md",
+    "source/_posts/后端开发/Agent开发应知应会.md",
     "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
+    "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/中间件和工具/Captainbed.cn 人工智能教程.md",
     "source/_posts/运维开发/测试环境搭建方案.md",
     "source/_posts/运维开发/运维排忧解难.md",
-    "source/_posts/中间件和工具/常用软件和环境.md",
     "source/_posts/中间件和工具/未命名.md",
     "canvas/Java双链表特性.canvas",
     "source/_posts/运维开发/各种环境配置.md",
-    "source/_posts/科研学习/Agent开发应知应会.md",
     "canvas/滑动窗口5道题.canvas",
     "canvas/金字塔原理.canvas",
     "README.md",
@@ -214,17 +196,11 @@
     "public/2022/11/sedeM2uRd",
     "source/_posts/科研学习/会议讨论/sedlZmqVb",
     "source/_posts/后端开发/sedTV5ppx",
-    "node_modules/prismjs/sedUcP0Dl",
     "source/_posts/中间件和工具/小林coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站.md",
     "diary/2026-01-21.md",
     "未命名.md",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_posts/运维开发/GPU使用指南.md",
-    "source/_posts/运维开发/运维问题记录.md",
-    "source/_posts/运维开发/Kubernetes入门.md",
-    "source/_posts/竞赛挑战/基于Qwen2.5-VL-3B的电路图问答模型构建方案.md",
-    "source/_posts/科研学习/研究思考-毕业/基于 LLM 的时序知识图谱推理与可解释性增强研究.md",
-    "source/_posts/科研学习/论文总结/《MetaTKG：让“时间知识图谱”秒变“元学习小机灵”》  ——一篇能让研一萌新看懂 EMNLP’22 最佳“穿越”外挂的脱口秀.md",
     "source/gallery/images/桌面壁纸/sunset.png",
     "source/gallery/images/桌面壁纸/fire.jpg",
     "source/gallery/images/徒步旅行/FCS00907.jpeg",
