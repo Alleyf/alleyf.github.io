@@ -1,16 +1,12 @@
 {
   "pluginList": [
-    "mtymek/opencode-obsidian",
-    "YishenTu/claudian"
+    "mtymek/opencode-obsidian"
   ],
   "pluginSubListFrozenVersion": [
     {
       "repo": "mtymek/opencode-obsidian",
-      "version": "latest"
-    },
-    {
-      "repo": "YishenTu/claudian",
-      "version": "latest"
+      "version": "latest",
+      "token": "***REMOVED***"
     }
   ],
   "themesList": [],
