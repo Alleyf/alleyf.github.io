@@ -1,5 +1,5 @@
 {
-  "ignoreHeaders": "3\n4\n5\n6",
+  "ignoreHeaders": "4\n5\n6",
   "ignoreTopHeader": false,
   "positionStyle": "right",
   "isLoadOnMobile": false,
@@ -7,5 +7,11 @@
   "isDefaultPin": false,
   "isTooltip": false,
   "defaultCollapsedLevel": 6,
-  "expandAllSubheadings": false
+  "expandAllSubheadings": false,
+  "isDefaultHide": false,
+  "enableHeadingNowrap": true,
+  "barStyle": "enable-edge-style",
+  "enableBarHeadingText": false,
+  "enableContentOffset": false,
+  "enableDragReorder": false
 }

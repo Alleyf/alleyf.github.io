@@ -25,8 +25,9 @@
   "obsidian-style-settings",
   "templater-obsidian",
   "obsidian-theme-design-utilities",
-  "heatmap-tracker",
   "recent-files-obsidian",
   "opencode-obsidian",
-  "plugin-proxy"
+  "obsidian-icon-folder",
+  "obsidian-link-embed",
+  "smart-connections"
 ]

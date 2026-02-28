@@ -1,8 +1,48 @@
 {
   "recentFiles": [
     {
+      "basename": "TreeMap-TreeSet简单实现",
+      "path": "source/_posts/算法学习/TreeMap-TreeSet简单实现.md"
+    },
+    {
+      "basename": "多叉树遍历算法详解",
+      "path": "source/_posts/算法学习/多叉树遍历算法详解.md"
+    },
+    {
       "basename": "缓存场景",
       "path": "source/_posts/后端开发/缓存场景.md"
+    },
+    {
+      "basename": "DeepSeek国产和Nvidia GPU部署方案",
+      "path": "source/_posts/运维开发/DeepSeek国产和Nvidia GPU部署方案.md"
+    },
+    {
+      "basename": "二叉树最小深度算法解析",
+      "path": "source/_posts/算法学习/二叉树最小深度算法解析.md"
+    },
+    {
+      "basename": "开发踩坑日记",
+      "path": "source/_posts/后端开发/开发踩坑日记.md"
+    },
+    {
+      "basename": "SpringCloud-微服务应用",
+      "path": "source/_posts/后端开发/SpringCloud-微服务应用.md"
+    },
+    {
+      "basename": "SpringCloud Alibaba-微服务进阶",
+      "path": "source/_posts/后端开发/SpringCloud Alibaba-微服务进阶.md"
+    },
+    {
+      "basename": "SpringCloud-微服务基础",
+      "path": "source/_posts/后端开发/SpringCloud-微服务基础.md"
+    },
+    {
+      "basename": "SKILLS",
+      "path": "SKILLS.md"
+    },
+    {
+      "basename": "2024-02-21",
+      "path": "diary/2024-02-21.md"
     },
     {
       "basename": "Java 八股",

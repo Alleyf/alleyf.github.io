@@ -6,7 +6,7 @@
     {
       "repo": "mtymek/opencode-obsidian",
       "version": "latest",
-      "token": "***REMOVED***"
+      "tokenName": "brat-gh-mtymek-opencode-obsidian"
     }
   ],
   "themesList": [],
@@ -18,5 +18,8 @@
   "loggingVerboseEnabled": false,
   "debuggingMode": false,
   "notificationsEnabled": true,
-  "personalAccessToken": ""
+  "globalTokenName": "",
+  "personalAccessToken": "",
+  "selectLatestPluginVersionByDefault": false,
+  "allowIncompatiblePlugins": false
 }

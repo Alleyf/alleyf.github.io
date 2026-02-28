@@ -22,20 +22,7 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [
-    {
-      "filepath": "source/_posts/后端开发/缓存场景.md",
-      "timestamp": 1772283317702
-    },
-    {
-      "filepath": "source/_posts/后端开发/Java 八股.md",
-      "timestamp": 1772283313384
-    },
-    {
-      "filepath": "canvas/Java双链表特性.canvas",
-      "timestamp": 1772283313245
-    }
-  ],
+  "recentFilesStore": [],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
