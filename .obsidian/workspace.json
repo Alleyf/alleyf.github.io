@@ -4,29 +4,54 @@
     "type": "split",
     "children": [
       {
-        "id": "4509724f8bf84da7",
-        "type": "tabs",
+        "id": "668c32ee9c58b14a",
+        "type": "split",
         "children": [
           {
-            "id": "0d0ab97fdc1d7608",
-            "type": "leaf",
-            "state": {
-              "type": "kanban",
-              "state": {
-                "file": "source/_posts/后端开发/Java 八股.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false
-                  ]
+            "id": "4509724f8bf84da7",
+            "type": "tabs",
+            "dimension": 19.379844961240313,
+            "children": [
+              {
+                "id": "0d0ab97fdc1d7608",
+                "type": "leaf",
+                "state": {
+                  "type": "kanban",
+                  "state": {
+                    "file": "source/_posts/后端开发/Java 八股.md",
+                    "kanbanViewState": {
+                      "kanban-plugin": "board",
+                      "list-collapse": [
+                        false,
+                        false
+                      ]
+                    }
+                  },
+                  "icon": "lucide-trello",
+                  "title": "Java 八股"
                 }
-              },
-              "icon": "lucide-trello",
-              "title": "Java 八股"
-            }
+              }
+            ]
+          },
+          {
+            "id": "1b8f33f07195507f",
+            "type": "tabs",
+            "dimension": 80.62015503875969,
+            "children": [
+              {
+                "id": "90099337338ba447",
+                "type": "leaf",
+                "state": {
+                  "type": "opencode-view",
+                  "state": {},
+                  "icon": "opencode-logo",
+                  "title": "OpenCode"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "direction": "horizontal"
       },
       {
         "id": "292405f30f75516d",
@@ -46,24 +71,8 @@
               "icon": "lucide-file",
               "title": "缓存场景"
             }
-          },
-          {
-            "id": "8863e057d40347fb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "conflict-files-obsidian-git.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "conflict-files-obsidian-git"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -82,13 +91,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
+                "file": "source/_posts/后端开发/缓存场景.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "conflict-files-obsidian-git 的大纲"
+              "title": "缓存场景 的大纲"
             }
           },
           {
@@ -131,7 +140,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "abd1e67f7c126d19",
@@ -200,13 +210,15 @@
       "hide-folders:Show hidden folders": false,
       "obsidian-git:Open Git source control": false,
       "obsidian-file-cleaner:清理文件": false,
-      "table-editor-obsidian:Advanced Tables Toolbar": false
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian42-brat:BRAT": false,
+      "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "8863e057d40347fb",
+  "active": "4e6ddc38049e100f",
   "lastOpenFiles": [
-    "source/_posts/后端开发/缓存场景.md",
     "conflict-files-obsidian-git.md",
+    "source/_posts/后端开发/缓存场景.md",
     "source/_posts/算法学习/算法归纳.xmind",
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/后端开发/面试过程.md",
