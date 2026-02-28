@@ -1,8 +1,12 @@
 {
   "recentFiles": [
     {
-      "basename": "conflict-files-obsidian-git",
-      "path": "conflict-files-obsidian-git.md"
+      "basename": "缓存场景",
+      "path": "source/_posts/后端开发/缓存场景.md"
+    },
+    {
+      "basename": "Java 八股",
+      "path": "source/_posts/后端开发/Java 八股.md"
     },
     {
       "basename": "Java双链表特性",
@@ -11,10 +15,6 @@
     {
       "basename": "面试过程",
       "path": "source/_posts/后端开发/面试过程.md"
-    },
-    {
-      "basename": "缓存场景",
-      "path": "source/_posts/后端开发/缓存场景.md"
     }
   ],
   "omittedPaths": [],
