@@ -8,13 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "190f7a3733b12630",
+            "id": "e7a7b303c61786dc",
             "type": "leaf",
             "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
+              "type": "canvas",
+              "state": {
+                "file": "canvas/Java双链表特性.canvas",
+                "viewState": {
+                  "x": 740,
+                  "y": 533.6544885177452,
+                  "zoom": -0.498064278240357
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Java双链表特性"
             }
           }
         ]
@@ -72,12 +79,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "canvas/Java双链表特性.canvas",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "Java双链表特性 的大纲"
             }
           },
           {
@@ -158,7 +166,7 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "190f7a3733b12630",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
     "canvas/Java双链表特性.canvas",
     "source/_posts/后端开发/面试过程.md",
