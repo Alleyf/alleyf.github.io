@@ -46,8 +46,24 @@
               "icon": "lucide-file",
               "title": "缓存场景"
             }
+          },
+          {
+            "id": "8863e057d40347fb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "conflict-files-obsidian-git.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "conflict-files-obsidian-git"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -66,13 +82,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/后端开发/缓存场景.md",
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "缓存场景 的大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           },
           {
@@ -187,11 +203,12 @@
       "table-editor-obsidian:Advanced Tables Toolbar": false
     }
   },
-  "active": "af133cd0c05b2dc6",
+  "active": "8863e057d40347fb",
   "lastOpenFiles": [
+    "source/_posts/后端开发/缓存场景.md",
+    "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/算法归纳.xmind",
     "source/_posts/后端开发/Java 八股.md",
-    "source/_posts/后端开发/缓存场景.md",
     "source/_posts/后端开发/面试过程.md",
     "source/_posts/后端开发/简历注意事项.md",
     "source/_posts/后端开发/测试.md",
@@ -206,7 +223,6 @@
     "source/_posts/后端开发/网页开发.md",
     "source/_posts/后端开发/Agent开发应知应会.md",
     "source/_posts/运维开发/20260225_实验室ssl证书更新步骤.md",
-    "conflict-files-obsidian-git.md",
     "source/_posts/中间件和工具/Captainbed.cn 人工智能教程.md",
     "source/_posts/运维开发/测试环境搭建方案.md",
     "source/_posts/运维开发/运维排忧解难.md",
@@ -229,7 +245,6 @@
     "obsidian-skills-temp",
     "public/2022/11/sedeM2uRd",
     "source/_posts/科研学习/会议讨论/sedlZmqVb",
-    "source/_posts/后端开发/sedTV5ppx",
     "source/gallery/images/桌面壁纸/sunset.png",
     "source/gallery/images/桌面壁纸/fire.jpg",
     "source/gallery/images/徒步旅行/FCS00907.jpeg",

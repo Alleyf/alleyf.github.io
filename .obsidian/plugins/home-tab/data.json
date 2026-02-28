@@ -24,6 +24,10 @@
   "unresolvedLinks": false,
   "recentFilesStore": [
     {
+      "filepath": "conflict-files-obsidian-git.md",
+      "timestamp": 1772248003350
+    },
+    {
       "filepath": "source/_posts/后端开发/缓存场景.md",
       "timestamp": 1772180427256
     },
@@ -34,10 +38,6 @@
     {
       "filepath": "source/_posts/后端开发/面试过程.md",
       "timestamp": 1772178502311
-    },
-    {
-      "filepath": "source/_posts/后端开发/简历注意事项.md",
-      "timestamp": 1772159458204
     },
     {
       "filepath": "canvas/Java双链表特性.canvas",

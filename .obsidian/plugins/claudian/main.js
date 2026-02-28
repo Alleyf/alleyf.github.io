@@ -58564,6 +58564,7 @@ var InputController = class {
     this.pendingAskInline = null;
     this.pendingExitPlanModeInline = null;
     this.activeResumeDropdown = null;
+    this.inputContainerHideDepth = 0;
     this.deps = deps;
   }
   getAgentService() {
@@ -59134,15 +59135,14 @@ var InputController = class {
   }
   showInlineQuestion(parentEl, inputContainerEl, input, setPending, signal, config2) {
     this.deps.streamController.hideThinkingIndicator();
-    const previousDisplay = inputContainerEl.style.display;
-    inputContainerEl.style.display = "none";
+    this.hideInputContainer(inputContainerEl);
     return new Promise((resolve5, reject) => {
       const inline = new InlineAskUserQuestion(
         parentEl,
         input,
         (result) => {
           setPending(null);
-          inputContainerEl.style.display = previousDisplay;
+          this.restoreInputContainer(inputContainerEl);
           resolve5(result);
         },
         signal,
@@ -59153,7 +59153,7 @@ var InputController = class {
         inline.render();
       } catch (err) {
         setPending(null);
-        inputContainerEl.style.display = previousDisplay;
+        this.restoreInputContainer(inputContainerEl);
         reject(err);
       }
     });
@@ -59166,7 +59166,7 @@ var InputController = class {
       throw new Error("Input container is detached from DOM");
     }
     streamController.hideThinkingIndicator();
-    inputContainerEl.style.display = "none";
+    this.hideInputContainer(inputContainerEl);
     const enrichedInput = state.planFilePath ? { ...input, planFilePath: state.planFilePath } : input;
     const renderContent = (el, markdown) => this.deps.renderer.renderContent(el, markdown);
     return new Promise((resolve5, reject) => {
@@ -59175,7 +59175,7 @@ var InputController = class {
         enrichedInput,
         (decision) => {
           this.pendingExitPlanModeInline = null;
-          inputContainerEl.style.display = "";
+          this.restoreInputContainer(inputContainerEl);
           resolve5(decision);
         },
         signal,
@@ -59186,7 +59186,7 @@ var InputController = class {
         inline.render();
       } catch (err) {
         this.pendingExitPlanModeInline = null;
-        inputContainerEl.style.display = "";
+        this.restoreInputContainer(inputContainerEl);
         reject(err);
       }
     });
@@ -59203,6 +59203,24 @@ var InputController = class {
     if (this.pendingExitPlanModeInline) {
       this.pendingExitPlanModeInline.destroy();
       this.pendingExitPlanModeInline = null;
+    }
+    this.resetInputContainerVisibility();
+  }
+  hideInputContainer(inputContainerEl) {
+    this.inputContainerHideDepth++;
+    inputContainerEl.style.display = "none";
+  }
+  restoreInputContainer(inputContainerEl) {
+    if (this.inputContainerHideDepth <= 0) return;
+    this.inputContainerHideDepth--;
+    if (this.inputContainerHideDepth === 0) {
+      inputContainerEl.style.display = "";
+    }
+  }
+  resetInputContainerVisibility() {
+    if (this.inputContainerHideDepth > 0) {
+      this.inputContainerHideDepth = 0;
+      this.deps.getInputContainerEl().style.display = "";
     }
   }
   // ============================================

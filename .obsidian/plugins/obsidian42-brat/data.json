@@ -1,8 +1,13 @@
 {
   "pluginList": [
+    "mtymek/opencode-obsidian",
     "YishenTu/claudian"
   ],
   "pluginSubListFrozenVersion": [
+    {
+      "repo": "mtymek/opencode-obsidian",
+      "version": "latest"
+    },
     {
       "repo": "YishenTu/claudian",
       "version": "latest"

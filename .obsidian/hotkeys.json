@@ -384,5 +384,13 @@
       ],
       "key": "C"
     }
+  ],
+  "heatmap-tracker:insert-heatmap-tracker": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "="
+    }
   ]
 }
