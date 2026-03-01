@@ -22,7 +22,28 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/算法学习/二叉堆详解.md",
+      "timestamp": 1772343928025
+    },
+    {
+      "filepath": "source/_posts/算法学习/多叉树遍历算法详解.md",
+      "timestamp": 1772343271909
+    },
+    {
+      "filepath": "source/_posts/后端开发/缓存场景.md",
+      "timestamp": 1772248044344
+    },
+    {
+      "filepath": "source/_posts/后端开发/Java 八股.md",
+      "timestamp": 1772179150119
+    },
+    {
+      "filepath": "source/_posts/后端开发/面试过程.md",
+      "timestamp": 1772178502311
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
