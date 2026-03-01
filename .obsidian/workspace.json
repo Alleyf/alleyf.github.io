@@ -72,12 +72,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           },
           {
@@ -175,8 +176,10 @@
       "smart-connections:Smart Connections: Open random connection": false
     }
   },
-  "active": "c9e03c4152ff278a",
+  "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
+    "conflict-files-obsidian-git.md",
+    "source/_posts/算法学习/二叉堆详解.md",
     "source/_posts/算法学习/TreeMap-TreeSet简单实现.md",
     "public/2026/02/3e8bbc91c49c.html",
     "source/_posts/算法学习/MyTreeMapTest.class",
@@ -198,7 +201,6 @@
     "diary/2024-02-21.md",
     "source/_posts/后端开发/Java 八股.md",
     "canvas/Java双链表特性.canvas",
-    "conflict-files-obsidian-git.md",
     "public/2026/02/e528cc3d1150.html",
     "source/_posts/后端开发/面试过程.md",
     "public/gallery/images/朋友挚交/FCS01678.jpeg",
