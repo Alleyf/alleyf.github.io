@@ -8,7 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "c9e03c4152ff278a",
+            "id": "7a08be68311589fa",
             "type": "leaf",
             "state": {
               "type": "home-tab-view",
@@ -72,13 +72,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "conflict-files-obsidian-git 的大纲"
+              "title": "大纲"
             }
           },
           {
@@ -178,6 +177,7 @@
   },
   "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
+    "source/_posts/科研学习/会议讨论/周会.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/二叉堆详解.md",
     "source/_posts/算法学习/TreeMap-TreeSet简单实现.md",
@@ -215,7 +215,6 @@
     "source/_posts/后端开发/未命名.base",
     "source/_posts/后端开发/未命名.md",
     "source/_posts/后端开发/未命名看板.md",
-    "source/_posts/科研学习/会议讨论/周会.md",
     "public/2026/02/40f22a2a464d.html",
     "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
     "source/_posts/后端开发/简历注意事项.md",
