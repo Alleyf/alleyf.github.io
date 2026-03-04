@@ -22,7 +22,28 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/后端开发/缓存场景.md",
+      "timestamp": 1772626365242
+    },
+    {
+      "filepath": "source/_posts/后端开发/Java 八股.md",
+      "timestamp": 1772626363141
+    },
+    {
+      "filepath": "source/_posts/算法学习/秒杀链表技巧.md",
+      "timestamp": 1772626187669
+    },
+    {
+      "filepath": "source/_posts/算法学习/算法框架模版.md",
+      "timestamp": 1772626186533
+    },
+    {
+      "filepath": "source/_posts/算法学习/秒杀数组技巧.md",
+      "timestamp": 1772626167123
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
