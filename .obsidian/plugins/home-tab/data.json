@@ -22,7 +22,20 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/后端开发/事务.md",
+      "timestamp": 1772717010180
+    },
+    {
+      "filepath": "source/_posts/后端开发/Java 八股.md",
+      "timestamp": 1772717004641
+    },
+    {
+      "filepath": "source/_posts/后端开发/调优.md",
+      "timestamp": 1772712972160
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
