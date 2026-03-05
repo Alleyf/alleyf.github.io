@@ -72,12 +72,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           },
           {
@@ -155,6 +156,10 @@
   },
   "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
+    "public/2026/03/61a7a3680fbf.html",
+    "public/2026/03/46205638d0f9.html",
+    "conflict-files-obsidian-git.md",
+    "source/_posts/后端开发/调优.md",
     "source/_posts/后端开发/缓存场景.md",
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/算法学习/秒杀链表技巧.md",
@@ -165,7 +170,6 @@
     "source/_posts/算法学习/二叉树最小深度算法解析.md",
     "source/_posts/算法学习/algorithm.md",
     "source/_posts/算法学习/Dateframe—Algorithm.md",
-    "conflict-files-obsidian-git.md",
     "public/2026/03/77e28cb468f0.html",
     "public/2026/03/468ea116a409.html",
     "public/2026/03/ed64043c06a4.html",
@@ -175,7 +179,6 @@
     "public/archives/2026/03",
     "public/archives/page/11/index.html",
     "public/archives/page/11",
-    "public/2026/03",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_posts/算法学习/TreeMap-TreeSet简单实现.md",
     "source/_posts/运维开发/DeepSeek国产和Nvidia GPU部署方案.md",
@@ -199,8 +202,6 @@
     "public/gallery/images/徒步旅行/FCS00909.jpeg",
     "source/_posts/后端开发/未命名.md",
     "source/_posts/后端开发/未命名看板.md",
-    "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
-    "source/_posts/后端开发/简历注意事项.md",
     "canvas/金字塔原理.canvas",
     "canvas/滑动窗口5道题.canvas",
     "public/gallery/images/桌面壁纸/bg.jpg",
