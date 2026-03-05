@@ -14,10 +14,17 @@ kanban-plugin: board
 - [ ] [缓存场景](source/_posts/后端开发/缓存场景.md)
 
 
+## 数据库篇
+
+- [ ] [调优](source/_posts/后端开发/调优.md)
+- [ ] 事务
+- [ ] 集群
+
+
 
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false]}
+{"kanban-plugin":"board","list-collapse":[false,false,false]}
 ```
 %%

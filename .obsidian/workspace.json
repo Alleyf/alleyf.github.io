@@ -11,18 +11,39 @@
             "id": "0a84c623996e5902",
             "type": "leaf",
             "state": {
+              "type": "kanban",
+              "state": {
+                "file": "source/_posts/后端开发/Java 八股.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "board",
+                  "list-collapse": [
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "Java 八股"
+            }
+          },
+          {
+            "id": "c8640e1227c7b942",
+            "type": "leaf",
+            "state": {
               "type": "markdown",
               "state": {
-                "file": "source/_posts/科研学习/会议讨论/周会.md",
+                "file": "source/_posts/后端开发/调优.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "周会"
+              "title": "调优"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -41,13 +62,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/科研学习/会议讨论/周会.md",
+                "file": "source/_posts/后端开发/调优.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "周会 的大纲"
+              "title": "调优 的大纲"
             }
           },
           {
@@ -153,10 +174,13 @@
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "0a84c623996e5902",
+  "active": "c8640e1227c7b942",
   "lastOpenFiles": [
-    "conflict-files-obsidian-git.md",
+    "source/_posts/后端开发/Java 八股.md",
+    "source/_posts/后端开发/调优.md",
     "source/_posts/算法学习/算法框架模版.md",
+    "source/_posts/科研学习/会议讨论/周会.md",
+    "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/秒杀链表技巧.md",
     "source/_posts/算法学习/秒杀数组技巧.md",
     "node_modules/hexo-generator-feed/node_modules/hexo-util/scripts/build_highlight_alias.js",
@@ -173,7 +197,6 @@
     "source/_posts/算法学习/二叉堆详解.md",
     "source/_posts/算法学习/未命名.canvas",
     "source/_posts/算法学习/未命名思维导图.md",
-    "source/_posts/后端开发/Java 八股.md",
     "node_modules/luxon/README.md",
     "node_modules/luxon/LICENSE.md",
     "node_modules/live2d-widget-model-koharu/assets/moc/koharu.2048/texture_00.png",
@@ -200,8 +223,6 @@
     "node_modules/filelist/node_modules/minimatch/README.md",
     "temp_drawio/README.md",
     "temp_drawio/AGENTS.md",
-    "temp_drawio/skills/drawio/references/docs/design-system/specification.md",
-    "temp_drawio/skills/drawio/references/docs/design-system/themes.md",
     "canvas/Java双链表特性.canvas",
     "canvas/滑动窗口5道题.canvas",
     "canvas/金字塔原理.canvas",
