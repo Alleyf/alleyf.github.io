@@ -8,42 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "b82238a82d1371a1",
-            "type": "leaf",
-            "state": {
-              "type": "kanban",
-              "state": {
-                "file": "source/_posts/算法学习/算法框架模版.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "board",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false
-                  ]
-                }
-              },
-              "icon": "lucide-trello",
-              "title": "算法框架模版"
-            }
-          },
-          {
-            "id": "5e04123bca6dd641",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/算法学习/算法框架模板.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "算法框架模板"
-            }
-          },
-          {
-            "id": "396a84b3005aed31",
+            "id": "a71ba8905dd4c421",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -57,8 +22,7 @@
               "title": "框架模版"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -195,12 +159,12 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "f6a36b9b63f3a735",
+  "active": "a71ba8905dd4c421",
   "lastOpenFiles": [
+    "source/_posts/算法学习/框架模版.md",
     "public/2026/03/fdb15fd848f6.html",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/算法学习/算法框架模板.md",
-    "source/_posts/算法学习/框架模版.md",
     "public/2026/03/1c3e19155c6b.html",
     "source/_posts/算法学习/秒杀链表技巧.md",
     "public/2026/03/41b30beb9cc5.html",
@@ -222,7 +186,6 @@
     "source/_posts/算法学习/Dateframe—Algorithm.md",
     "public/2026/03/77e28cb468f0.html",
     "public/2026/03/468ea116a409.html",
-    "public/2026/03/ed64043c06a4.html",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_posts/算法学习/TreeMap-TreeSet简单实现.md",
     "source/_posts/运维开发/DeepSeek国产和Nvidia GPU部署方案.md",
