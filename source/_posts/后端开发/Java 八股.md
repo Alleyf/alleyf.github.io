@@ -1,6 +1,6 @@
 ---
 
-kanban-plugin: board
+kanban-plugin: list
 
 ---
 
@@ -21,10 +21,39 @@ kanban-plugin: board
 - [ ] [集群](source/_posts/后端开发/集群.md)
 
 
+## 框架篇
+
+- [ ] [Spring](source/_posts/后端开发/Spring.md)
+
+
+## 微服务篇
+
+
+
+## 消息中间件篇
+
+
+
+## 常见集合篇
+
+
+
+## 并发编程篇
+
+
+
+## JVM虚拟机篇
+
+
+
+## 企业场景篇
+
+
+
 
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false]}
+{"kanban-plugin":"list","list-collapse":[false,false,false,false,false,false,false,false,false,false]}
 ```
 %%
