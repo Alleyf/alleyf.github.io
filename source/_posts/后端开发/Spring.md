@@ -13,7 +13,6 @@ number headings: auto, first-level 1, max 5, start-at 1, 1.1
 
 ## 0.1 Bean
 
-
 ### 0.1.1 线程安全性
 
 严格来说：非线程安全
@@ -160,7 +159,9 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 	- @`EnableAutoConfiguration`：SpringBoot实现自动化配置的核心注解。
 		- @Import({`AutoConfigurationImportSelector`.class})：根据一定的条件Condition条件注解的条件决定是否导入`META-INF/spring.factories`到Spring容器中
 
-## 0.7 Spring框架常见注解
+## 0.7 Spring-SpringMVC-SpringBoot框架常见注解
+
+### 0.7.1 Spring常见注解
 
 | 注解 | 说明 |
 |------|------|
@@ -173,3 +174,23 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 | @Bean | 使用在方法上，标注将该方法的返回值存储到Spring容器中 |
 | @Import | 使用@import导入的类会被Spring加载到Ioc容器中 |
 | @Aspect、@Before、@After、@Around、@Pointcut | 用于切面编程（AOP） |
+
+### 0.7.2 SpringMVC常见注解
+
+| 注解 | 说明 |
+|------|------|
+| @RequestMapping | 用于映射请求路径，可以定义在类上和方法上。用于类上，则表示类中的所有的方法都是以该地址作为父路径 |
+| @RequestBody | 注解实现接收http请求的json数据，将json转换为java对象 |
+| @RequestMapping | 指定请求参数的名称 |
+| @PathVariable | 从请求路径下中获取请求参数(/user/{id})，传递给方法的形式参数 |
+| @ResponseBody | 注解实现将controller方法返回对象转化为json对象响应给客户端 |
+| @RequestHeader | 获取指定的请求头数据 |
+| @RestController | @Controller + @ResponseBody |
+
+### 0.7.3 Springboot常见注解
+
+| 注解 | 说明 |
+|------|------|
+| @SpringBootConfiguration | 组合了 @Configuration 注解，实现配置文件的功能 |
+| @EnableAutoConfiguration | 打开自动配置的功能，也可以关闭某个自动配置的选项 |
+| @ComponentScan | Spring组件扫描 |
