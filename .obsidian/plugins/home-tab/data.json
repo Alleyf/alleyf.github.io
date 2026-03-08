@@ -22,7 +22,20 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_obsidian/学习笔记模板.md",
+      "timestamp": 1772982137874
+    },
+    {
+      "filepath": "source/_posts/课程学习/商品管理系统实战.md",
+      "timestamp": 1772982080966
+    },
+    {
+      "filepath": "source/_posts/后端开发/Java 八股.md",
+      "timestamp": 1772982076244
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,

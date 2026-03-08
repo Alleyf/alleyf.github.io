@@ -3,13 +3,14 @@ title: Kubernetes入门
 date: 2026-03-08 22:58:35
 tags:
   - K8s
-sticky: 80
+sticky: 99
 excerpt: k8s入门（基础介绍，核心概念，实战演练）
 author: fcs
 index_img: https://picsum.photos/800/300.webp?random=202603082258
 lang: zh-CN
 number headings: auto, first-level 1, max 5, start-at 1, 1.1
 ---
+
 ![](https://picsum.photos/800/250)
 
 # 1 🚩引言

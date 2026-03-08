@@ -1,7 +1,8 @@
 ---
 title: Spring
 date: 2026-03-08 22:56:01
-tags: research
+tags:
+  - Spring
 sticky: 80
 excerpt:
 author: fcs
