@@ -22,7 +22,20 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/运维开发/Kubernetes入门.md",
+      "timestamp": 1772981147033
+    },
+    {
+      "filepath": "source/_posts/艺术生活/摄影/人像摄影技巧.md",
+      "timestamp": 1772981032466
+    },
+    {
+      "filepath": "source/gallery/index.md",
+      "timestamp": 1772980711391
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,

@@ -11,13 +11,34 @@
             "id": "53ce4a37edee8082",
             "type": "leaf",
             "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/艺术生活/摄影/人像摄影技巧.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "人像摄影技巧"
+            }
+          },
+          {
+            "id": "3a1e23b07112fd90",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/运维开发/Kubernetes入门.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "Kubernetes入门"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -72,13 +93,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
+                "file": "source/_posts/运维开发/Kubernetes入门.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "conflict-files-obsidian-git 的大纲"
+              "title": "Kubernetes入门 的大纲"
             }
           },
           {
@@ -154,10 +175,12 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "f6a36b9b63f3a735",
+  "active": "3a1e23b07112fd90",
   "lastOpenFiles": [
-    "public/2026/03/d6d392a60f4f.html",
+    "source/_posts/艺术生活/摄影/人像摄影技巧.md",
+    "source/gallery/index.md",
     "conflict-files-obsidian-git.md",
+    "public/2026/03/d6d392a60f4f.html",
     "source/_posts/算法学习/前缀和数组.md",
     "public/archives/2026/03/page/2/index.html",
     "public/archives/2026/03/page/2",
@@ -176,7 +199,6 @@
     "public/2026/03/1c3e19155c6b.html",
     "source/_posts/算法学习/秒杀链表技巧.md",
     "public/2026/03/41b30beb9cc5.html",
-    "public/archives/2026/page/2/index.html",
     "source/_posts/后端开发/调优.md",
     "source/_posts/后端开发/缓存场景.md",
     "source/_posts/算法学习/秒杀数组技巧.md",
@@ -191,7 +213,6 @@
     "source/_posts/后端开发/开发踩坑日记.md",
     "source/_posts/后端开发/SpringCloud-微服务应用.md",
     "source/_posts/后端开发/SpringCloud Alibaba-微服务进阶.md",
-    "source/_posts/后端开发/SpringCloud-微服务基础.md",
     "canvas/Java双链表特性.canvas",
     "public/gallery/images/朋友挚交/FCS01678.jpeg",
     "public/gallery/images/桌面壁纸/cloud.png",
