@@ -1,6 +1,19 @@
-## Bean
+---
+title: Spring
+date: 2026-03-08 22:56:01
+tags: research
+sticky: 80
+excerpt:
+author: fcs
+index_img: https://picsum.photos/800/300.webp?random=202603082256
+lang: zh-CN
+number headings: auto, first-level 1, max 5, start-at 1, 1.1
+---
 
-### 线程安全性
+## 0.1 Bean
+
+
+### 0.1.1 线程安全性
 
 严格来说：非线程安全
 Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在某种程度上说 Spring 的单例 bean 是线程安全的。
@@ -10,7 +23,7 @@ Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在�
 > Spring 框架中有一个@Scope 注解，默认的值就是 singleton，单例的。
 > 因为一般在 spring 的 bean 的中都是注入无状态的对象，没有线程安全问题，如果在 bean 中定义了可修改的成员变量，是要考虑线程安全问题的，可以使用多例或者加锁来解决
 
-### 生命周期
+### 0.1.2 生命周期
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308135138344.png)
 
@@ -23,7 +36,7 @@ Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在�
 7. Bean 的后置处理器 BeanPostProcessor-后置（PostProcessorAfterInitialization）
 8. 销毁 bean（先执行@PreDestroy 注解的方法，再标记 bean 销毁，并不是立即销毁）
 
-## AOP
+## 0.2 AOP
 
 AOP 称为面向切面编程，用于将那些与业务无关，但却对多个对象产生影响的公共行为和逻辑，抽取并封装为一个可重用的模块，这个模块被命名为“切面”（Aspect），减少系统中的重复代码，降低了模块间的耦合度，同时提高了系统的可维护性。
 
@@ -34,7 +47,7 @@ Spring 中内置的事务处理
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308002129182.png)
 
-## Spring 事务
+## 0.3 Spring 事务
 
 其本质是通过 AOP 功能，对方法前后进行拦截，在执行方法之前开启事务，在执行完目标方法之后根据执行情况提交或者回滚事务。
 
@@ -44,7 +57,7 @@ Spring 支持编程式事务管理和声明式事务管理两种方式。
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308002705258.png)
 
-### 事务失效
+### 0.3.1 事务失效
 
 - 异常捕获处理
 - 抛出检查异常
@@ -52,7 +65,7 @@ Spring 支持编程式事务管理和声明式事务管理两种方式。
 - 内部调用（无法被 AOP 动态代理）
 - 异步
 
-## 循环引用
+## 0.4 循环引用
 
 1. 循环依赖：循环依赖其实就是循环引 I 用，也就是两个或两个以上的 bean 互相持有对方，最终形成闭环。比如 A 依赖于 B，B 依赖于 A
 2. 循环依赖在 spring 中是允许存在，spring 框架依据三级缓存已经解决了大部分的循环依赖
@@ -62,7 +75,7 @@ Spring 支持编程式事务管理和声明式事务管理两种方式。
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308141220143.png)
 
-### 三级缓存解决循环依赖
+### 0.4.1 三级缓存解决循环依赖
 
 ```java
 Spring解决循环依赖是通过三级缓存，对应的三级缓存如下所示：
@@ -80,24 +93,24 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 | 二级缓存 | earlySingletonObjects | 缓存早期的 bean 对象（生命周期还没走完）                         |
 | 三级缓存 | singletonFactories | 缓存的是 ObjectFactory，表示对象工厂，用来创建某个对象的       |
 
-### 二级缓存流程图
+### 0.4.2 二级缓存流程图
 
 > 无法解决代理对象的循环依赖问题
 
 ![](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308152936966.png)
 
-### 三级缓存流程图
+### 0.4.3 三级缓存流程图
 
 ![](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308151857287.png)
 
 > 三级缓存可以解决**初始化中的循环依赖**，无法解决**构造器中的循环依赖**；
 > 构造器循环依赖可以通过 **@Lazy 懒/延迟加载** 解决，属性 Bean 被使用时再创建。
 
-## SpringMVC
+## 0.5 SpringMVC
 
-### 执行流程
+### 0.5.1 执行流程
 
-#### 视图阶段（老 I 日 JSP 等）
+#### 0.5.1.1 视图阶段（老 I 日 JSP 等）
 
 四个核心组件： `DispatcherServlet（前端控制器）、 HandlerMapping（处理器映射器）、 HandlerAdapter (处理器适配器)、ViewReslover（视图解析器）`
 
@@ -115,7 +128,7 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 
 ![237|800](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163029940.png)
 
-#### 前后端分离阶段（接口开发，异步）
+#### 0.5.1.2 前后端分离阶段（接口开发，异步）
 
 > 去除了 ViewReslover（视图解析器），经过转换直接返回 json 响应
 
@@ -129,7 +142,7 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 
 ![](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163706891.png)
 
-## SpringBoot自动配置
+## 0.6 SpringBoot自动配置
 
 1. 在SpringBoot项目中的引l导类上有一个注解@SpringBootApplication，这个注解是对三个注解进行了封装，分别是：
 **@SpringBootConfiguration**
@@ -146,7 +159,7 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 	- @`EnableAutoConfiguration`：SpringBoot实现自动化配置的核心注解。
 		- @Import({`AutoConfigurationImportSelector`.class})：根据一定的条件Condition条件注解的条件决定是否导入`META-INF/spring.factories`到Spring容器中
 
-## Spring框架常见注解
+## 0.7 Spring框架常见注解
 
 | 注解 | 说明 |
 |------|------|
