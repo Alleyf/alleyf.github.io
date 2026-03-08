@@ -24,6 +24,10 @@
   "unresolvedLinks": false,
   "recentFilesStore": [
     {
+      "filepath": "conflict-files-obsidian-git.md",
+      "timestamp": 1772947923110
+    },
+    {
       "filepath": "source/_posts/后端开发/事务.md",
       "timestamp": 1772947898608
     },
@@ -38,10 +42,6 @@
     {
       "filepath": "source/_posts/后端开发/Java 八股.md",
       "timestamp": 1772756976210
-    },
-    {
-      "filepath": "source/_posts/算法学习/算法框架模版.md",
-      "timestamp": 1772697389296
     }
   ],
   "bookmarkedFileStore": [],
