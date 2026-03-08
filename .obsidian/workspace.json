@@ -72,12 +72,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           },
           {
@@ -153,8 +154,10 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "53ce4a37edee8082",
+  "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
+    "public/2026/03/d6d392a60f4f.html",
+    "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/前缀和数组.md",
     "public/archives/2026/03/page/2/index.html",
     "public/archives/2026/03/page/2",
@@ -175,7 +178,6 @@
     "public/2026/03/41b30beb9cc5.html",
     "public/archives/2026/page/2/index.html",
     "source/_posts/后端开发/调优.md",
-    "conflict-files-obsidian-git.md",
     "source/_posts/后端开发/缓存场景.md",
     "source/_posts/算法学习/秒杀数组技巧.md",
     "source/_posts/算法学习/多叉树遍历算法详解.md",

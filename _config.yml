@@ -142,7 +142,7 @@ feed:
   content_limit: 140
   content_limit_delim: " "
   order_by: -date
-  icon: http://qnpicmap.fcsluck.top/pics/202311162214229.png
+  icon: http://img.fcs.cloudns.ch/pics/202311162214229.png
   autodiscovery: true
   template:
 
