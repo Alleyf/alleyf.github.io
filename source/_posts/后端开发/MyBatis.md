@@ -23,3 +23,14 @@ number headings: auto, first-level 1, max 5, start-at 1, 1.1
 7. 输出结果映射
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260309004228807.png)
+
+## 0.2 延迟加载
+
+> Mybatis 支持延迟记载，但默认没有开启，在 Mybatis 配置文件中，可以配置是否启用延迟加载 `lazyLoadingEnabled=true|false`。
+
+**原理**
+1. 使用 CGLIB 创建目标对象的代理对象
+2. 当调用目标方法 user.getOrderList()时，进入拦截器 invoke 方法，发现 user.getOrderList()是 null 值，执行 sql 查询 order 列表
+3. 把 order 查询上来，然后调用 `user.setOrderList(List<Order>orderList）`，接着完成 user.getOrderList()方法的调用
+
+![image.png](http://img.fcs.cloudns.ch/pics/20260309010446755.png)

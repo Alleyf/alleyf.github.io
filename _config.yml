@@ -204,8 +204,8 @@ live2d:
     use: https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json
   display:
     position: right # 定位方向 left right top bottom
-    width: 150 # 小人宽度
-    height: 250 #  小人高度
+    width: 200 # 小人宽度
+    height: 350 #  小人高度
     hOffset: -15 # 向 偏移
     vOffset: -15 # 像 偏移
   mobile:
