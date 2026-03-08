@@ -48,39 +48,9 @@
               "icon": "lucide-file",
               "title": "运维排忧解难"
             }
-          },
-          {
-            "id": "fcb41a1fca83977d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_obsidian/学习笔记模板.md",
-                "mode": "source",
-                "source": true,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "学习笔记模板"
-            }
-          },
-          {
-            "id": "5ab740a910e48997",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/前端开发/前端三件套-后端必备.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "前端三件套-后端必备"
-            }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -135,13 +105,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/前端开发/前端三件套-后端必备.md",
+                "file": "source/_posts/运维开发/运维排忧解难.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "前端三件套-后端必备 的大纲"
+              "title": "运维排忧解难 的大纲"
             }
           },
           {
@@ -217,15 +187,29 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "f6a36b9b63f3a735",
+  "active": "dcaf52b75ed6985e",
   "lastOpenFiles": [
-    "public/2026/03/577170a12d78.html",
-    "public/2026/03/0439188f92b4.html",
-    "public/archives/2026/page/3/index.html",
-    "public/archives/2026/page/3",
     "source/_obsidian/学习笔记模板.md",
+    "source/_posts/科研学习/论文总结/​《历史链推理：让LLM像侦探一样破解时序知识图谱！高阶信息+分步推理=预测开挂》.md",
+    "public/2026/03/dcdb2301e296.html",
+    "public/2026/03/03190b2f57f1.html",
+    "public/2026/03/0fe45fd783f7.html",
+    "public/2026/03/b842cb2b1a6f.html",
+    "public/2026/03/beab28088d1d.html",
+    "public/2026/03/5de8f2ca9fb9.html",
+    "public/2026/03/b2a36ab21bb2.html",
+    "public/2026/03/927348303bba.html",
+    "public/archives/2026/03/page/3/index.html",
+    "public/archives/2026/03/page/3",
+    "source/_posts/运维开发/Scrapy-修炼手册.md",
+    "source/_posts/运维开发/各种环境配置.md",
+    "source/_posts/后端开发/SpringBoot+Vue项目实战.md",
+    "source/_posts/后端开发/后端学习.md",
+    "source/_posts/科研学习/论文总结/Paper_Reading_Tables.md",
+    "source/_posts/后端开发/网页开发.md",
+    "source/_posts/后端开发/Spring核心学习.md",
+    "source/_posts/前端开发/前端三件套-后端必备.md",
     "source/_posts/科研学习/机器学习/ML_DL.md",
-    "public/2026/03/a4cbe7a97454.html",
     "source/_posts/课程学习/商品管理系统实战.md",
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/艺术生活/摄影/人像摄影技巧.md",
@@ -233,28 +217,14 @@
     "source/_posts/运维开发/Kubernetes入门.md",
     "source/_posts/后端开发/Spring.md",
     "source/_posts/后端开发/集群.md",
-    "public/2026/03/b42160604d95.html",
-    "public/2026/03/21e41440c16d.html",
-    "public/tags/VOLG/index.html",
-    "public/tags/VOLG",
     "source/gallery/index.md",
     "conflict-files-obsidian-git.md",
-    "public/2026/03/d6d392a60f4f.html",
     "source/_posts/算法学习/前缀和数组.md",
-    "public/archives/2026/03/page/2/index.html",
     "source/_posts/算法学习/框架模版.md",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/后端开发/事务.md",
     "source/_posts/算法学习/算法框架模板.md",
     "source/_posts/算法学习/秒杀链表技巧.md",
-    "source/_posts/后端开发/调优.md",
-    "source/_posts/后端开发/缓存场景.md",
-    "source/_posts/算法学习/秒杀数组技巧.md",
-    "source/_posts/算法学习/多叉树遍历算法详解.md",
-    "source/_posts/算法学习/二叉堆详解.md",
-    "source/_posts/算法学习/二叉树最小深度算法解析.md",
-    "source/_posts/算法学习/algorithm.md",
-    "source/_posts/算法学习/Dateframe—Algorithm.md",
     "canvas/Java双链表特性.canvas",
     "public/gallery/images/朋友挚交/FCS01678.jpeg",
     "public/gallery/images/桌面壁纸/cloud.png",

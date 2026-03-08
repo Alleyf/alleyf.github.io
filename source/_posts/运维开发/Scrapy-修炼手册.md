@@ -1,31 +1,41 @@
 ---
 title: Scrapy-修炼手册
-date: 2023-12-11 14:24:44
+date: 2026-03-08 23:10:56
 tags:
   - Scrapy
   - python
   - 爬虫
-sticky: 85
+sticky: 80
 excerpt: 关于Scrapy爬虫框架的知识点。
 author: fcs
-index_img: https://picsum.photos/800/250
+index_img: https://picsum.photos/800/300.webp?random=202603082310
 lang: zh-CN
 header-left: "![](D:/开发图片/logo32.png)"
+number headings: auto, first-level 1, max 5, start-at 1, 1.1
 ---
+
 ![](https://picsum.photos/800/250)
-# Python 爬虫两个核心语法
-## 迭代器（iterator）
+
+# 1 Python 爬虫两个核心语法
+
+## 1.1 迭代器（iterator）
+
 迭代器相当于一个函数，每次调用都可以通过 next（）函数返回下一个值，如果迭代结束了，则抛出 StopIteration.异常。从遍历的角度看这和列表没什么区别，但它占用内存更少，因为不需要一下就生成整个列表。
 能够使用 for 循环逐项遍历数据的对象，我们把它叫做可迭代对象。例如列表、字典和 rang（）函数都是可迭代对象。可以通过内置的 iter（）函数来获取对应的迭代器对象。如下代码所示，使用迭代器获取列表中的每个元素。
+
 ```python
 iterList = [1, 2, 3, 4, 5]
 iter = iter(iterList) #生成迭代器对象
 print(next(iter))
 print(next(iter))
 ```
+
 ![](http://img.fcs.cloudns.ch/pics/202312112109733.png)
-## 生成器（generator）
+
+## 1.2 生成器（generator）
+
 在 Python 中，把使用了 `yield` 的函数称为生成器(generator)。生成器是一种特殊的迭代器，它形式上和函数很像，只是把 return 换成了 yield。函数在遇到 return 关键字时，会返回值并结束函数。而**生成器在遇到 yield 关键字时，会返回迭代器对象，但不会立即结束，而是保存当前的位置，下次执行时会从当前位置继续执行**。
+
 ```python
 # 列表存储所有斐波那契数列，并返回列表
 def get_fibonacci(max_num):
@@ -43,11 +53,15 @@ def get_fibonacci_generator(max_num):
 for m in get_fibonacci_generator(10):
     print(m,end=" ")
 ```
+
 ![|600](http://img.fcs.cloudns.ch/pics/202312112145953.png)
 
 ---
-# Scrapy 简介
-## 引言
+
+# 2 Scrapy 简介
+
+## 2.1 引言
+
 Scrapy 是一个基于 Python 的开源网络爬虫框架，用于快速、高效地从网页中提取数据。它提供了一套强大的工具和库，帮助用户轻松地创建和管理网络爬虫。Scrapy 支持并发请求、异步处理、数据存储和导出等功能，同时还提供了丰富的文档和教程，方便用户学习和使用。
 Scrapy 的核心是一个引擎、调度器和下载器组成的架构，用户可以通过编写自定义的 Spider 来指定要抓取的网站和提取规则。同时，Scrapy 还提供了命令行工具和 Web 界面，方便用户监控爬取过程并进行调试。Scrapy 框架架构图如下图所示：
 ![|600](http://img.fcs.cloudns.ch/pics/202312121028242.png)
@@ -65,34 +79,48 @@ D --> G
 
 其中 Spider 负责从网站上爬取数据，Crawler 负责协调整个爬虫的流程，Scheduler 负责管理请求队列，Downloader 负责下载网页内容，Pipeline 负责处理爬取到的数据，DupeFilter 负责过滤重复的请求。Requests Queue 用于存储待处理的请求。
 总而言之，Scrapy 是一个功能强大、灵活性高、易于使用的网络爬虫框架，适用于各种规模和类型的网络数据抓取任务。
-## 安装
+
+## 2.2 安装
+
 为了方便管理 python 包，使用 anaconda 创建一个新环境进行 Scrapy 的学习，首先确保已经安装了 anaconda，接着打开 conda cmd 新建一个 python 环境并激活该环境，代码如下所示：
+
 ```sh
 conda create -n master python=3.9
 conda activate master
 ```
+
 在 master 环境中安装 Scrapy 包：
+
 ```sh
 pip install scrapy #通过pip安装
 conda install -c scrapinghub scrapy #通过conda安装
 ```
 
 ---
-# Scrapy 快速上手
-## 起点中文网小说月票榜数据的爬取（静态网页入门）
-### 爬取流程
+
+# 3 Scrapy 快速上手
+
+## 3.1 起点中文网小说月票榜数据的爬取（静态网页入门）
+
+### 3.1.1 爬取流程
+
 在 spider 文件夹下创建的爬虫类按照一下流程进行爬取：
 ![|205](http://img.fcs.cloudns.ch/pics/202312121421234.png)
 启动爬虫后首先执行 `start_requests` 方法对目标地址发起请求，响应成功后自动调用默认回调函数 `parse` 进行数据解析处理，使用 **css 或者 xpath** 语法进行解析获取目标数据，再进行 `yield` 返回，如需进一步爬取需要发起新的请求并 yield 返回。
-### 创建项目
+
+### 3.1.2 创建项目
+
 使用 scrapy 命令创建一个 scrapy 项目，代码如下所示：
+
 ```sh
 scrapy startproject <project_name> [project_dir]
 scrapy startproject QiDianNovel
 ```
+
 创建结果和文件结构如下图所示：
 ![](http://img.fcs.cloudns.ch/pics/202312112254375.png)
 项目结构解析：
+
 ```sh
 E:.
 |   scrapy.cfg
@@ -105,13 +133,19 @@ E:.
     \---spiders
             __init__.py #爬虫初始化文件
 ```
-### 创建爬虫
+
+### 3.1.3 创建爬虫
+
 通过 `scrapy genspider [options] <name> <domain>` 生成爬虫文件，示例代码如下所示：
+
 ```sh
 scrapy genspider qidian_novel https://www.qidian.com/rank/yuepiao/
 ```
-### 编写爬取逻辑
+
+### 3.1.4 编写爬取逻辑
+
 根据需求分析中分析的待爬取网页的源代码结构，编写爬取逻辑如下所示：
+
 ```python
 # -*- coding: utf-8 -*-  
 import scrapy  
@@ -144,17 +178,24 @@ class QidianNovelSpider(Spider):
         if next_page_url is not None and next_page_url != "javascript:;":  
             yield scrapy.Request(next_page_url)
 ```
-### 执行爬取
+
+### 3.1.5 执行爬取
+
 在根目录下使用 `scrapy crawl [options] <spider>` 命令启动爬虫：
+
 ```sh
 scrapy crawl qidian_novel -o novel.csv #结果保存至根目录的novel.csv文件中
 ```
+
 爬取结果如下图所示：
 ![](http://img.fcs.cloudns.ch/pics/202312121355317.png)
 也可以将爬虫文件上传至 ScrapyLab 中执行任务，得到如下结果：
 ![](http://img.fcs.cloudns.ch/pics/202312121354684.png)
-# Scrapy 基本用法
-## 爬虫伪装
+
+# 4 Scrapy 基本用法
+
+## 4.1 爬虫伪装
+
 `scrapy.Request` 对象的参数和说明如下表所示：
 
  | 参数       | 说明                                       |
@@ -172,6 +213,7 @@ scrapy crawl qidian_novel -o novel.csv #结果保存至根目录的novel.csv文�
 | errback    | 错误处理回调函数，处理请求发生错误时的情况  |
 
 可以重写 `start_requests` 函数设置请求头参数对爬虫进行伪装避免被封禁。
+
 ```python
 # 自定义start_requests
 def start_requests(self):
@@ -182,7 +224,9 @@ def start_requests(self):
     for url in self.start_urls:
 	    yield scrapy.Request(url=url, headers=self.headers, callback=self.parse, dont_filter=True)
 ```
-## 响应解析
+
+## 4.2 响应解析
+
 在执行完请求获取到响应 Response 对象后，需要对其进行解析获取目标数据，scrapy 框架中的 Response 对象的常见参数与说明如下表所示：
 
  | 参数       | 说明                               |
@@ -197,8 +241,11 @@ def start_requests(self):
  | text       | 将响应内容解码为 Unicode 字符串      |
  | xpath()    | 对响应内容进行 XPath 查询            |
  | css()      | 对响应内容进行 CSS 选择器查询        |
-### xpath 解析
+
+### 4.2.1 Xpath 解析
+
 Scrapy 框架中的 Response 对象提供了方便的方法来进行 XPath 解析。以下是一个简单的示例，演示如何在 Scrapy 中使用 Response 对象进行 XPath 解析：
+
 ```python
 import scrapy
 class MySpider(scrapy.Spider):
@@ -210,10 +257,12 @@ class MySpider(scrapy.Spider):
         for title in titles:
             print(title)
 ```
+
 在上面的示例中，首先定义了一个名为 MySpider 的 Spider 类，并指定了要爬取的起始 URL。然后在 parse 方法中，使用 response 对象的 xpath 方法对页面进行解析，提取出所有 h1 标签中的文本内容，并将其打印出来。
 需要注意的是，在 Scrapy 中使用 response 对象的 xpath 方法时，返回的是一个 SelectorList 对象，可以通过 extract()方法将其转换为 Python 列表，从而获取所需的数据。
 除了 xpath 之外，Scrapy 还支持 CSS 选择器和正则表达式等方式进行页面解析。不同的选择器适用于不同情况下的页面结构和数据提取需求。
 小说爬取示例中的数据解析方式就采取的是 xpath：
+
 ```python
     def parse(self, response):  # 解析函数  
         # 获取小说信息列表  
@@ -234,7 +283,9 @@ class MySpider(scrapy.Spider):
                 'abstract': abstract  
             }  
 ```
-### css 解析
+
+### 4.2.2 Css 解析
+
 CSS 全称 Cascading Style Sheets，即层叠样式表，用于表现 HTML 或 XML 的样式。CSS 表达式的语法比 XPath 简洁，但是功能不如 XPath 强大，大多作为 XPath 的辅助。
 scrapy 中的 css 表达式用法和示例如下表可见：
 
@@ -256,15 +307,20 @@ scrapy 中的 css 表达式用法和示例如下表可见：
  | `E::text`                         | 获取 E 元素的文本                     | `h1::text`                                   |
 
 例如，假设我们想要从一个网页中提取所有标题的文本信息，可以这样做：
+
 ```python
 titles = response.css('h1::text').extract()
 ```
+
 这个代码将使用 css 选择器找到所有 h1 标签，并提取其文本内容存储在 titles 变量中。如果我们想要找到所有 class 为"article"的 div 标签下的段落文本内容，可以这样做：
+
 ```python
 paragraphs = response.css('div.article > p::text').extract()
 ```
+
 这个代码将使用 css 选择器找到所有 class 为"article"的 div 标签下的所有段落标签，并提取其文本内容存储在 paragraphs 变量中。
 改写小说信息爬取示例中的解析方式：
+
 ```python
 def parse(self, response):  # 解析函数  
     # 获取小说信息列表  
@@ -291,7 +347,9 @@ def parse(self, response):  # 解析函数
             'abstract': abstract  
         }  
 ```
-## Item 封装数据
+
+## 4.3 Item 封装数据
+
 前面，我们使用 Spider 从页面中提取数据的方法，并且将提取出来的字段保存于字典中。字典使用虽然方便，但也有它的缺陷：
 - 字段名**拼写容易出错且无法检测**到这些错误。
 - 返回的数据类型无法**确保一致性**。
@@ -317,7 +375,9 @@ item['status'] = status
 item['abstract'] = abstract  
 yield item
 ```
-## ItemLoader 填充数据
+
+## 4.4 ItemLoader 填充数据
+
 > *统一解析与封装操作，简化数据封装过程*。
 
 目前为止我们爬取的数据的字段较少，但是当项目很大，提取的字段数以百计时，数据的提取规则也会越来越多，再加上还要对提取到的数据做转换处理，代码就会变得庞大，维护起来十分困难。       
@@ -339,7 +399,9 @@ def parse(self, response):  # 解析函数
         novel.add_css("abstract", 'p.intro::text')  
         yield novel.load_item()
 ```
+
 上面返回值 novel.load_item()是一个字典，字典中包含每个字段的列表，需要进一步处理得到需要的值.
+
 ```json 
 {
  'abstract': ['一名后世的化妆师，穿越过去，吸收了两个人的记忆。追查日谍，捣毁无数日谍组织，抓捕一名又一名日谍的楚凌云，同时伪装成日本人，深入敌群，套取情报，周旋在日本高层之中。在那个动荡的年代，楚凌云用自己的机智和智慧，为祖国的烽火事业贡献着自己的力量，立下了不可磨灭的功勋。'],
@@ -349,7 +411,9 @@ def parse(self, response):  # 解析函数
  'title': ['谍影凌云']
 }
 ```
-## pipeline 处理数据
+
+## 4.5 Pipeline 处理数据
+
 当 Spider 将收集到的数据封装为 Item 后，它将会被传递到 Item Pipeline(项目管道)组件中等待进一步处理。
 - 清理数据
 - 验证数据的有效性
@@ -358,12 +422,15 @@ def parse(self, response):  # 解析函数
 - 将数据保存到数据库中
 
 pipeline 默认是关闭的，需要在 `setting.py` 中开启 ITEM_PIPELINES :
+
 ```python
 ITEM_PIPELINES = {  
    "QiDianNovel.pipelines.QidiannovelPipeline": 300,  
 }
 ```
+
 接着编写 `pipelines.py` 处理逻辑对爬取返回的每个 item 进行处理：
+
 ```python
 class QidiannovelPipeline:  
     def __init__(self):  
@@ -380,7 +447,7 @@ class QidiannovelPipeline:
 
 ---
 
-## 文件和图片下载
+## 4.6 文件和图片下载
 
 基于文件下载在爬虫中的普遍性和实用性，Scrapy 提供了文件管道 `FilesPipeline` 用于实现文件的下载。你也可以扩展 FilesPipeline,实现自定义的文件管道功能。
 1. 在 Spider 中，将想要下载的文件 URL 地址保存到一个列表中，并赋给 key 为 file_urls 的 Item 字段中(`item["file_urls"]`)。
@@ -394,13 +461,15 @@ class QidiannovelPipeline:
 
 ![|500](http://img.fcs.cloudns.ch/pics/202312172000836.png)
 
-### 文件下载
-#### 爬取 seaborn 案例源文件
+### 4.6.1 文件下载
+
+#### 4.6.1.1 爬取 Seaborn 案例源文件
 
 人工智能、大数据领域的学习者和开发者，对 seaborn 一定不会感到陌生。它是一个免费的、基于 Python 的数据统计可视化库，它提供的高级界面，能够绘制极富吸引力且信息丰富的统计图形。图中就是通过 seaborn,展示的统计图形。
 爬取地址为：[Example gallery — seaborn 0.9.0 documentation](http://seaborn.pydata.org/archive/0.9/examples/) 本项目要求实现将 seaborn 中所有应用案例的源文件下载到本地。
 
 1. 定义数据结构：
+
 ```python
    class SeabornItem(scrapy.Item):
     # define the fields for your item here like:
@@ -408,7 +477,9 @@ class QidiannovelPipeline:
     files = scrapy.Field() # 下载的文件信息（文件名，下载路径）
 
 ```
+
 2. 爬取解析逻辑实现：
+
 ```python
 from scrapy import Request
 from scrapy.http import Request
@@ -441,11 +512,12 @@ class SeabornSpider(Spider):
 
 3. 执行上述爬虫，由于网络问题，目标网站是外网，因此无法访问成功。
 
-#### 爬取国家法律法规数据库
+#### 4.6.1.2 爬取国家法律法规数据库
 
 为了方便学习查阅国家法律法规，合理获取法条信息，用于学习研究，以[国家法律法规数据库](https://flk.npc.gov.cn/fl.html)为目标获取法律法规文件。
 
 1. 定义数据结构
+
 ```python
   class LawItem(scrapy.Item):
     # define the fields for your item here like:
@@ -454,7 +526,9 @@ class SeabornSpider(Spider):
     file_name = scrapy.Field() # 文件名
     file_type = scrapy.Field() # 文件类型 
 ```
+
 2. 定义文件下载保存 pipeline
+
 ```python
 from scrapy.pipelines.files import FilesPipeline
 from scrapy import Request
@@ -465,7 +539,9 @@ class SaveFilePipeline(FilesPipeline):
         folder_name = item['file_type'] # 保存的文件夹：根据文件类型分类保存
         return folder_name + '/' + file_name
 ```
+
 3. 修改全局配置文件
+
 ```python
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0"
 ROBOTSTXT_OBEY = True
@@ -475,7 +551,9 @@ ITEM_PIPELINES = {
    "Seaborn.pipelines.SaveFilePipeline": 300,
 }
 ```
+
 4. 编写爬取解析逻辑
+
 ```python
 from scrapy.http import Request,FormRequest
 from scrapy.spiders import Spider
@@ -537,8 +615,7 @@ class LawSpider(Spider):
 
 ![|500](http://img.fcs.cloudns.ch/pics/202312181414603.png)
 
-
-### 图片下载
+### 4.6.2 图片下载
 
 Scrapy 还提供了图片管道 ImagesPipeline 用于实现图片的下载，也可以扩展 ImagesPipeline,实现自定义的图片管道功能。
 图片也是文件，下载图片的本质也是下载文件，ImagesPipeline 继承于 FilesPipeline,使用上和 FilesPipeline 基本一致，只是在使用的 item 字段和配置选项上有所差别，如下表所示。
@@ -546,14 +623,14 @@ Scrapy 还提供了图片管道 ImagesPipeline 用于实现图片的下载，也
 ![](http://img.fcs.cloudns.ch/pics/202312181422225.png)
 
 下载图片必须安装 Pillow 依赖才可以使用：
+
 ```sh
 pip install Pillow
 ```
 
+#### 4.6.2.1 爬取彼岸图网图片
 
-#### 爬取彼岸图网图片
-
-##### 需求分析
+##### 4.6.2.1.1 需求分析
 
 1. 下载彼岸图网中不同主题的第一页图片
 2. 下载后的图片名称不变
@@ -561,10 +638,10 @@ pip install Pillow
 4. 每张图片同时生成两张大小不同的缩略图
 5. 忽略尺寸过小的图片（高或宽低于 10 像素）
 
-
-##### 逻辑实现
+##### 4.6.2.1.2 逻辑实现
 
 1. 数据结构定义：
+
 ```python
 class BianimageItem(scrapy.Item):
     # define the fields for your item here like:
@@ -574,6 +651,7 @@ class BianimageItem(scrapy.Item):
 ```
 
 2. 图片下载 pipeline 自定义设置：
+
 ```python
 from scrapy.pipelines.images import ImagesPipeline
 class SaveImagePipeline(ImagesPipeline):
@@ -597,6 +675,7 @@ class SaveImagePipeline(ImagesPipeline):
 ```
 
 3. 全局配置文件设置：
+
 ```python
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0"
 
@@ -619,6 +698,7 @@ ITEM_PIPELINES = {
 ```
 
 4. 爬取解析逻辑：
+
 ```python
 # -*- coding: utf-8 -*-
 from scrapy import Spider,Request
@@ -679,14 +759,13 @@ class ImageSpider(Spider):
 
 ![](http://img.fcs.cloudns.ch/pics/202312181656520.png)
 
-
-
 ---
-# 实战案例
 
-## 链家网二手房信息（列表--->详情多页面数据传递爬取）
+# 5 实战案例
 
-### 需求分析
+## 5.1 链家网二手房信息（列表--->详情多页面数据传递爬取）
+
+### 5.1.1 需求分析
 
 链接地址： https://wh.lianjia.com/ershoufang/
 
@@ -724,7 +803,7 @@ class ImageSpider(Spider):
 > 7. 启用 Pipeline
 > 8. 运行爬虫
 
-### 初步爬取
+### 5.1.2 初步爬取
 
 在 `items.py` 中定义数据格式：
 
@@ -813,7 +892,7 @@ class LianjiaSpider(Spider):
 
 ![](http://img.fcs.cloudns.ch/pics/202312141047710.png)
 
-### 数据过滤
+### 5.1.3 数据过滤
 
 对于房屋面积、单价只保留数字即可取出多余的文字，对于缺失房屋朝向字段的数据进行删除。
 
@@ -881,10 +960,9 @@ cmdline.execute("scrapy crawl lianjia_home".split())
 
 ![](http://img.fcs.cloudns.ch/pics/202312141145611.png)
 
+### 5.1.4 持久存储（数据库）
 
-### 持久存储（数据库）
-
-#### Mysql 数据库
+#### 5.1.4.1 Mysql 数据库
 
 1. python 安装 mysql 库便于使用 python 直接操作 mysql 数据库，首先需要安装 mysqlclient 第三方库：
 
@@ -897,6 +975,7 @@ pip install mysqlclient
 ![](http://img.fcs.cloudns.ch/pics/202312141456882.png)
 
 3. 编写 pipeline 将数据持久化存储到 mysql 数据库：
+
 ```python
 import MySQLdb
 class MysqlPipeline(object): #处理item的管道 ，将 item 插入数据库中
@@ -921,6 +1000,7 @@ class MysqlPipeline(object): #处理item的管道 ，将 item 插入数据库中
 ```
 
 4. 修改 `setting.py` 启用 `item_pipelines`:
+
 ```python
    ITEM_PIPELINES = {
    "QiDianNovel.pipelines.QidiannovelPipeline": 300, #首先数据清洗过滤
@@ -938,8 +1018,7 @@ MYSQL_DB = 'qidian'
 
 ![](http://img.fcs.cloudns.ch/pics/202312141500420.png)
 
-#### MongoDB 数据库
-
+#### 5.1.4.2 MongoDB 数据库
 
 **基础用法：**
 
@@ -976,7 +1055,6 @@ result = db_collection.delete_many({"type":"历史"})
 8. #关闭数据库
 db_client.close()
 ```
-
 
 1. python 安装 mongodb 库便于使用 python 直接操作 mongodb 数据库，首先需要安装 pymongo 第三方库：
 
@@ -1029,15 +1107,13 @@ MongoDB = {
 
 ![|600](http://img.fcs.cloudns.ch/pics/202312141632051.png)
 
-
-#### Redis 数据库
+#### 5.1.4.3 Redis 数据库
 
 1. python 安装 redis 库便于使用 python 直接操作 redis 数据库，首先需要安装 redis 第三方库：
 
 ```sh
 pip install redis
 ```
-
 
 2. 编写 pipeline 将数据持久化存储到 redis 数据库：
 
@@ -1081,11 +1157,12 @@ Redis = {
 ![|975](http://img.fcs.cloudns.ch/pics/202312151113905.png)
 
 ---
-## QQ 音乐榜单歌曲（访问 json 数据接口解析）
+
+## 5.2 QQ 音乐榜单歌曲（访问 Json 数据接口解析）
 
 [流行指数榜 - QQ音乐-千万正版音乐海量无损曲库新歌热歌天天畅听的高品质音乐平台！](https://y.qq.com/n/ryqq/toplist/4)的数据以 js 动态渲染，可以直接采用开发者提供的 https://c.y.qq.com/v8/fcg-bin/fcg_v8_toplist_cp.fcg?&topid=4 访问该接口可以直接返回排行榜 `json` 数据。
 
-### 定义数据结构
+### 5.2.1 定义数据结构
 
 在 `items.py` 中定义需要爬取的数据的结构：
 
@@ -1098,7 +1175,7 @@ class KwmusicItem(scrapy.Item):
     interval = scrapy.Field() # 时长
 ```
 
-### 编写爬取逻辑
+### 5.2.2 编写爬取逻辑
 
 在 `spiders` 文件夹下新建 `music_spider.py` 编写爬虫类和爬取解析逻辑：
 
@@ -1133,7 +1210,7 @@ class MusicSpider(Spider):
             yield item
 ```
 
-### 数据存储与启动
+### 5.2.3 数据存储与启动
 
 将获取的信息保存为 `music.json` 文件，编写 `start.py` 脚本进行爬取并保存：
 
@@ -1145,13 +1222,15 @@ if __name__ == "__main__":
 ```
 
 ---
-# Selenium 实现动态页面爬取
+
+# 6 Selenium 实现动态页面爬取
 
 **对于 js 动态渲染的数据且请求链接经过参数加密动态生成毫无规律时无法通过指定地址进行爬取时，使用 Selenium 进行爬取。**
 
-## Selenium 安装
+## 6.1 Selenium 安装
 
 1. 安装 python 库 selenium
+
 ```sh
 pip install selenium
 ```
@@ -1175,18 +1254,21 @@ http://npm.taobao.org/mirrors/chromedriver/
 3. 下载 [Download PhantomJS](https://phantomjs.org/download.html) 无头浏览器，提高爬虫效率
 
 ---
-## 爬取豆瓣中国大陆电影（js 动态渲染或者需要手动下滑等操作网页）
 
-#### 需求分析
+## 6.2 爬取豆瓣中国大陆电影（js 动态渲染或者需要手动下滑等操作网页）
+
+#### 6.2.1.1 需求分析
+
 豆瓣电影网址为 [选电影](https://movie.douban.com/explore) 。页面默认显示 20 条电影信息，将页面拉到最底端，会再加载 20 条信息。因此，如果想要查看更多电影，就必须不断下拉页面。本项目希望使用网络爬虫技术，将尽量多的热点新闻爬取下来保存于 CSV 文件中。
 爬取的字段有：电影标题、年份、评分、导演、演员、来源、影评。
 
-#### 方案设计
+#### 6.2.1.2 方案设计
 
 ![|550](http://img.fcs.cloudns.ch/pics/202312151546447.png)
 
 由于 PhantomJS 浏览器在新版本的 selenium 中已经被弃用，因此采用 firefox 浏览器进行爬取
-#### 逻辑实现
+
+#### 6.2.1.3 逻辑实现
 
 1. **定义数据结构**：
 
@@ -1332,10 +1414,10 @@ if __name__ == "__main__":
 ![](http://img.fcs.cloudns.ch/pics/202312151800702.png)
 
 ---
-# Splash 实现动态页面爬取
 
+# 7 Splash 实现动态页面爬取
 
-## Splash 简介
+## 7.1 Splash 简介
 
 Splash 提供了一个 HTTP API，可以接收 URL 和一些可选参数，并返回渲染后的 HTML。Scrapy 可以利用 Splash 的 API 来请求页面并处理 JavaScript 渲染，实现对动态网页的爬取和数据提取。
 
@@ -1354,7 +1436,8 @@ Splash 支持以下功能：
 2. Docker: 一种容器引擎，Splash 需要在 Docker 中安装和运行。
 3. Scrapy-Splash: 实现 Scrapy 中使用 Splash 的模块。
 
-## 环境搭建
+## 7.2 环境搭建
+
 1. 安装 Docker
 2. 运行 Docker
 3. 拉取和开启 Splash:
@@ -1370,18 +1453,18 @@ Splash 成功安装后，最后就要安装 Splash 对应的 Python 库了，命
 
 ![|600](http://img.fcs.cloudns.ch/pics/202312152155132.png)
 
+## 7.3 爬取苏宁易购中的 Iphone 手机信息（利用 Splash 爬取 Js 动态内容）
 
-## 爬取苏宁易购中的 iphone 手机信息（利用 Splash 爬取 js 动态内容）
-
-### 需求分析
+### 7.3.1 需求分析
 
 苏宁易购的首页如下图左所示，网址为 [苏宁易购(Suning.com)-家电家装成套购，专注服务省心购！](https://www.suning.com/)。在页面的搜索栏中输入“iphone”,回车，就会跳转到 iphone 手机的商品销售页面，网址为 https://search.suning.com/iphone/ 如下图右所示。页面默认显示一定条手机信息，将页面往下拉，会不断加载更多手机信息，一页最多有 119 个 ipone 手机的商品信息。本项目希望使用 Splash,将尽量多的 iphone 商品销售信息爬取下来保存于 CSV 文件中。爬取的字段有：商品标题、价格、好评率和店铺名称。
 
 ![](http://img.fcs.cloudns.ch/pics/202312152154460.png)
 
-### 逻辑实现
+### 7.3.2 逻辑实现
 
 1. setting.py 配置 splash 的 spider 中间件和下载中间件：
+
 ```python
 # 支持 cache args
 SPIDER_MIDDLEWARES = {
@@ -1406,7 +1489,9 @@ HTTPCACHE_STORAGE = "scrapy_splash.SplashAwareFSCacheStorage"
 # 设置去重过滤器
 DUPEFILTER_CLASS = "scrapy_splash.SplashAwareDupeFilter"
 ```
+
 2. 定义数据结构：
+
 ```python
 class SuningyigoItem(scrapy.Item):
     # define the fields for your item here like:
@@ -1415,7 +1500,9 @@ class SuningyigoItem(scrapy.Item):
     comment_count = scrapy.Field() # 评论数
     store_name = scrapy.Field() # 店铺名称
 ```
+
 3. 实现爬取解析逻辑：
+
 ```python
 #iphone_spider .py
 from scrapy import Request
@@ -1483,29 +1570,32 @@ class IphoneSpider(Spider):
 
 ![|700](http://img.fcs.cloudns.ch/pics/202312161129156.png)
 
+## 7.4 起点个人书架书籍爬取（携带 Cookie 自动登录）
 
-## 起点个人书架书籍爬取（携带 cookie 自动登录）
-
-### 需求分析
+### 7.4.1 需求分析
 
 图为登录起点中文网后，“我的书架”页面，地址为： https:/my.qidian.com/bookcase 。书架中罗列了用户加入书架的小说信息，有：类别、书名、更新时间、作者等。本项目的目标就是要将“我的书架”中的所有小说信息爬取下来。字段有：类别、书名、更新时间和作者。
 
-### 依赖安装
+### 7.4.2 依赖安装
 
 1. cookie 获取库
+
 ```sh
 pip install browsercookie #旧版
 pip install browser_cookie3 -U #新版 （推荐）
 ```
+
 2. 密码加密库
+
 ```sh
 pip install pycryptodome #旧版
 pip install pycryptodomex #新版 （推荐）
 ```
 
-### 逻辑实现
+### 7.4.3 逻辑实现
 
 1. 数据结构定义：
+
 ```python
 class QidianloginItem(scrapy.Item):
     # define the fields for your item here like:
@@ -1514,6 +1604,7 @@ class QidianloginItem(scrapy.Item):
     author = scrapy.Field() # 作者
     update_time = scrapy.Field() # 更新时间
 ```
+
 2. spider 爬取解析逻辑实现（**核心在于携带 cookie 免除登录，适合可以自动登录的网站**）：
 
 ```python
@@ -1626,15 +1717,15 @@ class QidianLoginSpider(Spider):
 
 ---
 
-# 反爬虫反制措施
+# 8 反爬虫反制措施
 
-## 降低请求频率
+## 8.1 降低请求频率
 
 降低请求频率的做法，不仅仅是为了避开网站的侦测，更重要的是体现出了一个爬虫专家基本的素质。我们应该对能够获取免费数据心怀感恩，而不是恶意攻击网站，致其带来很大的带宽压力，甚至瘫痪。毕竟还是有许多网站，对爬虫还是比较宽容的。
 对于 Scrapy 框架来说，设置请求的频率（即下载延迟时间）非常简单。在配置文件 settings.py 中设置 DOWNLOAD DELAY 即可，以下代码设置下载延迟时间为 3 秒，即两次请求间隔 3 秒。
 `DOWNLOAD DELAY=3 #设置下载延迟时间为3秒 `
 
-## 修改请求头
+## 8.2 修改请求头
 
 网站可能会对 HTTP 请求头的每个属性做“是否具有人性”的检查。
 
@@ -1647,19 +1738,21 @@ class QidianLoginSpider(Spider):
 | `Accept-Encoding` | gzip, deflate, br                                                                     |
 | `Accept-Language` | zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2                           | 
 
-## 禁用 Cookie
+## 8.3 禁用 Cookie
 
 有些网站会通过 Cookie 来发现爬虫的轨迹。网站会通过 Cookie 跟踪你的访问过程，如果发现了爬虫异常行为就会中断你的访问，比如极为快速地填写表单，或者浏览大量页面。虽然这些行为可以通过关闭并重新连接或者改变 IP 地址来伪装，但是如果 Cookie 暴露了你的身份，再多努力也是白费。因此，如果不是特殊需要（如需要保持持续登录的状态，Cookie 还是需要的)，可以禁用 Cookie,这样网站就无法通过 Cookie 来侦测到爬虫了。Scrapy 中禁止 Cookie 功能也非常简单，在配置文件 `settings.py` 中将 COOKIES_ENABLED 设置为 False 即可（默认是 True),如下代码所示：
+
 ```python
 Disable cookies (enabled by default)
 COOKIES ENABLED False
 ```
 
-## 伪装成随机浏览器
+## 8.4 伪装成随机浏览器
 
 前面我们都是通过 User-Agent 将爬虫伪装成固定浏览器，但是对于警觉性高的网站，会侦测到这一反常现象，即持续访问网站的是同一种浏览器。因此，每次请求时，可以随机伪装成不同类型的浏览器。Scrapy 中的中间件 UserAgentMiddleware 就是专门用于设置 User-Agent 的。
 
 1. **手动指定 user-agent 池**：
+
 ```python
 #setting .py
 My_USER_AGENT = [
@@ -1703,7 +1796,7 @@ class QidiannovelUserAgentMiddleware(UserAgentMiddleware):
 fake-useragent 会随机给出一个 user-agent：
 `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Safari/537.36`
 
-## 更换 IP 地址
+## 8.5 更换 IP 地址
 
 建立网络爬虫的第一原则是：所有信息都可以伪造。你可以使用非本人的邮箱发送邮件，通过命令自动化控制鼠标的行为，或者通过某个浏览器耗费网站流量来吓唬网管。但是有一件事是不能作假的，那就是你的 IP 地址。封杀 IP 地址这种行为，也许是网站的最后一步棋，不过有效。为了避免 IP 地址被封杀的方法：HTTP 代理。
 
@@ -1711,17 +1804,19 @@ ip 代理服务器分类：
 
 ![](http://img.fcs.cloudns.ch/pics/202312161726358.png)
 
-
-### 代理中间件（只需要设置代理地址即可）
+### 8.5.1 代理中间件（只需要设置代理地址即可）
 
 1. 安装依赖库：
+
 ```sh
 pip install scrapy-user-agents scrapy-rotating-proxies
 ```
+
 2. 获取 HTTP 代理地址和端口号：
 通过购买代理服务商的服务获取
 3. 配置 Scrapy 设置
    - 添加 `DOWNLOADER_MIDDLEWARES` 代理中间件：
+
 ```python
      DOWNLOADER_MIDDLEWARES = {
    "scrapy.contrib.downloaderniddleware.useragent.UserAgentMiddleware": None,
@@ -1730,7 +1825,9 @@ pip install scrapy-user-agents scrapy-rotating-proxies
    "scrapy_rotating_proxies.mdddlewares.BanDetectionMiddleware": 628.
 }
 ```
+
    - 添加 `ROTATING_PROXY_LIST`，并将其值设置为你的 HTTP 代理地址和端口号的列表
+
 ```python
 """代理 IP 池"""
 ROTATING_PROXY_LIST = [
@@ -1740,6 +1837,7 @@ ROTATING_PROXY_LIST = [
 ```
 
 4. spider 爬取解析类应用代理,继承 `RotatingProxyMixin` 类
+
 ```python
 from scrapy.spiders import CrawlerSpider
 from scrapy_rotating_proxies import RotatingProxyMixin
@@ -1747,8 +1845,7 @@ from scrapy_rotating_proxies import RotatingProxyMixin
 class QidianNovelSpider(RotatingProxyMixin,CrawlerSpider):
 ```
 
-
-### 免费代理获取
+### 8.5.2 免费代理获取
 
 爬取站大爷站点的免费 ip 代理：
 
@@ -1821,7 +1918,7 @@ def error_back(self,failure):
     self.logger.error((repr(failure)))
 ```
 
-### 静态代理（指定 ip pool 写死）
+### 8.5.3 静态代理（指定 Ip Pool 写死）
 
 scrapy 使用静态代理 ip
 
@@ -1864,8 +1961,7 @@ PROXY_LIST = [
 
 这样当 Scrapy 发送请求时，会随机选择一个静态代理 IP 来发起请求。注意需要确保你拥有合法的静态代理 IP，并且能够成功连接到目标网站。
 
-
-### 动态代理（从代理池数据库中获取代理）
+### 8.5.4 动态代理（从代理池数据库中获取代理）
 
 代理地址存储于 redis 数据库中，数据类型为 set 集合，每一条数据类似：` http://xxx.xxx.xxx.xxx:port`
 下面举例说明如何动态随机获取代理池中的代理地址去请求目标访问地址：
@@ -2004,28 +2100,28 @@ class QidianNovelSpider(Spider):
 
 ---
 
-# 分布式爬虫
-## Scrapy-Redis 实现分布式爬虫
+# 9 分布式爬虫
 
-### 分布式爬虫爬取彼岸图网图片
+## 9.1 Scrapy-Redis 实现分布式爬虫
 
-#### 需求分析
+### 9.1.1 分布式爬虫爬取彼岸图网图片
+
+#### 9.1.1.1 需求分析
 
 上一章我们实现了彼岸图网图片的下载，但是由于下载的图片量较大，单机独立执行的效率就会比较低。因此需要将其改造为分布式爬虫，实现多机联合，共同完成图片下载任务。
 
-
-#### 方案设计
+#### 9.1.1.2 方案设计
 
 ![](http://img.fcs.cloudns.ch/pics/202312181742418.png)
 
 ![](http://img.fcs.cloudns.ch/pics/202312182040531.png)
 
-
-#### 逻辑实现
+#### 9.1.1.3 逻辑实现
 
 修改原项目部分代码即可实现分布式多机对协作执行同一爬虫任务。
 
 1. 全局配置文件
+
 ```python
 # 设置调度器
 SCHEDULER = "scrapy_redis.scheduler.Scheduler"
@@ -2038,7 +2134,9 @@ ITEM_PIPELINES = {
   "BianImage.pipelines.SaveImagePipeline": 300,
 }
 ```
+
 2. 爬取解析逻辑取消 start_requests 方法（**从 redis 中获取起始请求**）
+
 ```python
 # -*- coding: utf-8 -*-
 from scrapy import Spider,Request
@@ -2083,6 +2181,7 @@ class ImageSpider(RedisSpider):
 ```
 
 3. 在 redis 中添加起始请求信息（键名为 `bianimage:start_urls` 的列表，先 `lpush bianimage:start_urls 123` 后在修改 123 为以下 json 字符串信息---> `LPUSH "bianimage:start_urls" "{\"url\":\"https://pic.netbian.com\",\"meta\":{\"job-id\":\"123img\",\"start-date\":\"dd/mm/yy\"}}"`）
+
 ```json
   {
     "url": "https://pic.netbian.com",
@@ -2092,7 +2191,6 @@ class ImageSpider(RedisSpider):
     }
 } 
 ```
-
 
 ![](http://img.fcs.cloudns.ch/pics/202312182125893.png)
 
@@ -2105,12 +2203,13 @@ class ImageSpider(RedisSpider):
 ![](http://img.fcs.cloudns.ch/pics/202312182219620.png)
 
 ---
-## 使用 Scrapyd 部署分布式爬虫
+
+## 9.2 使用 Scrapyd 部署分布式爬虫
 
 Scrapyd 是一个部署和管理 Scrapy 爬虫的工具，它可以通过一系列 HTTP 接口实现远程部署、启动、停止和删除爬虫程序。Scrapyd 还可以管理多个爬虫项目，每个项目可以上传多个版本，但只执行最新版。
 此外，Scrapyd 还提供了一个简洁的 Web 页面，用于监视正在运行的爬虫进程和查看访问日志，访问地址为 http://localhost:6800 
 
-### Scrapyd 的安装及运行
+### 9.2.1 Scrapyd 的安装及运行
 
 1. 准备工作
 在安装 Scrapyd 之前，要确保爬虫服务器已经搭建好运行分布式爬虫需要的环境，这里安装的是：
@@ -2119,6 +2218,7 @@ Scrapyd 是一个部署和管理 Scrapy 爬虫的工具，它可以通过一系�
 - Scrapy-Redis
 2. 安装 Scrapyd
 使用 pip 命令安装 Scrapyd
+
 ```sh
 pip install scrapyd
 ```
@@ -2171,8 +2271,7 @@ daemonstatus.json = scrapyd.webservice.DaemonStatus
 
 ![|500](http://img.fcs.cloudns.ch/pics/202312191040373.png)
 
-
-### Scrapyd 功能介绍
+### 9.2.2 Scrapyd 功能介绍
 
 1. addversion.json:上传 Scrapy 项目或者更新项目版本到爬虫服务器
 2. daemonstatus.json:查看 Scrapyd 当前的服务和任务状态
@@ -2185,13 +2284,14 @@ daemonstatus.json = scrapyd.webservice.DaemonStatus
 9. delversion.json:删除某个项目的某个版本
 10. delproject.json:删除指定项目
 
-### 使用 Scrapyd-Clinet 批量部署
+### 9.2.3 使用 Scrapyd-Clinet 批量部署
 
 Scrapyd-Client 的功能主要有两个：
 - 将项目打包成 egg 文件。
 - 将 egg 文件通过 Scrapyd 的 addversion.json 接口上传到目标服务器。
 1. 安装 Scrapyd-Client
 使用 pip 命令安装 Scrapyd-Client。
+
 ```sh
 pip install scrapyd-client
 pip install pywin32
@@ -2200,6 +2300,7 @@ pip install pywin32
 
 2. 推送项目到 scrapyd 中
 修改 `scrapy.cfg` 文件配置推送目标地址：
+
 ```python
 [settings]
 default = BianImage.settings
@@ -2216,7 +2317,9 @@ project = BianImage
 url=http://192.168.0.107:6800/
 project = BianImage
 ```
+
 在 anaconda 的 `master` 环境下在启动 scrapyd 后**切换到爬虫项目根目录**下执行以下命令：
+
 ```sh
 scrapyd-deploy #默认推送deploy项
 scrapyd-deploy myslave1/myslave2 #推送到其他爬虫服务器
@@ -2224,9 +2327,11 @@ scrapyd-deploy myslave1/myslave2 #推送到其他爬虫服务器
 
 3. 启动爬虫项目
    下面就可以使用 Scrapyd 提供的 HTTP 接口 schedule.json,启动爬虫了。命令如下：
+
 ```sh
 curl http://127.0.0.1:6800/schedule.json -d project=BianImage -d spider=bianimage
 ```
+
 执行命令后返回如下结果则表明启动成功：
 `{"node_name": "Alleyf", "status": "ok", "jobid": "2b7fa8179e4111ee8991004238aafa7c"}`
 ![](http://img.fcs.cloudns.ch/pics/202312191543963.png)
@@ -2234,20 +2339,24 @@ curl http://127.0.0.1:6800/schedule.json -d project=BianImage -d spider=bianimag
 ![](http://img.fcs.cloudns.ch/pics/202312191543569.png)
 
 ---
-## 使用 Docker 部署分布式爬虫
 
-### 问题
+## 9.3 使用 Docker 部署分布式爬虫
+
+### 9.3.1 问题
+
 1. 环境搭建问题：每台服务器的系统环境各不相同，在配置 Python 和 Scrpayd 环境时，难免会遇到各种兼容性和版本冲突的问题。
 2. 服务启动问题：Scrapyd 服务需要手动启动，一旦目标服务器将其关闭，需要登录服务器，重新启动。
 
-### docker
+### 9.3.2 Docker
+
 Docker 提供了一个公共的容器镜像存储库 Docker Hub,它包含了上百万个容器镜像，用户可以免费访问和共享这些公共镜像，也可以发布自己的镜像。我们可以通过 docker pull 命令，从 Docker Hub 中下载了公共的镜像 splash,然后就可以直接启动 Splash 服务了。Docker Hub 的网址为 https:/hub.docker.com/ ,如图所示。
 
+### 9.3.3 制作自己的 Docker 容器镜像
 
-### 制作自己的 Docker 容器镜像
 制作容器镜像，需要用到三个文件，并且这三个文件都要处于同一个文件夹中。
 - `scrapyd.conf`
 该文件是 Scrapyd 的配置文件，Scrapyd 运行时会读取此文件，配置文件内容如下：
+
 ```conf
 [scrapyd]
 eggs_dir    = eggs
@@ -2285,9 +2394,11 @@ delversion.json   = scrapyd.webservice.DeleteVersion
 listjobs.json     = scrapyd.webservice.ListJobs
 daemonstatus.json = scrapyd.webservice.DaemonStatus
 ```
+
 - `requirements.txt` 文件（文件名可以自定义）
 新建文件 requirements.txt,罗列 Scrapy 项目中要用到的库。
 可以安装 `pip install pipreqs` 使用 `pipreqs . --encoding=utf8 --force` 命令一键生成项目依赖文件，但是不一定全还需要自己补充修改。
+
 ```txt
 scrapyd
 Pillow
@@ -2297,7 +2408,9 @@ Scrapy==2.11.0
 scrapy_redis==0.7.3
 setuptools==63.2.0
 ```
+
 - `Dockerfile`:新建文件 Dockerfile(注意，文件名没有后缀)。
+
 ```Dockerfile
 FROM python:3.9.8
 ADD . /code
@@ -2324,32 +2437,38 @@ CMD scrapyd
 > 9. `VOLUME`： 是用来为镜像提供持久化数据功能，可以在容器间共享数据。 
 > 10. `WORKDIR`： 在镜像内设定一个工作目录，所有后续的操作（CMD、RUN、ENTRYPOINT、COPY、ADD）都会在该目录下进行。 以上是 Dockerfile 的主要使用参数，每一个参数对应的都是 Docker 镜像构建时的一个动作，多个参数能组合起来用于创建自定义 Docker 镜像。
 
-
 - 执行以下命令构建**docker 镜像文件**
+
 ```sh
 docker build -t alleyf/scrapyd:0.0.1 .
 #说明：docker build -t username/respository:tag .
 ```
+
 - 首先在命令行执行以下命令**登录 dockerhub**验证身份
+
 ```sh
 docker login -u "username" -p "password" docker.io
 ```
+
 - 上传镜像文件到 dockerhub 仓库
+
 ```sh
 docker push alleyf/scrapyd:0.0.1
 ```
 
 ![|600](http://img.fcs.cloudns.ch/pics/202312191735852.png)
 
-### 拉取运行镜像
+### 9.3.4 拉取运行镜像
 
 我们将自己制作的 Scrapyd 镜像上传到了 Docker Hub 中后，任何人都可以将该镜像拉取到本地，启用 Scrapyd 服务了。
 在爬虫服务器中，输入如下命令，将镜像拉取到本地：
+
 ```sh
 docker pull alleyf/scrapyd:0.0.1
 ```
 
 拉取镜像后执行以下命令启动容器：
+
 ```sh
 docker run -d --name scrapyd -p 6800:6800 alleyf/scrapyd:0.0.1
 ```
@@ -2357,8 +2476,10 @@ docker run -d --name scrapyd -p 6800:6800 alleyf/scrapyd:0.0.1
 启动容器后打开服务器安全组端口，访问 6800 端口即可看到以下页面：
 ![|500](http://img.fcs.cloudns.ch/pics/202312191914587.png)
 
-### 推送运行 scrapy 爬虫
+### 9.3.5 推送运行 Scrapy 爬虫
+
 修改配置文件 scrapy.cfg 设置推送目标地址等信息：
+
 ```python
 [settings]
 default = BianImage.settings
@@ -2373,14 +2494,19 @@ project = BianImage
 url = http://xxxx:6800/
 project = BianImage
 ```
+
 然后在本地执行以下命令将爬虫项目推送到 docker 容器所在的云端环境中：
+
 ```sh
 scrapyd-deploy aliyun
 ```
+
 接着执行以下命令启动云端刚刚推送的爬虫项目：
+
 ```sh
 curl http://xxxx:6800/schedule.json -d project=BianImage -d spider=bianimage
 ```
+
 运行成功后在 6800 端口 Jobs 中可以看到正在运行的爬虫项目：
 ![](http://img.fcs.cloudns.ch/pics/202312191918177.png)
 
@@ -2388,36 +2514,42 @@ curl http://xxxx:6800/schedule.json -d project=BianImage -d spider=bianimage
 
 ![](http://img.fcs.cloudns.ch/pics/202312191950167.png)
 
-
 > `scrapy v2.10.0` 不再支持将蜘蛛参数传递给 scrapy.core.engine.ExecutionEngine 的 crawl()方法。也就是说**新版本将不在支持启动 scrapy-redis 爬虫后再向 redis 中添加初始请求信息，必须项目启动前添加，或者 scrapy 降级到 2.9.0 版本**
 
-
 ---
-## 使用 Gerapy 管理分布式爬虫
 
-### 问题
+## 9.4 使用 Gerapy 管理分布式爬虫
+
+### 9.4.1 问题
 
 1. 制作 Python 和 Scrapyd 环境的 Docker 镜像，上传到 Docker Hub 中。
 2. 所有爬虫服务器中安装 Docker,并从 Docker Hub 中拉取镜像，启动 Scrapyd 服务。
 3. 使用 Scrapyd-Client 命令将 Scrpay:项目部署到爬虫服务器中。
 4. 使用 Scrapyd 命令管理爬虫，如启动、停止、删除爬虫，管理版本，查看日志等。
 
-### Gerapy 介绍
+### 9.4.2 Gerapy 介绍
+
 Gerapy 是一款分布式爬虫管理框架，支持 Python3，基于 Scrapy、Scrapyd、Scrapyd-Client、Scrapy-Redis、Scrapyd-APl、Scrapy-Splash、Jinjia2、Django、Vue.js 开发。
 ![|600](http://img.fcs.cloudns.ch/pics/202312191956807.png)
 
-### Gerapy 使用方法
+### 9.4.3 Gerapy 使用方法
+
 1. 安装 Gerapy
 使用 pip 命令安装 Gerapy。
+
 ```sh
 pip3 install -U gerapy
 ```
+
 2. 初始化 Gerapy
 Gerapy 需要执行初始化工作，用于生成 Gerapy 的框架目录。首先，通过命令行定位到想要生成 Gerapy 框架的路径，如：`E:\gerapy`；然后，执行初始化命令，如下所示：
+
 ```sh
 gerapy init
 ```
+
 生成的目录结构如下：
+
 ```c
 E:\gerapy
 ├─logs
@@ -2431,19 +2563,26 @@ Gerapy 需要在本地生成一个 SQLite 数据库，用于保存各个主机�
 cd gerapy
 gerapy migrate
 ```
+
 4. 创建管理员用户
    使用以下命令新建一个管理原用户默认用户名和密码均为 `admin`
+
 ```sh
 gerapy initadmin #用户名和密码：admin
 gerapy createsuperuser #新建自定义用户名和密码的用户
 ```
+
 5. 启动 Gerapy 服务
 通过如下命令启动 Gerapy 服务
+
 ```sh
 gerapy runserver
 ```
+
 在浏览器中访问 http:/127.0.0.1:8000(或 http:/localhost:8000)，就可以访问 Gerapy 管理界面了。
-### 项目部署
+
+### 9.4.4 项目部署
+
 1. 主机管理 
    首先在主机管理中添加分布式爬虫主机，配置和结果如下图所示：
    ![|375](http://img.fcs.cloudns.ch/pics/202312192045822.png)
@@ -2461,14 +2600,14 @@ gerapy runserver
 
 ---
 
-# 抢票
+# 10 抢票
 
-## 需求分析
+## 10.1 需求分析
 
 每到春节，相信大家最关注的莫过于如何抢到一张回家的火车票。以前，大家只能从黄牛手中高价购买，随着技术的发展，加上巨大的需求和利益驱动，近几年各种抢票软件便应运而生。由于抢票软件具有速度快、持续不间断、无人值守等优势，迅速成为大家抢票的神器。但是使用第三方提供的抢票软件也有诸多问题，如：个人账号有泄露风险（需要提供 12306 账号），所谓的加速包要收费等。既然这样，我们何不开发出款属于自己的抢票软件呢？
 为了简化开发流程、降低开发难度，我们不打算开发一款抢票 app 或桌面应用程序，而是使用自动化测试工具 Selenium,模拟用户使用浏览器登录 12306，执行购票的过程
 
-## 技术分析
+## 10.2 技术分析
 
 1. **自动登录**
 说到 12306 的用户登录，不得不说到它的验证码。如果你没有较广的知识面和极好的视力，估计 12306 的验证码会让你崩溃。12306 这样做的目的无非是想防止机器人程序的“骚扰”。因为这种连人都难以识别的验证码，机器人程序识别起来自然就更加困难了。
@@ -2480,21 +2619,23 @@ gerapy runserver
 2. **自动发邮件**
 在购票成功后，系统需要自动发送一封邮件，提醒用户已购票成功，需尽快支付。如何实现自动发送邮件的功能呢？答案是 Python 的 yagmail 库。
 首先，使用 pip 命令安装 yagmail。
+
 ```sh
 pip install yagmail
 ```
+
 yagmaill 库安装成功后，就可以实现邮件发送功能了，主要有以下两个步骤。
 (1)连接邮件服务器。
 在发送邮件之前，需要确定一个发件人的邮箱服务器。使用 yagmail 的 SMTP 方法可以实现邮件服务器的连接，如以下代码所示：
+
 ```python
 import yagmail
 yag yagmail.SMTP(user="user@163.com",password="1234",host='smtp.163.com')
 ```
 
-## 项目实现
+## 10.3 项目实现
 
 ![](http://img.fcs.cloudns.ch/pics/202312201052056.png)
-
 
 1. 环境准备
 首先，要确保项目实现的开发和运行环境已经搭建完成，主要有：
@@ -2504,9 +2645,11 @@ yag yagmail.SMTP(user="user@163.com",password="1234",host='smtp.163.com')
 - yagmail:邮件发送模块。
 2. 新建 Scrapy 项目
 使用命令新建一个名为 tickets 的 Scrapy.项目。
+
 ```sh
 scrapy startproject tickets
 ```
+
 3. 配置 settings.py 选项。
 	- 设置 robots 协议：ROBOTSTXT_OBEY 为 False
 	- 设置用户代理：USER AGENT
@@ -2514,6 +2657,7 @@ scrapy startproject tickets
 
 4. 获取站点信息
    使用爬虫访问全国站点信息并解析出站点名和站点编码保存为 txt 文件便于后续查询站点：
+
 ```python
 from scrapy import Request
 from scrapy.spiders import Spider
@@ -2575,7 +2719,6 @@ class SiteCode:
     return self.sites[site_name]
   ```
 
-
 6. 实现购票类
 购票功能是本项目的核心部分。纵观整个购票过程，需要实现以下几个功能。
 	- 读取用户购票信息。
@@ -2588,6 +2731,7 @@ class SiteCode:
 	- 保持登录状态。
 
 利用 selenium 自动填充用户名和密码进行登录，但是由于设置了反爬虫措施需要获取手机验证码登录，因此手动登录。
+
 ```python
       try:
           WebDriverWait(self.driver, 10).until(EC.presence_of_element_located((By.ID, "J-userName")))
@@ -2829,6 +2973,7 @@ class Tickets(object):
 
 7. 实现购票功能
 - 定义爬虫类：TicketsSpider
+
 ```python
 from typing import Iterable
 from scrapy import Spider,Request
@@ -2847,6 +2992,7 @@ class TicketsSpider(Spider):
 
 
 ```
+
 - 实现抢票功能：下载器中间件源文件 middlewares.py
 
 ```python
@@ -2917,10 +3063,10 @@ class TicketsDownloaderMiddleware:
 	- 有未处理的订单：只要有未处理的订单，就无法再办理购票业务。
 	- 取消次数过多：车票取消操作一天最多三次，否则当天无法在办理购票业务
 
-
-
 ---
-# 参考
+
+# 11 参考
+
 1. [Scrapy框架介绍-CSDN博客](https://blog.csdn.net/W_chuanqi/article/details/127718762)
 2. [预览Scrapy — Scrapy 文档](https://scrapy-16.readthedocs.io/zh-cn/latest/intro/overview.html)
 3. [Python爬虫⚡Python基础→项目实战案例：Scrapy框架、分布式爬虫、数据爬取与项目案例使用教程\_哔哩哔哩\_bilibili](https://www.bilibili.com/video/BV1Wj411B7b2)
