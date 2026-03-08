@@ -12,6 +12,17 @@ Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在�
 
 ### 生命周期
 
+![image.png](http://img.fcs.cloudns.ch/pics/20260308135138344.png)
+
+1. 通过BeanDefinition获取bean的定义信息
+2. 调用构造函数实例化bean（反射实例化对象）
+3. bean的依赖注入（bean注入和非非bean属性的注入）
+4. 处理Aware接口(BeanNameAware#getBeanName、BeanFactoryAware#getBeanFactory、ApplicationContextAware#getApplicationContext)
+5. Bean的后置处理器BeanPostProcessor-前置（PostProcessorBeforeInitialization）
+6. 初始化方法(InitializingBean、init-method)
+7. Bean的后置处理器BeanPostProcessor-后置（PostProcessorAfterInitialization）
+8. 销毁bean（先执行@PreDestroy注解的方法，再标记bean销毁，并不是立即销毁）
+
 ## AOP
 
 AOP 称为面向切面编程，用于将那些与业务无关，但却对多个对象产生影响的公共行为和逻辑，抽取并封装为一个可重用的模块，这个模块被命名为“切面”（Aspect），减少系统中的重复代码，降低了模块间的耦合度，同时提高了系统的可维护性。
@@ -23,7 +34,7 @@ Spring 中内置的事务处理
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308002129182.png)
 
-## Spring 的事务
+## Spring 事务
 
 其本质是通过 AOP 功能，对方法前后进行拦截，在执行方法之前开启事务，在执行完目标方法之后根据执行情况提交或者回滚事务。
 
@@ -41,3 +52,7 @@ Spring 支持编程式事务管理和声明式事务管理两种方式。
 - 内部调用（无法被AOP动态代理）
 - 异步
 
+
+## 循环引用
+
+![image.png](http://img.fcs.cloudns.ch/pics/20260308141220143.png)
