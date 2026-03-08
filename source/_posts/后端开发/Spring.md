@@ -54,11 +54,11 @@ Spring 支持编程式事务管理和声明式事务管理两种方式。
 
 ## 循环引用
 
-1. 循环依赖：循环依赖其实就是循环引I用，也就是两个或两个以上的bean互相持有对方，最终形成闭环。比如A依赖于B，B依赖于A
-2. 循环依赖在spring中是允许存在，spring框架依据三级缓存已经解决了大部分的循环依赖
-	- 一级缓存：单例池，缓存已经经历了完整的生命周期，已经初始化完成的bean对象
-	- 二级缓存：缓存早期的bean对象（生命周期还没走完）
-	- 三级缓存：缓存的是objectFactory，表示对象工厂，用来创建某个对象的
+1. 循环依赖：循环依赖其实就是循环引 I 用，也就是两个或两个以上的 bean 互相持有对方，最终形成闭环。比如 A 依赖于 B，B 依赖于 A
+2. 循环依赖在 spring 中是允许存在，spring 框架依据三级缓存已经解决了大部分的循环依赖
+	- 一级缓存：单例池，缓存已经经历了完整的生命周期，已经初始化完成的 bean 对象
+	- 二级缓存：缓存早期的 bean 对象（生命周期还没走完）
+	- 三级缓存：缓存的是 objectFactory，表示对象工厂，用来创建某个对象的
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260308141220143.png)
 
@@ -76,9 +76,9 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 
 | 缓存名称 | 源码名称          | 作用                                                         |
 | -------- | ----------------- | ------------------------------------------------------------ |
-| 一级缓存 | singletonObjects  | 单例池，缓存已经经历了完整的生命周期，已经初始化完成的bean对象 |
-| 二级缓存 | earlySingletonObjects | 缓存早期的bean对象（生命周期还没走完）                         |
-| 三级缓存 | singletonFactories | 缓存的是ObjectFactory，表示对象工厂，用来创建某个对象的       |
+| 一级缓存 | singletonObjects  | 单例池，缓存已经经历了完整的生命周期，已经初始化完成的 bean 对象 |
+| 二级缓存 | earlySingletonObjects | 缓存早期的 bean 对象（生命周期还没走完）                         |
+| 三级缓存 | singletonFactories | 缓存的是 ObjectFactory，表示对象工厂，用来创建某个对象的       |
 
 ### 二级缓存流程图
 
@@ -91,11 +91,71 @@ private final Map<String, Object> earlySingletonObjects = new ConcurrentHashMap(
 ![](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308151857287.png)
 
 > 三级缓存可以解决**初始化中的循环依赖**，无法解决**构造器中的循环依赖**；
-> 构造器循环依赖可以通过 **@Lazy懒/延迟加载** 解决，属性Bean被使用时再创建。
-
-
+> 构造器循环依赖可以通过 **@Lazy 懒/延迟加载** 解决，属性 Bean 被使用时再创建。
 
 ## SpringMVC
 
 ### 执行流程
 
+#### 视图阶段（老 I 日 JSP 等）
+
+四个核心组件： `DispatcherServlet（前端控制器）、 HandlerMapping（处理器映射器）、 HandlerAdapter (处理器适配器)、ViewReslover（视图解析器）`
+
+1. 用户发送出请求到前端控制器 DispatcherServlet
+2. DispatcherServlet 收到请求调用 HandlerMapping（处理器映射器）
+3. HandlerMapping 找到具体的处理器，生成处理器对象及处理器拦截器(如果有)，再一起返回给 DispatcherServlet。
+4. DispatcherServlet 调用 HandlerAdapter (处理器适配器)
+5. HandlerAdapter 经过适配调用具体的处理器(Handler/Controller)
+6. Controller 执行完成返回 ModelAndView 对象
+7. HandlerAdapter 将 Controller 执行结果 ModelAndView 返回给 DispatcherServlet
+8. DispatcherServlet 将 ModelAndView 传给 ViewReslover（视图解析器）
+9. ViewReslover 解析后返回具体 View（视图）
+10. DispatcherServlet 根据 View 进行渲染视图（即将模型数据填充至视图中）
+11. DispatcherServlet 响应用户
+
+![237|800](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163029940.png)
+
+#### 前后端分离阶段（接口开发，异步）
+
+> 去除了 ViewReslover（视图解析器），经过转换直接返回 json 响应
+
+1. 用户发送出请求到前端控制器 DispatcherServlet
+2. DispatcherServlet 收到请求调用 HandlerMapping（处理器映射器）
+3. HandlerMapping 找到具体的处理器，生成处理器对象及处理器拦截器(如果有)，再一起返回给 DispatcherServlet.
+4. DispatcherServlet 调用 HandlerAdapter （处理器适配器）
+5. HandlerAdapter 经过适配调用具体的处理器（Handler/Controller）
+6. 方法上添加了@ResponseBody
+7. 通过 HttpMessageConverter 来返回结果转换为 JSON 并响应
+
+![](https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163706891.png)
+
+## SpringBoot自动配置
+
+1. 在SpringBoot项目中的引l导类上有一个注解@SpringBootApplication，这个注解是对三个注解进行了封装，分别是：
+**@SpringBootConfiguration**
+**@EnableAutoConfiguration**
+**@ComponentScan**
+2. 其中@EnableAutoConfiguration是实现自动化配置的核心注解。该注解通过 *@lmport注解导入对应的配置选择器* 。内部就是读取了该项目和该项目引用的Jar包的的classpath路径下*META-INF/spring.factories*文件中的所配置的类的全类名。在这些配置类中所定义的Bean会根据条件注解所指定的条件来决定是否需要将其导入到Spring容器中。
+3. 条件判断会有像 *@ConditionalOnClass* 这样的注解，判断是否有对应的class文件，如果有则加载该类，把这个配置类的所有的Bean放入spring容器中使用。
+
+> **AutoConfigurationImportSelector** 是 Spring Boot “约定优于配置”理念的实现者。它负责扫描、筛选并最终导入满足条件的配置类，从而极大地简化了 Spring 应用的初始搭建和开发过程。
+
+@`SpringBootApplication`
+	- @`SpringBootConfiguration`：该注解与@Configuration注解作用相同，用来声明当前也是一个配置类。
+	- @`ComponentScan`：组件扫描，默认扫描当前引导类所在包及其子包。
+	- @`EnableAutoConfiguration`：SpringBoot实现自动化配置的核心注解。
+		- @Import({`AutoConfigurationImportSelector`.class})：根据一定的条件Condition条件注解的条件决定是否导入`META-INF/spring.factories`到Spring容器中
+
+## Spring框架常见注解
+
+| 注解 | 说明 |
+|------|------|
+| @Component、@Controller、@Service、@Repository | 使用在类上用于实例化Bean |
+| @Autowired | 使用在字段上用于根据类型依赖注入 |
+| @Qualifier | 结合@Autowired一起使用用于根据名称进行依赖注入 |
+| @Scope | 标注Bean的作用范围 |
+| @Configuration | 指定当前类是一个Spring配置类，当创建容器时会从该类上加载注解 |
+| @ComponentScan | 用于指定Spring在初始化容器时要扫描的包 |
+| @Bean | 使用在方法上，标注将该方法的返回值存储到Spring容器中 |
+| @Import | 使用@import导入的类会被Spring加载到Ioc容器中 |
+| @Aspect、@Before、@After、@Around、@Pointcut | 用于切面编程（AOP） |
