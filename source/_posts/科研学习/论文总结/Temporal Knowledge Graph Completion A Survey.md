@@ -2,9 +2,10 @@
 title: Temporal Knowledge Graph Completion A Survey
 date: 2025-10-11 20:47:15
 tags:
-  - research
+  - 科研
+  - 知识图谱
 sticky: 80
-excerpt: 
+excerpt: 时序知识图谱补全综述
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN

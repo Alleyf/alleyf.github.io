@@ -3,8 +3,9 @@ title: A survey of large language models
 date: 2024-06-09 22:27:29
 tags:
   - 科研
+  - 大语言模型
 sticky: 80
-excerpt: 
+excerpt: 大语言模型综述
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN
@@ -17,8 +18,9 @@ headingDivider:
   - 3
 header: \ ![](http://www.whut.edu.cn/images/whutlogo.png)
 footer: \ *[<i class="fa-solid fa-home"></i>范财胜（武汉理工大学）](http://alleyf.github.io)*  *alleyf@qq.com* *<i class="fa-solid fa-clock"></i>2024-01-02*
-backgroundColor: 
-backgroundImage: url('https://marp.app/assets/hero-background.svg')
+backgroundColor: ""
+---
+
 ---
 
 <!-- _class: cover_a -->

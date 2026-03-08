@@ -22,7 +22,28 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/后端开发/MyBatis.md",
+      "timestamp": 1772988695319
+    },
+    {
+      "filepath": "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
+      "timestamp": 1772988679440
+    },
+    {
+      "filepath": "source/_posts/后端开发/站内信、活动、公告和推送技术调研.md",
+      "timestamp": 1772988665446
+    },
+    {
+      "filepath": "source/_posts/运维开发/运维问题记录.md",
+      "timestamp": 1772988656834
+    },
+    {
+      "filepath": "source/_posts/科研学习/论文总结/时序知识图谱表示与推理的研究进展与趋势.md",
+      "timestamp": 1772988644839
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
