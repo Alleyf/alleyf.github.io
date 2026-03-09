@@ -34,3 +34,49 @@ number headings: auto, first-level 1, max 5, start-at 1, 1.1
 3. 把 order 查询上来，然后调用 `user.setOrderList(List<Order>orderList）`，接着完成 user.getOrderList()方法的调用
 
 ![image.png](http://img.fcs.cloudns.ch/pics/20260309010446755.png)
+
+## 0.3 一级二级缓存
+
+本地缓存，基于 PerpetualCache，本质是一个 HashMap
+
+- 一级缓存：作用域是 session 级别
+- 二级缓存：作用域是 namespace 和 mapper 的作用域，不依赖于 session
+
+1. 对于缓存数据更新机制，当某一个作用域（一级缓存Session/二级缓存Namespaces）的进行了**新增、修改、删除**操作后，默认该作用域下所有select中的缓存将被clear
+2. 二级缓存需要缓存的数据实现Serializable接口
+3. 只有**会话提交或者关闭**以后，一级缓存中的数据才会转移到二级缓存中
+
+### 0.3.1 一级缓存
+
+> 基于 PerpetualCache 的 HashMap 本地缓存，其存储作用域为 Session，当 Session 进行 flush 或 close 之后，该 Session 中的所有 Cache 就将清空，默认打开一级缓存
+
+```java
+//2.获取SqlSession对象，用它来执行sql
+SqlSession sqISession = sqlSessionFactory.openSession();
+//3.执行sql
+//3.1获取UserMapper接口的代理对象
+UserMapper userMapper1 = sqlSession.getMapper(UserMapper.class);UserMapper userMapper2 = sqISession.getMapper(UserMapper.class);
+User user = userMapper1.selectByld(6);
+System.out.println(user);
+只会执行一次sql查询
+System.out.println("------------------");
+User user1 = userMapper2.selectByld(6);
+System.out.println(user1);
+```
+
+### 0.3.2 二级缓存
+
+二级缓存是基于 namespace 和 mapper 的作用域起作用的，不是依赖于 SQLsession，默认也是采用 PerpetualCache，HashMap 存储
+
+二级缓存默认是关闭的开启方式，两步：
+1. 全局配置文件
+
+```java
+<settings>
+	<setting name="cacheEnabled"value="true" />
+</settings>
+```
+
+1. 映射文件
+使用 `<cache/>` 标签让当前 mapper 生效二级缓存
+
