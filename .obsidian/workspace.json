@@ -16,8 +16,36 @@
               "icon": "search",
               "title": "Home tab"
             }
+          },
+          {
+            "id": "cc92d3687c758396",
+            "type": "leaf",
+            "state": {
+              "type": "kanban",
+              "state": {
+                "file": "source/_posts/后端开发/Java 八股.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "list",
+                  "list-collapse": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "Java 八股"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -72,12 +100,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "source/_posts/后端开发/Java 八股.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "Java 八股 的大纲"
             }
           },
           {
@@ -153,8 +182,12 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "3bc67051719833a7",
+  "active": "cc92d3687c758396",
   "lastOpenFiles": [
+    "conflict-files-obsidian-git.md",
+    "public/2026/03/162aafd39655.html",
+    "public/2026/03/76544c1c9313.html",
+    "source/_posts/算法学习/差分数组.md",
     "source/_posts/后端开发/MyBatis.md",
     "public/2026/03/03190b2f57f1.html",
     "public/2023/10/7ca8ec33c92b.html",
@@ -164,8 +197,6 @@
     "public/2026/03/577170a12d78.html",
     "public/2026/03/0fe45fd783f7.html",
     "public/archives/2026/01/index.html",
-    "public/archives/2025/10/index.html",
-    "public/archives/2026/index.html",
     "source/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
     "source/_posts/后端开发/站内信、活动、公告和推送技术调研.md",
     "source/_posts/运维开发/运维问题记录.md",
@@ -198,8 +229,6 @@
     "node_modules/nan/doc/v8_internals.md",
     "node_modules/nan/doc/string_bytes.md",
     "node_modules/nan/doc/script.md",
-    "node_modules/nan/doc/scopes.md",
-    "node_modules/nan/doc/persistent.md",
     "canvas/Java双链表特性.canvas",
     "canvas/金字塔原理.canvas",
     "canvas/滑动窗口5道题.canvas",
