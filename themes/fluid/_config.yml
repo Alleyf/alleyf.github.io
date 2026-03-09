@@ -736,7 +736,7 @@ post:
     # 指定的插件，需要同时设置对应插件的必要参数
     # The specified plugin needs to set the necessary parameters at the same time
     # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus
-    type: disqus
+    type: changyan
 
 #---------------------------
 # 评论插件
@@ -1097,7 +1097,7 @@ links:
     # 指定的插件，需要同时设置对应插件的必要参数
     # The specified plugin needs to set the necessary parameters at the same time
     # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus
-    type: gitalk
+    type: changyan
 
 #---------------------------
 # 以下是配置 JS CSS 等静态资源的 URL 前缀，可以自定义成 CDN 地址，
@@ -1157,7 +1157,7 @@ static_prefix:
   hint: https://lib.baomitu.com/hint.css/2.7.0/
 
 live2d:
-  enable: true # 是否启动
+  enable: false # 是否启动
   scriptFrom: local # 默认
   pluginRootPath: live2dw/ # 插件在站点上的根目录(相对路径)
   pluginJsPath: lib/ # 脚本文件相对与插件根目录路径
@@ -1165,7 +1165,8 @@ live2d:
   tagMode: false # 标签模式, 是否仅替换 live2d tag标签而非插入到所有页面中
   debug: false # 调试, 是否在控制台输出日志
   model:
-    use: live2d-widget-model-nico ## 模型文件
+    # use: live2d-widget-model-shizuku ## 模型文件
+    use: https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json
   display:
     position: right # 定位方向 left right top bottom
     width: 200 # 小人宽度

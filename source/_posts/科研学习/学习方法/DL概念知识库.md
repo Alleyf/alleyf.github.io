@@ -1,19 +1,19 @@
 ---
 title: DL概念知识库
 date: 2024-04-06 22:46:30
-tags: 
+tags:
+  - 深度学习
+  - 机器学习
 sticky: 60
-excerpt: 
+excerpt: 深度学习概念知识库
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN
-theme: default
-_class: lead
-paginate: true
-backgroundColor: 
-backgroundImage: url('https://marp.app/assets/hero-background.svg')
-number headings: auto, first-level 1, max 5, start-at 1, 1.1
 ---
+
+![](https://picsum.photos/800/250)
+
+
 
 ![](https://picsum.photos/800/250)
 

@@ -4,7 +4,7 @@ date: 2024-05-11 23:00:58
 tags:
   - latex
 sticky: 80
-excerpt: 
+excerpt: LaTeX使用手册
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN

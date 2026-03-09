@@ -1,9 +1,11 @@
 ---
 title: A Survey on Temporal Knowledge Graph Representation Learning and Applications
 date: 2025-10-11 19:32:34
-tags: research
+tags:
+  - 科研
+  - 知识图谱
 sticky: 80
-excerpt: 
+excerpt: 时序知识图谱表示学习综述
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN

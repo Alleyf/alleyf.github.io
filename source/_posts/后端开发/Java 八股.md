@@ -24,6 +24,7 @@ kanban-plugin: list
 ## 框架篇
 
 - [ ] [Spring](source/_posts/后端开发/Spring.md)
+- [ ] [MyBatis](source/_posts/后端开发/MyBatis.md)
 
 
 ## 微服务篇

@@ -1,3 +1,12 @@
+---
+title: TreeMap 与 TreeSet 的简单实现
+date: 2026-03-08 12:00:00
+tags:
+  - 算法
+  - 数据结构
+categories: 算法学习
+---
+
 # TreeMap 与 TreeSet 的简单实现
 
 > 基于二叉搜索树（BST）的 Java 实现

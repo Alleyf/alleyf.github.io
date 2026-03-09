@@ -8,8 +8,8 @@ subtitle: ""
 description: "一个有趣的业余blogger"
 keywords:
 author: alleyf
-language: zh-CN # 指定语言，会影响主题显示的语言，按需修改 英文：en
-timezone: Asia/Shanghai # 设置时区
+language: zh-CN
+timezone: Asia/Shanghai
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
@@ -25,8 +25,8 @@ permalink: :year/:month/:hash.html
 
 permalink_defaults:
 pretty_urls:
-  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
-  trailing_html: true # Set to false to remove trailing '.html' from permalinks
+  trailing_index: true
+  trailing_html: true
 
 # Directory
 source_dir: source
@@ -39,14 +39,14 @@ i18n_dir: :lang
 skip_render:
 
 # Writing
-# new_post_name: :title.md # File name of new posts
+# new_post_name: :title.md
 # 规定你的新文章在 _post 目录下是以 cateory
 new_post_name: :category/:title
 default_layout: post
-titlecase: false # Transform title into titlecase
+titlecase: false
 external_link:
-  enable: true # Open external links in new tab
-  field: site # Apply to the whole site
+  enable: true
+  field: site
   exclude: ""
 filename_case: 0
 render_drafts: false
@@ -81,7 +81,7 @@ category_map:
 tag_map:
 
 # Metadata elements
-## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
+## https://developer.mozilla.org/en/docs/Web/HTML/Element/meta
 meta_generator: true
 
 # Date / Time format
@@ -132,6 +132,7 @@ auto_category:
 
 # Extensions
 plugins: hexo-generator-feed
+
 #Feed Atom
 feed:
   type: atom
@@ -187,3 +188,30 @@ mmedia:
       width: 100%
       max_width: 850px
       margin: auto
+
+
+
+live2d:
+  enable: true # 是否启动
+  scriptFrom: local # 默认
+  pluginRootPath: live2dw/ # 插件在站点上的根目录(相对路径)
+  pluginJsPath: lib/ # 脚本文件相对与插件根目录路径
+  pluginModelPath: assets/ # 模型文件相对与插件根目录路径
+  tagMode: false # 标签模式, 是否仅替换 live2d tag标签而非插入到所有页面中
+  debug: false # 调试, 是否在控制台输出日志
+  model:
+    # use: live2d-widget-model-shizuku ## 模型文件
+    use: https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json
+  display:
+    position: right # 定位方向 left right top bottom
+    width: 200 # 小人宽度
+    height: 350 #  小人高度
+    hOffset: -15 # 向 偏移
+    vOffset: -15 # 像 偏移
+  mobile:
+    show: true # 手机端是否显示
+  react:
+    opacity: 0.7 # 模型透明度
+  dialog:
+    enable: true
+    hitokoto: true

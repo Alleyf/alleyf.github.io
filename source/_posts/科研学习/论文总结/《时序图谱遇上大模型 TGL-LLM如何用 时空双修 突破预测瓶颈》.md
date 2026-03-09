@@ -3,7 +3,7 @@ title: 《时序图谱遇上大模型 TGL-LLM如何用 时空双修 突破预测
 date: 2025-10-03 12:40:45
 tags: research
 sticky: 80
-excerpt: 
+excerpt: ""
 author: fcs
 index_img: https://picsum.photos/800/250
 lang: zh-CN
