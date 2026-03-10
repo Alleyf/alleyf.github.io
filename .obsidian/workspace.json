@@ -16,51 +16,8 @@
               "icon": "search",
               "title": "Home tab"
             }
-          },
-          {
-            "id": "cc92d3687c758396",
-            "type": "leaf",
-            "state": {
-              "type": "kanban",
-              "state": {
-                "file": "source/_posts/后端开发/Java 八股.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "list",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
-              },
-              "icon": "lucide-trello",
-              "title": "Java 八股"
-            }
-          },
-          {
-            "id": "171e0925748042e9",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "source/_posts/后端开发/SpringCloud.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "SpringCloud"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -115,13 +72,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/后端开发/SpringCloud.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "SpringCloud 的大纲"
+              "title": "大纲"
             }
           },
           {
@@ -197,10 +153,10 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "171e0925748042e9",
+  "active": "3bc67051719833a7",
   "lastOpenFiles": [
-    "source/_posts/后端开发/Java 八股.md",
     "source/_posts/后端开发/SpringCloud.md",
+    "source/_posts/后端开发/Java 八股.md",
     "conflict-files-obsidian-git.md",
     "public/2026/03/162aafd39655.html",
     "public/2026/03/76544c1c9313.html",
