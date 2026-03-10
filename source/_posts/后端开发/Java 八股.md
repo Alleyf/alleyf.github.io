@@ -30,6 +30,7 @@ kanban-plugin: list
 ## 微服务篇
 
 - [ ] [SpringCloud](source/_posts/后端开发/SpringCloud.md)
+- [ ] [分布式系统业务问题](source/_posts/后端开发/分布式系统业务问题.md)
 
 
 ## 消息中间件篇

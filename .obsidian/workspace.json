@@ -8,13 +8,30 @@
         "type": "tabs",
         "children": [
           {
-            "id": "3bc67051719833a7",
+            "id": "4429f4eba4618407",
             "type": "leaf",
             "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
+              "type": "kanban",
+              "state": {
+                "file": "source/_posts/后端开发/Java 八股.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "list",
+                  "list-collapse": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "Java 八股"
             }
           }
         ]
@@ -72,12 +89,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "source/_posts/后端开发/分布式系统业务问题.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "分布式系统业务问题 的大纲"
             }
           },
           {
@@ -153,10 +171,11 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "3bc67051719833a7",
+  "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
-    "source/_posts/后端开发/SpringCloud.md",
     "source/_posts/后端开发/Java 八股.md",
+    "source/_posts/后端开发/分布式系统业务问题.md",
+    "source/_posts/后端开发/SpringCloud.md",
     "conflict-files-obsidian-git.md",
     "public/2026/03/162aafd39655.html",
     "public/2026/03/76544c1c9313.html",
@@ -200,7 +219,6 @@
     "node_modules/nan/doc/v8_misc.md",
     "node_modules/nan/doc/v8_internals.md",
     "node_modules/nan/doc/string_bytes.md",
-    "node_modules/nan/doc/script.md",
     "canvas/Java双链表特性.canvas",
     "canvas/金字塔原理.canvas",
     "canvas/滑动窗口5道题.canvas",
