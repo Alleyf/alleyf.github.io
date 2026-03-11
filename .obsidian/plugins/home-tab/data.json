@@ -22,7 +22,16 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/算法学习/框架模版.md",
+      "timestamp": 1773242050462
+    },
+    {
+      "filepath": "source/_posts/算法学习/算法框架模版.md",
+      "timestamp": 1773242045412
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
