@@ -18,22 +18,40 @@
             }
           },
           {
-            "id": "ef26e4cd2cab7209",
+            "id": "e3c4ca600c9a02b7",
+            "type": "leaf",
+            "state": {
+              "type": "kanban",
+              "state": {
+                "file": "source/_posts/算法学习/算法框架模版.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "board",
+                  "list-collapse": [
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "算法框架模版"
+            }
+          },
+          {
+            "id": "13090317c71ce147",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
+                "file": "source/_posts/算法学习/框架模版.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "conflict-files-obsidian-git"
+              "title": "框架模版"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -52,13 +70,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "conflict-files-obsidian-git.md",
+                "file": "source/_posts/算法学习/框架模版.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "conflict-files-obsidian-git 的大纲"
+              "title": "框架模版 的大纲"
             }
           },
           {
@@ -76,6 +94,25 @@
               },
               "icon": "lucide-search",
               "title": "搜索"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f933e928f5f471a6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3d08a715f28b0d85",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           }
         ]
@@ -121,19 +158,6 @@
               "icon": "git-pull-request",
               "title": "Source Control"
             }
-          },
-          {
-            "id": "3d08a715f28b0d85",
-            "type": "leaf",
-            "state": {
-              "type": "file-explorer",
-              "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
-            }
           }
         ],
         "currentTab": 2
@@ -164,13 +188,13 @@
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "ef26e4cd2cab7209",
+  "active": "13090317c71ce147",
   "lastOpenFiles": [
+    "source/_posts/算法学习/算法框架模版.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/秒杀数组技巧.md",
     "source/_posts/算法学习/算法框架模板.md",
     "source/_posts/后端开发/分布式系统业务问题.md",
-    "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/算法学习/框架模版.md",
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/后端开发/MyBatis.md",
