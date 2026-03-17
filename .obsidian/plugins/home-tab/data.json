@@ -22,7 +22,16 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/算法学习/动态规划解题技巧.md",
+      "timestamp": 1773758998091
+    },
+    {
+      "filepath": "source/_posts/算法学习/算法框架模版.md",
+      "timestamp": 1773758992690
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
