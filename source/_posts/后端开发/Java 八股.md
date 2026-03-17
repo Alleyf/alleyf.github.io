@@ -35,6 +35,9 @@ kanban-plugin: list
 
 ## 消息中间件篇
 
+- [ ] [RocketMQ](source/_posts/后端开发/RocketMQ.md)
+- [ ] [RabbitMQ](source/_posts/后端开发/RabbitMQ.md)
+- [ ] [Kafka](source/_posts/后端开发/Kafka.md)
 
 
 ## 常见集合篇
