@@ -3,7 +3,9 @@ title: about
 date: 2022-09-08 17:37:50
 layout: about
 ---
+
 **An Interesting Blogger Sharing Some Useful essays**
+
 ## Motto
 
 > **You know more, you will do not know more.**
@@ -18,15 +20,11 @@ layout: about
 
 ## Communication
 
-您也可以关注我们的微信公众号和小程序（暂时已停止维护），我会定期更新一些对您有帮助的干货，您的支持将是我们最大的动力，我会继续努力的。
+您也可以关注我们的微信公众号，我会定期更新一些对您有帮助的干货，您的支持将是我们最大的动力，我会继续努力的。
 
 <div align='center'>
 
-    <img src="http://img.fcs.cloudns.ch/pics/202311131335499.png" style="zoom:100%;"/> </div>
-
-<div align='center'>
-
-    <img src="http://img.fcs.cloudns.ch/pics/202311131335422.png" style="zoom: 100%;"/> </div>
+    <img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260318231732239.png" style="zoom:100%;"/> </div>
 
 ## Support
 
@@ -34,11 +32,9 @@ layout: about
 
 <br>
 
-
-
 <div align='center'>
 
-    <img src="http://img.fcs.cloudns.ch/pics/202311131334305.png" alt="image-20220910212636463" width="25%" heigh="25%" style="zoom: 20%; pic_center" />
+    <img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260318231842041.png" alt="image-20220910212636463" width="25%" heigh="25%" style="zoom: 20%; pic_center" />
 
     </div>
 
@@ -51,6 +47,4 @@ layout: about
 {%  mmedia "meting" "auto:https://y.qq.com/n/yqq/song/001RGrEX3ija5X.html" "autoplay" %}
 
 {% mmedia "meting" "auto=https://y.qq.com/n/yqq/song/001RGrEX3ija5X.html" %}
-
-
 
