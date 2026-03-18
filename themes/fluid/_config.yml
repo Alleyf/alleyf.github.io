@@ -952,7 +952,7 @@ about:
   banner_img: https://random-api.czl.net/pic/czlwb
   banner_img_height: 60
   banner_mask_alpha: 0.3
-  avatar: https://gh.sevencdn.com/https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260319013910883.png
+  avatar: https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260319013910883.png
   #https://random-api.czl.net/pic/czlwb
   name: "Alleyf"
   intro: "专业：本科-通信工程-->研究生-信息与通信工程</br>研究方向：分布式微服务软件开发设计、知识图谱、自然语言处理</br>日常工作：全栈开发、算法学习"
@@ -971,7 +971,7 @@ about:
       }
     - {
         class: "iconfont icon-wechat-fill",
-        qrcode: "https://gh.sevencdn.com/https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260319014317990.png",
+        qrcode: "https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260319014317990.png",
         tip: "Wechat",
       }
     - {
