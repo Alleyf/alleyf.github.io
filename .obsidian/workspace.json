@@ -70,9 +70,24 @@
               "icon": "lucide-file",
               "title": "动态规划解题技巧"
             }
+          },
+          {
+            "id": "dbcd9f242f4a0250",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "conflict-files-obsidian-git.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "conflict-files-obsidian-git"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -91,13 +106,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/算法学习/动态规划解题技巧.md",
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "动态规划解题技巧 的大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           },
           {
@@ -209,11 +224,11 @@
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "47e625ec0afe140e",
+  "active": "dbcd9f242f4a0250",
   "lastOpenFiles": [
-    "source/about/index.md",
     "source/_posts/算法学习/动态规划解题技巧.md",
     "conflict-files-obsidian-git.md",
+    "source/about/index.md",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/后端开发/HashTable-HashMap-TreeMap.md",
