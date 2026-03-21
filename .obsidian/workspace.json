@@ -8,16 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "fda02493ef31c774",
-            "type": "leaf",
-            "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
-            }
-          },
-          {
             "id": "6f592cfc443da610",
             "type": "leaf",
             "state": {
@@ -55,7 +45,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -195,6 +185,8 @@
   "active": "0f8a092b7e621a83",
   "lastOpenFiles": [
     "source/_posts/算法学习/算法框架模版.md",
+    "source/_posts/算法学习/单调队列技巧.md",
+    "source/_posts/算法学习/单调栈技巧.md",
     "source/_posts/算法学习/动态规划解题技巧.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/后端开发/Agent开发应知应会.md",
@@ -218,8 +210,6 @@
     "source/_posts/算法学习/回溯解题技巧.md",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_obsidian/周报模板.md",
-    "source/_posts/算法学习/回溯.md",
-    "source/_posts/算法学习/二叉树技巧.md",
     "source/gallery/images/徒步旅行/FCS04536.JPG",
     "source/gallery/images/徒步旅行/FCS04527.JPG",
     "source/gallery/images/徒步旅行/FCS04517.JPG",
