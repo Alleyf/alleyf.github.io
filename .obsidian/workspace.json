@@ -8,7 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "6f592cfc443da610",
+            "id": "be92501ee44f8557",
+            "type": "leaf",
+            "state": {
+              "type": "home-tab-view",
+              "state": {},
+              "icon": "search",
+              "title": "Home tab"
+            }
+          },
+          {
+            "id": "8ca15a3a785319bc",
             "type": "leaf",
             "state": {
               "type": "kanban",
@@ -30,7 +40,7 @@
             }
           },
           {
-            "id": "0f8a092b7e621a83",
+            "id": "b187351319a51ee8",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -45,7 +55,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -152,13 +162,23 @@
               "icon": "git-pull-request",
               "title": "Source Control"
             }
+          },
+          {
+            "id": "972d2ed0751eb3cf",
+            "type": "leaf",
+            "state": {
+              "type": "opencode-view",
+              "state": {},
+              "icon": "opencode-logo",
+              "title": "OpenCode"
+            }
           }
         ],
         "currentTab": 2
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 515.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -182,13 +202,15 @@
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "0f8a092b7e621a83",
+  "active": "415d00a19d163394",
   "lastOpenFiles": [
-    "source/_posts/科研学习/会议讨论/周会.md",
-    "source/_posts/算法学习/动态规划解题技巧.md",
     "source/_posts/算法学习/算法框架模版.md",
-    "source/_posts/算法学习/单调队列技巧.md",
+    "source/_posts/运维开发/运维问题记录.md",
+    "source/_posts/运维开发/运维排忧解难.md",
     "source/_posts/算法学习/单调栈技巧.md",
+    "source/_posts/算法学习/动态规划解题技巧.md",
+    "source/_posts/科研学习/会议讨论/周会.md",
+    "source/_posts/算法学习/单调队列技巧.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/后端开发/Agent开发应知应会.md",
     "source/_posts/后端开发/Elasticsearch.md",
@@ -208,8 +230,6 @@
     "source/_posts/后端开发/RabbitMQ.md",
     "source/_posts/后端开发/RocketMQ.md",
     "source/_posts/中间件和工具/JMeter 压力测试.md",
-    "source/_posts/算法学习/回溯解题技巧.md",
-    "source/_obsidian/周报模板.md",
     "source/gallery/images/徒步旅行/FCS04536.JPG",
     "source/gallery/images/徒步旅行/FCS04527.JPG",
     "source/gallery/images/徒步旅行/FCS04517.JPG",
