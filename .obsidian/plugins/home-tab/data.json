@@ -22,7 +22,16 @@
   "showShortcuts": true,
   "markdownOnly": false,
   "unresolvedLinks": false,
-  "recentFilesStore": [],
+  "recentFilesStore": [
+    {
+      "filepath": "source/_posts/算法学习/ACM模式.md",
+      "timestamp": 1775311620891
+    },
+    {
+      "filepath": "source/_posts/算法学习/算法框架模版.md",
+      "timestamp": 1775311607546
+    }
+  ],
   "bookmarkedFileStore": [],
   "searchDelay": 0,
   "replaceNewTabs": true,
