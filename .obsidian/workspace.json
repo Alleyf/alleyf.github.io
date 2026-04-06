@@ -21,8 +21,49 @@
               "icon": "lucide-file",
               "title": "周会"
             }
+          },
+          {
+            "id": "a378a32a52ba6e18",
+            "type": "leaf",
+            "state": {
+              "type": "kanban",
+              "state": {
+                "file": "source/_posts/算法学习/算法框架模版.md",
+                "kanbanViewState": {
+                  "kanban-plugin": "list",
+                  "list-collapse": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              },
+              "icon": "lucide-trello",
+              "title": "算法框架模版"
+            }
+          },
+          {
+            "id": "1c92935595c91e4d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/算法学习/10大经典排序算法.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "10大经典排序算法"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -77,13 +118,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/科研学习/会议讨论/周会.md",
+                "file": "source/_posts/算法学习/10大经典排序算法.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "周会 的大纲"
+              "title": "10大经典排序算法 的大纲"
             }
           },
           {
@@ -169,10 +210,12 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "4024d4d137e548e5",
+  "active": "1c92935595c91e4d",
   "lastOpenFiles": [
-    "source/_posts/算法学习/ACM模式.md",
     "source/_posts/算法学习/算法框架模版.md",
+    "source/_posts/算法学习/秒杀数组技巧.md",
+    "source/_posts/科研学习/会议讨论/周会.md",
+    "source/_posts/算法学习/ACM模式.md",
     "public/archives/2026/04/index.html",
     "public/archives/2026/04",
     "public/2026/04/946965a09044.html",
@@ -215,7 +258,6 @@
     "source/_posts/中间件和工具/JMeter 压力测试.md",
     "source/_posts/算法学习/回溯解题技巧.md",
     "source/_posts/算法学习/二叉树技巧.md",
-    "source/_posts/算法学习/秒杀数组技巧.md",
     "canvas/Java双链表特性.canvas",
     "canvas/金字塔原理.canvas",
     "canvas/滑动窗口5道题.canvas",
