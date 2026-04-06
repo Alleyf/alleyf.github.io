@@ -86,7 +86,7 @@ List<Integer> list2 = Arrays.stream(split)
 
 ## 0.2 构建二叉树
 
-### 0.2.1 DFS法
+### 0.2.1 DFS 前序遍历法
 
 ```java
 public Node buildTree(int index, List<Integer> list) {  
@@ -133,4 +133,34 @@ if (length == 0 || list.get(0) == -1) return null;
         }
         return nodes[0];
     }
+```
+
+### 0.2.3 BFS 层序遍历法
+
+```java
+// 根据层次遍历序列构建二叉树
+public static Node buildFromLevelOrder(String[] tokens) {
+    if (tokens.length == 0 || tokens[0].equals("null")) return null;
+    Node root = new Node(Integer.parseInt(tokens[0]));
+    Queue<Node> queue = new LinkedList<>();
+    queue.offer(root);
+    int i = 1;
+    while (!queue.isEmpty() && i < tokens.length) {
+        Node curr = queue.poll();
+        // 处理左孩子
+        if (!tokens[i].equals("null")) {
+            curr.left = new Node(Integer.parseInt(tokens[i]));
+            queue.offer(curr.left);
+        }
+        i++;
+        if (i >= tokens.length) break;
+        // 处理右孩子
+        if (!tokens[i].equals("null")) {
+            curr.right = new Node(Integer.parseInt(tokens[i]));
+            queue.offer(curr.right);
+        }
+        i++;
+    }
+    return root;
+}
 ```
