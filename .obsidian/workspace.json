@@ -11,10 +11,15 @@
             "id": "69e2fbd36c3c9fe8",
             "type": "leaf",
             "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
+              "type": "markdown",
+              "state": {
+                "file": "source/_posts/算法学习/华为手撕必考.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "华为手撕必考"
             }
           }
         ]
@@ -72,12 +77,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "source/_posts/算法学习/华为手撕必考.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "华为手撕必考 的大纲"
             }
           },
           {
