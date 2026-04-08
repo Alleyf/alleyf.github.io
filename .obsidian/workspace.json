@@ -153,8 +153,11 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "f6a36b9b63f3a735",
+  "active": "69e2fbd36c3c9fe8",
   "lastOpenFiles": [
+    "public/2026/04/c2641c30bff0.html",
+    "conflict-files-obsidian-git.md",
+    "source/_posts/算法学习/华为手撕必考.md",
     "source/_posts/算法学习/ACM模式.md",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/算法学习/10大经典排序算法.md",
@@ -168,7 +171,6 @@
     "source/_posts/后端开发/调优.md",
     "source/_posts/算法学习/贪心技巧.md",
     "public/2026/03/14ebc36dd7fa.html",
-    "conflict-files-obsidian-git.md",
     "public/tags/性能优化/index.html",
     "public/tags/性能优化",
     "public/tags/架构设计/index.html",
@@ -199,8 +201,6 @@
     "source/_posts/后端开发/Kafka.md",
     "source/_posts/后端开发/ArrayList-LinkedList-HashSet-TreeSet.md",
     "source/_posts/中间件和工具/JMeter 压力测试.md",
-    "source/_posts/算法学习/回溯解题技巧.md",
-    "source/_posts/算法学习/二叉树技巧.md",
     "canvas/Java双链表特性.canvas",
     "canvas/金字塔原理.canvas",
     "canvas/滑动窗口5道题.canvas",
