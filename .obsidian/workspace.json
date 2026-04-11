@@ -119,13 +119,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/算法学习/ACM模式.md",
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "ACM模式 的大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           }
         ]
@@ -203,6 +203,9 @@
   },
   "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
+    "source/_posts/算法学习/ACM模式.md",
+    "conflict-files-obsidian-git.md",
+    "source/_posts/运维开发/AI运维工程师面试备战指南.md",
     "public/categories/AI助手/index.html",
     "public/page/15/index.html",
     "public/archives/2025/page/4/index.html",
@@ -213,7 +216,6 @@
     "public/tags/analysis",
     "public/tags/deployment",
     "public/tags/media",
-    "public/tags/image-generation",
     "source/_posts/AI助手/Prompt/算法根因分析错误修正.prompt.md",
     "source/_posts/AI助手/调研分析提示词.md",
     "source/_posts/AI助手/代码开发提示词.md",
@@ -224,11 +226,9 @@
     "source/_posts/AI助手/AI助手.md",
     "source/_posts/AI助手/提示词管理.md",
     "SKILLS.md",
-    "source/_posts/算法学习/ACM模式.md",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/算法学习/华为手撕必考.md",
     "source/about/index.md",
-    "conflict-files-obsidian-git.md",
     "source/_posts/算法学习/10大经典排序算法.md",
     "source/_posts/算法学习/秒杀数组技巧.md",
     "source/_posts/科研学习/会议讨论/周会.md",
