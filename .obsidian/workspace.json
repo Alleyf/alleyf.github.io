@@ -11,43 +11,6 @@
             "id": "92df688ec876799f",
             "type": "leaf",
             "state": {
-              "type": "home-tab-view",
-              "state": {},
-              "icon": "search",
-              "title": "Home tab"
-            }
-          },
-          {
-            "id": "89d884fc10b6ba53",
-            "type": "leaf",
-            "state": {
-              "type": "kanban",
-              "state": {
-                "file": "source/_posts/算法学习/算法框架模版.md",
-                "kanbanViewState": {
-                  "kanban-plugin": "list",
-                  "list-collapse": [
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false,
-                    false
-                  ]
-                }
-              },
-              "icon": "lucide-trello",
-              "title": "算法框架模版"
-            }
-          },
-          {
-            "id": "f5550a4c70bb7057",
-            "type": "leaf",
-            "state": {
               "type": "markdown",
               "state": {
                 "file": "source/_posts/算法学习/美团开发岗.md",
@@ -59,8 +22,7 @@
               "title": "美团开发岗"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -173,7 +135,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 660.5
+    "width": 529.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -197,11 +159,11 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "f6a36b9b63f3a735",
+  "active": "92df688ec876799f",
   "lastOpenFiles": [
+    "source/_posts/算法学习/美团开发岗.md",
     "public/2026/04/418a6f0f1925.html",
     "source/_posts/算法学习/算法框架模版.md",
-    "source/_posts/算法学习/美团开发岗.md",
     "source/_posts/算法学习/ACM模式.md",
     "conflict-files-obsidian-git.md",
     "source/_posts/运维开发/AI运维工程师面试备战指南.md",
@@ -214,7 +176,6 @@
     "public/2026/04/b01958ca4545.html",
     "public/tags/analysis",
     "public/tags/deployment",
-    "public/tags/media",
     "source/_posts/AI助手/Prompt/算法根因分析错误修正.prompt.md",
     "source/_posts/AI助手/调研分析提示词.md",
     "source/_posts/AI助手/代码开发提示词.md",
