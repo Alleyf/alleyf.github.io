@@ -1,0 +1,72 @@
+filters:
+  and:
+    - file.hasTag("prompt")
+formulas:
+  scene_icon: if(scene == "代码开发", "💻", if(scene == "写作创作", "✍️", if(scene == "调研分析", "🔍", if(scene == "图像媒体", "🎨", if(scene == "效率工具", "⚡", if(scene == "运维部署", "🛠️", "📝")))))
+  template_count: file.links.length
+properties:
+  scene:
+    displayName: 场景
+  file.name:
+    displayName: 提示词名称
+  description:
+    displayName: 描述
+views:
+  - type: table
+    name: 所有提示词
+    order:
+      - formula.scene_icon
+      - file.name
+      - scene
+      - tags
+      - description
+    sort:
+      - property: formula.scene_icon
+        direction: ASC
+  - type: cards
+    name: 卡片视图
+    order:
+      - file.name
+      - description
+  - type: table
+    name: 代码开发
+    filters:
+      and:
+        - scene == "代码开发"
+    order:
+      - file.name
+  - type: table
+    name: 写作创作
+    filters:
+      and:
+        - scene == "写作创作"
+    order:
+      - file.name
+  - type: table
+    name: 调研分析
+    filters:
+      and:
+        - scene == "调研分析"
+    order:
+      - file.name
+  - type: table
+    name: 图像媒体
+    filters:
+      and:
+        - scene == "图像媒体"
+    order:
+      - file.name
+  - type: table
+    name: 效率工具
+    filters:
+      and:
+        - scene == "效率工具"
+    order:
+      - file.name
+  - type: table
+    name: 运维部署
+    filters:
+      and:
+        - scene == "运维部署"
+    order:
+      - file.name
