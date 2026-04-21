@@ -164,3 +164,21 @@ public static Node buildFromLevelOrder(String[] tokens) {
     return root;
 }
 ```
+
+## 0.3 数学原理
+
+### 0.3.1 快速判断是否为质数
+
+```java
+public static boolean isPrime(int n) {
+    if (n <= 1) return false;
+    if (n <= 3) return true;  // 2, 3 是质数
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    
+    // 只需检查到 √n，且跳过 2、3 的倍数
+    for (int i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+```
