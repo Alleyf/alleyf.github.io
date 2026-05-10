@@ -77,13 +77,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
+                "file": "conflict-files-obsidian-git.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "AI Coding 学习清单 - 主流高质量资源汇总 的大纲"
+              "title": "conflict-files-obsidian-git 的大纲"
             }
           }
         ]
@@ -159,12 +159,12 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "6328ec3207f6e338",
+  "active": "f6a36b9b63f3a735",
   "lastOpenFiles": [
     "source/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
+    "conflict-files-obsidian-git.md",
     "source/_posts/AICoding",
     "source/_posts/算法学习/美团开发岗.md",
-    "conflict-files-obsidian-git.md",
     "public/2026/04/5e5f9cc786ce.html",
     "public/2026/04/418a6f0f1925.html",
     "source/_posts/算法学习/算法框架模版.md",
