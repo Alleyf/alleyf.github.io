@@ -8,18 +8,18 @@
         "type": "tabs",
         "children": [
           {
-            "id": "92df688ec876799f",
+            "id": "6328ec3207f6e338",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "source/_posts/算法学习/美团开发岗.md",
+                "file": "source/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "美团开发岗"
+              "title": "AI Coding 学习清单 - 主流高质量资源汇总"
             }
           }
         ]
@@ -77,13 +77,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "source/_posts/算法学习/美团开发岗.md",
+                "file": "source/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "美团开发岗 的大纲"
+              "title": "AI Coding 学习清单 - 主流高质量资源汇总 的大纲"
             }
           }
         ]
@@ -159,11 +159,13 @@
       "opencode-obsidian:OpenCode": false
     }
   },
-  "active": "92df688ec876799f",
+  "active": "6328ec3207f6e338",
   "lastOpenFiles": [
+    "source/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
+    "source/_posts/AICoding",
+    "source/_posts/算法学习/美团开发岗.md",
     "conflict-files-obsidian-git.md",
     "public/2026/04/5e5f9cc786ce.html",
-    "source/_posts/算法学习/美团开发岗.md",
     "public/2026/04/418a6f0f1925.html",
     "source/_posts/算法学习/算法框架模版.md",
     "source/_posts/算法学习/ACM模式.md",
@@ -175,7 +177,6 @@
     "public/archives/2025/04/index.html",
     "public/2025/04/70f24531f71e.html",
     "public/2026/04/b01958ca4545.html",
-    "public/tags/analysis",
     "source/_posts/AI助手/Prompt/算法根因分析错误修正.prompt.md",
     "source/_posts/AI助手/调研分析提示词.md",
     "source/_posts/AI助手/代码开发提示词.md",
