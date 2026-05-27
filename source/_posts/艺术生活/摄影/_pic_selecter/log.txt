@@ -1,0 +1,4 @@
+2026-05-26 10:57:39,020 INFO [fast] 启动任务：folder=C:\Users\Administrator\Desktop\blog\alleyf.github.io\source\_posts\艺术生活\摄影 prescreen=True/advanced mode=copy
+2026-05-26 10:57:39,033 INFO [fast] 依赖校验通过：cv2(ORB), imagehash, fast_quality, fast_clustering
+2026-05-26 10:57:39,034 INFO [fast] scan_folder: 发现 0 张 primary（其中 RAW 0 张；伴随文件 0 个）
+2026-05-26 10:57:39,034 INFO [fast] 初筛汇总：共 0 张，自动 reject 0 张

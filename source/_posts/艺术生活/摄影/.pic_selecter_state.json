@@ -1,0 +1,19 @@
+{
+  "schema": 6,
+  "folder": "C:\\Users\\Administrator\\Desktop\\blog\\alleyf.github.io\\source\\_posts\\艺术生活\\摄影",
+  "dry_run": false,
+  "mode": "copy",
+  "engine": "fast",
+  "current_group": 0,
+  "threshold_near": 10,
+  "threshold_far": 6,
+  "near_seconds": 300,
+  "prescreen_enabled": true,
+  "prescreen_strength": "advanced",
+  "prescreen_reviewed": false,
+  "prescreen_rejected": [],
+  "prescreen_reject_reasons": {},
+  "prescreen_restored": [],
+  "companions": {},
+  "groups": []
+}

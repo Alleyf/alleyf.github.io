@@ -19,7 +19,6 @@
   "home-tab",
   "hide-folders",
   "obsidian-git",
-  "floating-toc",
   "obsidian-file-cleaner",
   "obsidian-enhancing-mindmap",
   "obsidian-enhancing-export",
@@ -30,5 +29,6 @@
   "table-editor-obsidian",
   "obsidian42-brat",
   "opencode-obsidian",
-  "obsidian-excalidraw-plugin"
+  "obsidian-excalidraw-plugin",
+  "floating-toc"
 ]

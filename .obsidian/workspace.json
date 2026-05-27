@@ -8,7 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "ebdc8bc74e85c64f",
+            "id": "03021e468f5c9b89",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -169,8 +169,12 @@
       "obsidian-excalidraw-plugin:新建绘图文件": false
     }
   },
-  "active": "ebdc8bc74e85c64f",
+  "active": "03021e468f5c9b89",
   "lastOpenFiles": [
+    "source/_posts/艺术生活/摄影/_pic_selecter/jobs/20260526-105739-fast.log",
+    "source/_posts/艺术生活/摄影/_pic_selecter/log.txt",
+    "source/_posts/艺术生活/摄影/_pic_selecter/jobs",
+    "source/_posts/艺术生活/摄影/_pic_selecter",
     "source/_posts/科研学习/会议讨论/周会.md",
     "source/_posts/后端开发/20250622_后端学习清单.md",
     "source/_posts/运维开发/20250622_云计算及基础平台学习清单.md",
@@ -184,9 +188,6 @@
     "source/_posts/后端开发/media-aecf029160405b75/input.tex",
     "source/_posts/后端开发/media-aecf029160405b75",
     "source/_posts/后端开发/media-fc9f1ab242b0a110/input.log",
-    "source/_posts/后端开发/media-fc9f1ab242b0a110/input.tex",
-    "source/_posts/后端开发/media-fc9f1ab242b0a110",
-    "source/_posts/后端开发/media-35cf0339c5c24e67/input.aux",
     "source/_posts/后端开发/media-cbf8d62ead742736/04ffd7ba0a3ed2a0e6b1c5deb4da3a60f0dc2ce7.png",
     "source/_posts/后端开发/media-583585bb3c1fb82b/04ffd7ba0a3ed2a0e6b1c5deb4da3a60f0dc2ce7.png",
     "source/_posts/算法学习/ACM模式.md",
@@ -208,7 +209,6 @@
     "source/_posts/后端开发/Java 八股.md",
     "source/_posts/运维开发/阿里云大规模并发配置及资源消耗记录.md",
     "source/_posts/算法学习/贪心技巧.md",
-    "source/_obsidian/周报模板.md",
     "source/gallery/images/徒步旅行/FCS04536.JPG",
     "source/gallery/images/徒步旅行/FCS04527.JPG",
     "source/gallery/images/徒步旅行/FCS04517.JPG",
