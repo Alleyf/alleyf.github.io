@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "ingest-1788744093330-p6tqt4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/网页开发.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-0xhf18",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/站内信、活动、公告和推送技术调研.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-xuvo6z",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Agent开发应知应会.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-fbxsaa",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/ArrayList-LinkedList-HashSet-TreeSet.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-3hym87",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/DDD-领域驱动设计.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-6okpif",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/DRF.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-okzejp",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Dubbo 面试全攻略.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-nglyo6",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Elasticsearch.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-jzcwf6",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/HashTable-HashMap-TreeMap.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-b7a4zp",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Java 八股.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-syxzuc",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Java常用新特性-Lambda-Optional-Stream.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-z4uu1x",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Java设计模式.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-hwfz19",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Kafka.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-myn8ie",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/MongoDB 面试全攻略.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-fn365o",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/MyBatis.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-rha0fq",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Neo4j 面试指南.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-fzj4rb",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/RabbitMQ.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-rxxiph",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/RocketMQ.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-t16fyz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Spring Cloud Alibaba 微服务原理与实战-阅读心得.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-3v5yhx",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Spring.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-bleau4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/Spring核心学习.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-l426pl",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringBoot.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-px51lm",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringBoot+Vue项目实战.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-j196pm",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringBoot启示录.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-sd6ymm",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringCloud Alibaba-微服务进阶.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-h0nt2f",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringCloud-微服务基础.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-1fyk6r",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringCloud-微服务应用.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-xnjcvy",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringCloud.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-2sql89",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/后端开发/SpringSecurity.md",
+    "folderContext": "_posts > 后端开发",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-dakx3u",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/竞赛挑战/基于Qwen2.5-VL-3B的电路图问答模型构建方案.md",
+    "folderContext": "_posts > 竞赛挑战",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-nowfk3",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/多源异构司法数据汇聚融合-解决方案调研.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-1ko8ef",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/国家重点研究计划课题四-任务三-调研.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-41i8qk",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/数据集汇总与评测.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-8838rg",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/司法领域大模型调研二.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-cjjqqm",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/司法领域大模型调研三.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-ji39ww",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/司法领域大模型调研四.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-o1en3t",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/司法领域大模型调研一.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-ujagb9",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/调研报告/AI热点技术趋势.md",
+    "folderContext": "_posts > 科研学习 > 调研报告",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-tpzn1g",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/会议讨论/国际会议.md",
+    "folderContext": "_posts > 科研学习 > 会议讨论",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-7b41yd",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/会议讨论/周会.md",
+    "folderContext": "_posts > 科研学习 > 会议讨论",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-98b0it",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/入门机器学习.md",
+    "folderContext": "_posts > 科研学习 > 机器学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-bo3qxt",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/深度学习入门篇.md",
+    "folderContext": "_posts > 科研学习 > 机器学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-ui8vtn",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/CV/计算机视觉概述.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > CV",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-7djgz4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/CV/卷积神经网络基础.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > CV",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-iya16g",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/CV/目标检测.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > CV",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-79xuhn",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/CV/图像分类.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > CV",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-1hitsn",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/ML_DL.md",
+    "folderContext": "_posts > 科研学习 > 机器学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-v47i4z",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/Tools/NoteBook.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > Tools",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-merjcx",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/Tools/Python_Notes.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > Tools",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-a5f69a",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/机器学习/Tools/PyTorch.md",
+    "folderContext": "_posts > 科研学习 > 机器学习 > Tools",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-3cf3q4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/​《历史链推理：让LLM像侦探一样破解时序知识图谱！高阶信息+分步推理=预测开挂》.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-g00ghy",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/《时序图谱遇上大模型 TGL-LLM如何用 时空双修 突破预测瓶颈》.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-vk3p2m",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/《MetaTKG：让“时间知识图谱”秒变“元学习小机灵”》  ——一篇能让研一萌新看懂 EMNLP’22 最佳“穿越”外挂的脱口秀.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-258sbp",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单​.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-6e3aqk",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/时序知识图谱表示与推理的研究进展与趋势.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-2jzmtf",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/A survey of large language models.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-zn2q7v",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/A Survey on Temporal Knowledge Graph Representation Learning and Applications.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-59m4mo",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/AGENTPOISON Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-l0800b",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/BERT Pre-training of Deep Bidirectional Transformers for Language Understanding.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-8k7t6f",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Chain-of-Thought Reasoning Without Prompting.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-lgn13u",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Deep residual learning for image recognition.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-fe1bbg",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Explainability for large language models A survey.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-dybqmy",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/GenTKG 基于大语言模型的时间知识图谱生成式预测.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-5l7wco",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Large Language Models for Generative Information  Extraction A Survey.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-yny2in",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Paper_Reading_Tables.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-w1k6te",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Papers Reading.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-85ucns",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/Temporal Knowledge Graph Completion A Survey.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-grvoe2",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/论文总结/zrLLM：当大模型化身时空侦探——零样本关系预测破案实录.md",
+    "folderContext": "_posts > 科研学习 > 论文总结",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-idcmab",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/学习方法/科研思路.md",
+    "folderContext": "_posts > 科研学习 > 学习方法",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-n5nazk",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/学习方法/DL概念知识库.md",
+    "folderContext": "_posts > 科研学习 > 学习方法",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-zrz4re",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/学习方法/latex手册.md",
+    "folderContext": "_posts > 科研学习 > 学习方法",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-8p1kpz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/学习方法/Paper_Reading_Method.md",
+    "folderContext": "_posts > 科研学习 > 学习方法",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-sj5tji",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/研究思考-毕业/基于 LLM 的时序知识图谱推理与可解释性增强研究.md",
+    "folderContext": "_posts > 科研学习 > 研究思考-毕业",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-8ew960",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/研究思考-毕业/基于大语言模型的时序知识图谱推理研究.md",
+    "folderContext": "_posts > 科研学习 > 研究思考-毕业",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-d96ki6",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/研究思考-毕业/选题预选方案.md",
+    "folderContext": "_posts > 科研学习 > 研究思考-毕业",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-b22r6g",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/科研学习/研究思考-毕业/研究思路.md",
+    "folderContext": "_posts > 科研学习 > 研究思考-毕业",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-uyyhzu",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/操作系统.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-33xy5z",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/谱分析及滤波器指标计算.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-ccfk3v",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/嵌入式原理与应用.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-9jj7ct",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/商品管理系统实战.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-9j7vdo",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/信息网络与安全.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093330-jkxm2o",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/Filter.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093330,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-pswic6",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/FIR和IIR滤波器设计.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-foag1z",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/FIR快速卷积滤波.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-9k1z9b",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/FPGA.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-8yt692",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/Java Notes.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-rjhjih",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/Java_Exercise.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-35ykpo",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/LatexEquationManual.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-fqdc7s",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/QuartusUsage.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-jyykzw",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/SignalSample.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-bromo7",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/课程学习/Synthesis_Command.md",
+    "folderContext": "_posts > 课程学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-4mk3u0",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/前端开发/前端三件套-后端必备.html",
+    "folderContext": "_posts > 前端开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-zeorv8",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/前端开发/前端三件套-后端必备.md",
+    "folderContext": "_posts > 前端开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-18xvn4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/前端开发/Html5_Css_Js.md",
+    "folderContext": "_posts > 前端开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-5ae4pv",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/前端开发/uni-app.md",
+    "folderContext": "_posts > 前端开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-uxpys1",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/前端开发/Vue.md",
+    "folderContext": "_posts > 前端开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-kcor4h",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/10大经典排序算法.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-llsv9f",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/差分数组.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-v1mnx9",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/单调队列技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-jaiypz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/单调栈技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-7y4rvd",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/动态规划解题技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-4gbbj7",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/多叉树遍历算法详解.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-19jim2",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/二叉堆详解.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-xc2ii5",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/二叉树技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-7pvm3e",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/二叉树最小深度算法解析.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-xdi0bl",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/华为手撕必考.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-bfxbfz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/回溯解题技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-mddbqw",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/框架模版.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-z08wht",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/美团开发岗.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-s9gs96",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/秒杀链表技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-cgj2z1",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/秒杀数组技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-kx8lzl",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/前缀和数组.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-vwtxb4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/算法框架模板.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-j87tn5",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/算法框架模版.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-k9tsw0",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/贪心技巧.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-3t915e",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/ACM模式.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-6stmfi",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/algorithm.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-76msfe",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/Dateframe—Algorithm.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-7syet2",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/算法学习/TreeMap-TreeSet简单实现.md",
+    "folderContext": "_posts > 算法学习",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-4xvzy7",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/艺术生活/摄影/_pic_selecter/log.txt",
+    "folderContext": "_posts > 艺术生活 > 摄影 > _pic_selecter",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-1omcnt",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/艺术生活/摄影/调色基础.md",
+    "folderContext": "_posts > 艺术生活 > 摄影",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-a888i4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/艺术生活/摄影/人像摄影技巧.md",
+    "folderContext": "_posts > 艺术生活 > 摄影",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-hlqqd4",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/艺术生活/摄影/摄影基础指南.md",
+    "folderContext": "_posts > 艺术生活 > 摄影",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-ywxpjj",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/艺术生活/摄影/摄影审美.md",
+    "folderContext": "_posts > 艺术生活 > 摄影",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-inw8au",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/20250622_云计算及基础平台学习清单.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-bt47q1",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/阿里云大规模并发配置及资源消耗记录.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-uoh3hz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/测试环境搭建方案.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-94yb5b",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/各种环境配置.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-3aipuu",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/华为晟腾DeepSeek模型部署实践.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-67kue7",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/性能测试.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-ro3iqs",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/运维排忧解难.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-p9lsaz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/运维问题记录.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-m6um6i",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/AI运维工程师面试备战指南.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-gj7nli",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/DeepSeek国产和Nvidia GPU部署方案.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-8gjc0h",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/Git-简记.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-kt2q9h",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/GPU使用指南.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-nfhwob",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/Kubernetes入门.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-oiti63",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/MarkDown-真经.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-m3l2yr",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/OSS备份方案.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093331-kjb0nz",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/Scrapy-修炼手册.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093331,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-5023vj",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/VmWare 虚拟机集群平替方案.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-l9z9aw",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/运维开发/WebMagic.md",
+    "folderContext": "_posts > 运维开发",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-47zkdx",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/常用软件和环境.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-9kgc7e",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/小林coding：让天下没有难懂的「八股文」！计算机基础学习必备宝藏网站.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-kkshzc",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/正则表达式-Regex.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-wme1gb",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/Captainbed.cn 人工智能教程.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-1j52i0",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/JMeter 压力测试.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-xw7p2u",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/中间件和工具/Redis-缓存之美.md",
+    "folderContext": "_posts > 中间件和工具",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-e83sap",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/代码开发提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-7lm2l7",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/调研分析提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-lsmojv",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/图像媒体提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-wzakfj",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/效率工具提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-8nmhmx",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/写作创作提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-60qn5l",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/运维部署提示词.md",
+    "folderContext": "_posts > AI助手",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-1lz5wi",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AI助手/Prompt/算法根因分析错误修正.prompt.md",
+    "folderContext": "_posts > AI助手 > Prompt",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  },
+  {
+    "id": "ingest-1788744093332-6huf5q",
+    "projectId": "2f7d0eb9-e955-4de1-bd93-bb968463e486",
+    "sourcePath": "raw/sources/_posts/AICoding/AI Coding 学习清单 - 主流高质量资源汇总.md",
+    "folderContext": "_posts > AICoding",
+    "status": "pending",
+    "addedAt": 1788744093332,
+    "error": null,
+    "retryCount": 0
+  }
+]

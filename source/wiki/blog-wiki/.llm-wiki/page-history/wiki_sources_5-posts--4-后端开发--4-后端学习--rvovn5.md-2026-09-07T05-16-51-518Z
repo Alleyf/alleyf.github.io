@@ -1,0 +1,451 @@
+---
+type: source
+title: "Source: _posts/后端开发/后端学习.md"
+created: 2026-09-07
+updated: 2026-09-07
+sources: ["_posts/后端开发/后端学习.md"]
+tags: []
+related: []
+---
+
+# Source: _posts/后端开发/后端学习.md
+
+# Consolidated Long-Document Analysis
+
+## Final Global Digest
+**Summary**
+
+本 Wiki 消化博客文章《后端学习.md》（`_posts/后端开发/后端学习.md`，作者 fcs，发布于 2026-03-08），**全文 3/3 块已摄取完毕**。第 1 块覆盖 Java 基础、异常、I/O 和集合框架前半部分；第 2 块覆盖集合尾部、泛型、Lambda、Stream、网络编程、多线程、JDBC、反射和注解（含四个元注解）；第 3 块完成 `@Repeatable` 示例、注解分类，并新增 Hutool 工具库介绍与全文参考（How2J）。前次预测第 3 块含 MySQL/Redis/Linux 不成立——本文不含这些主题，相关内容由 wiki 其他来源（如 MySQL 调优笔记）承担。
+
+**Entities**
+
+- 既有实体：`java`、`mysql`、`redis`、`maven`、`spring-boot`、`spring-cloud-alibaba`、`nacos`、`git`、`seata`、`xxl-job` 等。
+- Java 集合与函数式 API：`ArrayList`、`LinkedList`、`HashMap`、`HashSet`、`LinkedHashSet`、`TreeSet`、`Hashtable`、`Collections`、`Comparator`、`Comparable`、`Stream`、`Lambda`。
+- Java I/O、网络与并发 API：`InputStream`、`OutputStream`、`DataInputStream`、`DataOutputStream`、`InetAddress`、`Socket`、`ServerSocket`、`Thread`、`Runnable`、`AtomicInteger`。
+- JDBC API：`Connection`、`Statement`、`PreparedStatement`、`ResultSet`、`DatabaseMetaData`。
+- Java 反射与注解 API：`Class`、`Constructor`、`Field`、`Method`、`Annotation`、`@Target`、`@Retention`、`@Inherited`、`@Documented`、`@Repeatable`、`@SafeVarargs`、`@FunctionalInterface`；本块新增 `@Deprecated`。
+- 本块新增：`hutool`（Java 工具类库，https://hutool.cn/）；仅提及的 `hibernate`、`struts`（第三方注解来源示例）。
+- 架构/模式实体：`ORM`、`DAO`、数据库连接池。
+- 外部来源：how2j.cn 教程（全文总参考，见 0.5）、知乎文章《万字长文详解Java lambda表达式》。
+
+**Concepts**
+
+- Java 基础：类型提升、`final`、包与 `import`、访问修饰符、`static`、单例模式、枚举、转型、重写与隐藏、多态、`super`、`Object`、抽象类、接口、内部类、默认方法、UML、封装类、自动装箱/拆箱、字符串、时间 API。
+- Java 中级：异常、流、序列化、字符编码、集合框架、泛型、二叉树、哈希表内部原理、集合工具类。
+- 第 2 块概念：自然排序与外部排序、Stream 管道与惰性求值、泛型通配符、Lambda 与方法引用、Socket 通信、线程同步与线程池、原子访问、JDBC、事务、ORM、DAO、连接池、反射、注解和元注解。
+- 本块新增/更新：**可重复注解**（`@Repeatable` + 容器注解 `FileType[] value()` + `getAnnotationsByType` 读回，补全元注解体系）；**注解分类**（按作用域：SOURCE/CLASS/RUNTIME；按来源：内置/第三方/自定义）。
+- 既有后端概念关联：`[[面向对象编程]]`、`[[控制反转与依赖注入]]`、`[[微服务]]`、`[[分布式事务]]`、`[[接口幂等性]]`、`[[高速缓存]]` 等，本文未展开 Spring/分布式实现。
+
+**Schema-Typed Candidates**
+
+- `source`：`后端学习.md`（完结）。
+- `entity`：累积候选（Collections、Comparator、Comparable、Stream、Socket、Thread、AtomicInteger、JDBC、PreparedStatement、Class、Annotation 等）＋ 本块新增 `hutool`；可选 `hibernate`、`struts`（仅名称提及）。
+- `concept`：`Java 泛型`、`Lambda 表达式`、`Stream 管道`、`Socket 编程`、`Java 多线程`、`线程同步`、`原子访问`、`JDBC`、`事务`、`ORM`、`DAO`、`数据库连接池`、`Java 反射`、`Java 注解`、`元注解` ＋ 本块新增 `可重复注解`、`注解分类`。
+- `comparison`：ArrayList 与 LinkedList、HashMap 与 Hashtable、HashSet/LinkedHashSet/TreeSet、Comparator 与 Comparable。
+- `query`：累积（`Comparable.compareTo` 契约、`? super` 读取语义、Socket 多客户端设计、JDBC 回滚与连接池实践、MySQL 驱动类名版本）＋ 本块新增「`getAnnotationsByType` 与 `getAnnotation(容器类型)` 的返回差异」。
+
+**Claims**
+
+- （累积）HashMap 键唯一值可重复；`Collections` 提供集合级静态工具；`Comparator` 外部比较、`Comparable` 自然排序；Stream 中间操作惰性执行；泛型不变、`? extends` 读 `? super` 写；Lambda 是行为参数化；`start()` 启新线程而 `run()` 是普通调用；同步防并发修改、线程池复用线程；`i++` 非原子、`AtomicInteger` 提供原子更新；`PreparedStatement` 预编译防注入；事务保证全成全败；ORM/DAO/连接池分别解决映射、封装、复用；反射经类对象操作成员。
+- （累积）注解由元注解控制目标位置、生命周期、继承、文档生成和重复使用。
+- （本块）无 `@Repeatable` 时同一位置只能出现一次；配合容器注解（`FileType[] value()` 签名）可多次标注，运行期经 `getAnnotationsByType` 读回全部实例。
+- （本块）注解按作用域分 SOURCE/CLASS/RUNTIME 三类，与 `RetentionPolicy` 一一对应；按来源分内置（`@Override`、`@Deprecated`）、第三方（Hibernate、Struts）、自定义三类。
+- （本块）Hutool 覆盖日期转换、文件、转码、随机数、压缩、编码、CSV（原文写 CVS）、缓存、加密、定时任务、邮件、二维码、FTP、验证码等工具能力。
+- （本块）全文参考来源为 How2J 教程（https://how2j.cn/）。
+
+**Evidence**
+
+- 三个 chunk 均含大量可运行 Java 示例：集合排序、泛型栈、Stream 筛选、Socket 客户端/服务端、聊天线程、原子类、JDBC CRUD、事务、ORM、反射、`@JDBCConfig` 注解及本块的 `FindFiles` 可重复注解完整代码（已逐字保留于 Chunk Analysis）。
+- `FindFiles` 示例展示了 `@Repeatable(FileTypes.class)`、`@Target(METHOD)`、`@Retention(RUNTIME)` 与 `getMethod("work").getAnnotationsByType(FileType.class)` 的完整组合。
+- Hutool 能力清单为原文明确罗列；how2j.cn 链接贯穿全文（含「仿 hibernate 的自定义注解」专节）；部分配图来自 `stepimagewm.how2j.cn`，内容未独立验证。
+
+**Contradictions**
+
+- 原文 `Comparable.compareTo` 与部分 `Comparator` 示例对相等值返回 `1`，违反通常比较器契约。
+- 原文将 `? super` 简化为「不能取数据」，更准确说法是只能安全读为 `Object`。
+- Socket 示例称多线程聊天，但实现只接受一个连接、缺少完整关闭与异常处理。
+- JDBC ORM 示例用字符串拼接，与本块 `PreparedStatement` 防注入推荐不一致；示例使用旧版 MySQL 驱动类名和明文密码。
+- 本块：「CVS 文件操作」疑为 CSV 笔误；`work()` 未实现真正的文件查找（「查找过程略」）；注解嵌套在类内部且 `@interface` 后多一个分号，属非常规写法/风格瑕疵。
+- 摘要层面：前次预测第 3 块含 MySQL/Redis/Linux，实际没有，已修正。
+- 遗留矛盾仍有效：时间原点时区表述疑似错误、Java 默认最大内存「约 16m」过时、懒汉单例线程安全未展开。
+
+**Open Questions**
+
+- `getAnnotationsByType` 与 `getAnnotation(容器类型)` 的确切返回语义（空数组 vs null、单实例时是否自动展开）如何在 wiki 中准确表述？
+- Hutool 模块（hutool-cron 定时任务、hutool-cache、hutool-crypto 等）与既有 `[[分布式任务调度]]`、`[[高速缓存]]`、加密概念如何建立链接？
+- "CVS"→CSV 笔误是否在校对时修正？
+- 如何系统校正比较器、泛型通配符、Stream 与 Socket 示例中的契约与边界条件？
+- 反射与注解在 Spring IoC/DI、ORM 中的实际连接（RUNTIME 注解 + 反射读回正是 Spring 注解驱动的基础，可在 `[[控制反转与依赖注入]]`、`[[bean装配]]` 页面中建立闭环）。
+- 文章摄取已完结：后续转向页面生成、索引/日志更新与遗留矛盾清理。
+
+**Cross-Chunk Relations**
+
+- 第 3 块 `@Repeatable` 补全第 2 块元注解体系（`@Target`/`@Retention`/`@Inherited`/`@Documented`），示例复用 `@Target(METHOD)` 与 `@Retention(RUNTIME)`。
+- `RUNTIME` 保留 + `getMethod`/`getAnnotationsByType` 直接依赖第 2 块反射 API（`Class`/`Method`），构成「注解 + 反射」的运行期闭环，并向上衔接 `[[控制反转与依赖注入]]`、`[[bean装配]]`、`[[spring-boot]]`。
+- 注解分类的「按作用域」复用第 2 块 `@Retention` 三值讨论，属同主题归纳而非新机制。
+- Hutool 关联 `[[java]]` 工具生态及其能力对应的既有概念（定时任务、缓存、加密解密）；第三方注解提及的 Hibernate/Struts 与 `[[ORM]]`、注解驱动框架存在弱关联。
+- 泛型为集合类型安全提供基础；Lambda/Stream 构成 JDK 8 函数式路径；多线程/同步/线程池/原子访问与 `[[分布式锁]]`、`[[接口幂等性]]`、`[[分布式任务调度]]` 形成并发控制关联；JDBC/事务/DAO 与 `[[数据库设计流程]]`、`[[mysql]]`、`[[分布式事务]]` 形成数据库访问关联。
+- how2j.cn 作为全文统一参考贯穿三块；文章完结后，MySQL/Redis/Linux 主题由 wiki 其他来源（MySQL 调优笔记等）继续，本文不承担该衔接。
+
+## Per-Chunk Analyses
+## Chunk 1/3
+**主要分块概述**
+
+本分块是《后端学习.md》的第 1/3 块，主题为 **Java 学习笔记**（来源为 how2j.cn 教程体系的整理笔记）。覆盖两大章：**0.1 Java 基础**（变量与类型提升、命名规则、final、Scanner、数组与二维数组、类与对象、包、访问修饰符、static 类属性/类方法、单例模式、枚举、接口与继承体系、对象转型、重写与隐藏、super、Object 超类、抽象类、内部类、默认方法、UML、数字与字符串、日期）以及 **0.2 Java 中级** 的前半部分（异常处理、I/O 流体系、集合框架：ArrayList、泛型、LinkedList/Deque/Queue、二叉树、HashMap、HashSet、Collection/Collections）。内容以概念讲解 + Java 示例代码 + how2j 图片链接为主。
+
+**新增或更新的实体（Entities）**
+
+- **Java API 类/接口**（工具性质实体，建议按其类别条目化）：`ArrayList`、`LinkedList`、`HashMap`、`HashSet`、`Iterator`、`Scanner`、`StringBuffer`、`Date`、`Calendar`、`SimpleDateFormat`、`File`、`InputStream`/`OutputStream`、`FileInputStream`/`FileOutputStream`、`Reader`/`Writer`、`FileReader`/`FileWriter`、`BufferedReader`、`PrintWriter`、`DataInputStream`/`DataOutputStream`、`ObjectInputStream`/`ObjectOutputStream`、`Serializable`、`Throwable`、`Exception`、`RuntimeException`、`Mortal`（示例接口）。
+- 与既有实体 `[[java]]` 强关联；学习资料来源站点 how2j.cn 可作为相关来源。
+- 未出现新的第三方工具/框架实体（MySQL、Redis、Linux 预计在后续分块出现）。
+
+**新增或更新的概念（Concepts）**
+
+- 单例模式（饿汉式 / 懒汉式、三要素）
+- 类型提升规则（二元运算 int/float 提升）
+- 对象转型（向上转型、向下转型、强制转换、ClassCastException、`instanceof`）
+- 重写（override）与隐藏（static 方法隐藏，类方法无多态）
+- 多态（操作符多态、类多态及其两个条件）
+- 抽象类与接口（两者区别、接口默认方法）
+- 内部类（非静态内部类、静态内部类、匿名类、本地类）
+- 时间原点（1970-01-01 08:00:00）
+- 异常处理（可查异常、运行时异常、Error；try/catch/finally；多异常捕获；throw vs throws；自定义异常）
+- 字节流 / 字符流 / 缓存流 / 数据流 / 对象流、序列化、try-with-resources、`AutoCloseable`
+- 字符编码（ASCII、ISO-8859-1、GBK/GB2312/BIG5、Unicode、UTF-8）
+- 集合框架（List/Set/Map、Queue/Deque、泛型、二叉树遍历、HashMap 哈希+链表冲突处理原理、HashSet 基于 Map 的实现）
+
+**Schema 页面类型判断**
+
+本分块为学习笔记型来源，仅自然支持 **entity**（Java API 类/接口）与 **concept**（上述概念）页面类型；不包含任何 goals、habits、journal、decisions 等用户生成记录。
+
+**关键断言、发现与证据**
+
+- 单例模式三要素：①构造方法私有化；②静态属性指向实例；③`public static getInstance()` 返回该静态属性。
+- 初始化顺序：静态属性声明 > 静态初始化块 > 对象属性声明 > 对象属性初始化块 > 构造方法。
+- 类方法（静态方法）不存在多态：编译期按引用类型决定调用目标。
+- 匿名类中引用外部局部变量需为 final（JDK 8 起编译器自动补 final）。
+- 静态内部类可访问外部类私有静态成员，但不能访问外部类实例属性/方法。
+- `nextInt()` 后直接 `nextLine()` 会读到 `"\r\n"`，需连续两次 `nextLine()`。
+- 数组引用占 4 字节、数组固定长度且元素同类型；增强型 for 循环遍历。
+- 字符串为 Immutable 常量；`StringBuffer` 可变长且性能优于字符串拼接；`==` 判断对象是否同一引用，`equals` 判断内容。
+- 时间原点为 1970-01-01 08:00:00（中国时区）；毫秒计数每过 1ms +1。
+- I/O：`DataInputStream` 只能读取 `DataOutputStream` 写出的文件（否则 EOFException）；对象序列化需实现 `Serializable` 并可用 `serialVersionUID` 标明版本；JDK 7 起 `try-with-resources` 自动关闭流（实现 `AutoCloseable` 接口）。
+- HashMap 键唯一、值可重复；性能原理 = 哈希计算数组索引 + 同哈希值链表延长存储（用 hashcode 定位、equals 逐项比对）。
+- HashSet 自身无独立实现，内部封装一个 Map，元素作为 key，value 为静态 `PRESENT` 对象。
+- 编码：Java 采用 Unicode；UTF-8 对数字/字母用 1 字节、汉字用 3 字节；GB2312 简体、BIG5 繁体、GBK 含简繁与日文。
+
+**本分块中的精确结构化数据**
+
+（表格与规则原样保留）
+
+变量二元运算类型提升规则：
+
+> 1. 整数运算：有 long 则结果为 long；无 long 则结果为 int（即使全为 short/byte）。
+> 2. 浮点运算：有 double 则结果为 double；两操作数全为 float 才为 float（int 与 float 运算结果为 float）。
+
+变量命名规则：仅字母、数字、`$`、`_`；首字符不能为数字、不能使用关键字。
+
+访问修饰符四种：`private`、`package/friendly/default`（不写）、`protected`、`public`；推荐"作用范围最小原则"（能用 private 用 private，不行逐级放大）。
+
+`java.util.Arrays` 常用方法（签名保留）：
+
+```java
+String Arrays.toString(数组)
+int Arrays.binarySearch(数组, 查找的元素)
+int[] Arrays.copyOf(原数组, 新数组长度)
+int[] Arrays.copyOfRange(原数组, 起始索引, 结束索引)
+void Arrays.fill(数组, 元素)
+void Arrays.sort(数组)
+boolean Arrays.equals(数组a, 数组b)
+```
+
+字符串常用方法表：
+
+| 方法名 | 简介 |
+|:---:|:---:|
+| charAt | 获取字符 |
+| toCharArray | 获取对应的字符数组 |
+| subString | 截取子字符串 |
+| split | 分隔 |
+| trim | 去掉首尾空格 |
+| toLowerCase / toUpperCase | 大小写 |
+| indexOf / lastIndexOf / contains | 定位 |
+| replaceAll / replaceFirst | 替换 |
+
+StringBuffer 关键字表：`append` 追加、`delete` 删除、`insert` 插入、`reverse` 反转、`length` 长度、`capacity` 容量。
+
+格式化输出占位符：`%s` 字符串、`%d` 数字、`%n` 换行（`printf` 与 `format` 效果相同）。
+
+SimpleDateFormat 日期模式字母：`y` 年、`M` 月、`d` 日、`H` 24 进制小时、`h` 12 进制小时、`m` 分钟、`s` 秒、`S` 毫秒。
+
+异常分类：可查异常（CheckedException，必须 try-catch 或抛出）、运行时异常（RuntimeException，不强制捕获：`ArithmeticException`、`ArrayIndexOutOfBoundsException`、`NullPointerException`）、Error（系统级，如 `OutOfMemoryError`）；多异常统一捕获语法 `catch (FileNotFoundException | ParseException e)`。
+
+编码体系：`ISO-8859-1`（ASCII + 西欧字母）、`GBK/GB2312/BIG5`（中文）、`UNICODE`（万国码，Java 采用）；UNICODE 全字符 2 字节，UTF-8 数字/字母 1 字节、汉字 3 字节。
+
+`java.util.Collections` 工具类方法表：
+
+| 关键字 | 简介 |
+|:---:|:---:|
+| reverse | 反转 |
+| shuffle | 混淆 |
+| sort | 排序 |
+| swap | 交换 |
+| rotate | 滚动 |
+| synchronizedList | 线程安全化 |
+
+（Java 关键字表、UML 图、HashMap 原理图为图片素材，无法原样结构化保留。）
+
+**开放问题或研究空白**
+
+- 懒汉式单例仅提示"有线程安全的考量"，未展开双重检查锁、`volatile`、枚举单例等线程安全方案。
+- 时间原点处原文称"中国的太平洋时区是 UTC-8"，中国实际为 UTC+8，疑为笔误。
+- 原文称 Java 程序默认最大可用约 16m 内存，与现行 JVM 按物理内存比例调堆的默认行为不符，表述可能过时。
+- 分块未覆盖 Java 中级其余内容（集合后续、JDBC 等）及 MySQL、Redis、Linux，待第 2、3 分块补齐。
+
+## Chunk 2/3 — 0.2 Java 中级 > 0.2.3 集合框架 > 0.2.3.3 其他集合 > 0.2.3.3.6 Collections
+- **简要总结**
+  - 本块完成 Java 集合框架的补充：`Collections` 工具类、集合实现对比、`Comparator` / `Comparable` 排序、JDK 8 Stream 聚合操作与管道模型。
+  - 新增 Java 泛型：容器泛型、自定义泛型、`? extends`、`? super`、无界通配符及泛型类型转换限制。
+  - 新增 Lambda：从普通方法、匿名类逐步简化为 Lambda，并介绍方法引用、构造器引用及 Stream 操作。
+  - 新增网络编程：`InetAddress`、Socket 建立连接、数字/字符串收发、使用 `Scanner` 输入及通过多线程实现双向聊天。
+  - 新增多线程：线程创建方式、常用线程方法、`synchronized`、`Lock`、线程池与 `AtomicInteger`。
+  - 新增 JDBC：CRUD、`PreparedStatement`、SQL 注入防护、执行结果、自增主键、元数据、事务、ORM、DAO 与数据库连接池。
+  - 新增 Java 高级内容：反射获取类对象、创建对象、访问字段、调用方法，以及内置注解、自定义注解和元注解。
+
+- **新建或更新的实体**
+  - `Collections`：Java 集合工具类。
+  - `Comparator`、`Comparable`：集合排序相关接口/抽象约定。
+  - `Stream`、`Lambda`：JDK 8 函数式集合处理相关 API/语言特性。
+  - `Socket`、`ServerSocket`、`InetAddress`：Java 网络编程 API。
+  - `Thread`、`Runnable`、`AtomicInteger`：Java 并发编程 API。
+  - `JDBC`、`Statement`、`PreparedStatement`、`ResultSet`、`Connection`、`DatabaseMetaData`：数据库访问 API。
+  - `ORM`、`DAO`、数据库连接池：数据库访问架构模式。
+  - `Class`、`Constructor`、`Field`、`Method`：Java 反射 API。
+  - `Annotation`、`@Target`、`@Retention`、`@Inherited`、`@Documented`、`@Repeatable`、`@SafeVarargs`、`@FunctionalInterface`：Java 注解体系。
+  - 更新既有实体 `java`，并与已有 `mysql`、`Lambda` 相关知识建立联系。
+
+- **新建或更新的概念**
+  - `Collections` 集合工具类及其常用操作：反转、混淆、排序、交换、旋转、线程安全包装。
+  - `ArrayList` 与 `LinkedList` 的集合实现差异。
+  - `HashMap` 与 `Hashtable` 的 `null` 支持和线程安全差异。
+  - `HashSet`、`LinkedHashSet`、`TreeSet` 的顺序特征。
+  - `Comparator` 外部比较策略与 `Comparable` 内部自然排序策略。
+  - Stream 管道：管道源、中间操作、结束操作，以及中间操作的惰性求值。
+  - 泛型类型安全、泛型不变性、上界通配符、下界通配符、无界通配符。
+  - Lambda 表达式、匿名方法、方法引用、构造器引用。
+  - Socket 客户端—服务端通信及收发线程分离。
+  - 线程创建、线程生命周期方法、同步、线程池、原子性操作。
+  - JDBC 预编译、事务、元数据、ORM、DAO、数据库连接池。
+  - 反射、类对象、运行时动态创建对象、字段访问和方法调用。
+  - Java 注解、元注解、注解生命周期、注解继承及重复注解。
+
+- **模式、来源及其他 schema 类型**
+  - `source`：当前文章 `_posts/后端开发/后端学习.md`，继续作为主要来源页。
+  - `concept`：本块明确支持“Stream 管道”“Java 泛型”“Lambda 表达式”“Socket 编程”“Java 多线程”“JDBC”“Java 反射”“Java 注解”等概念页。
+  - `comparison`：明确支持“ArrayList 与 LinkedList”“HashMap 与 Hashtable”“HashSet / LinkedHashSet / TreeSet”“Comparator 与 Comparable”对比页。
+  - `query`：可创建或更新以下研究问题：
+    - `Comparable.compareTo` 对相等元素的返回值是否必须为 `0`？
+    - Java `? super` 通配符到底允许哪些读取操作？
+    - 示例 Socket 聊天程序如何处理多客户端、断开连接和资源释放？
+    - JDBC 事务异常时如何执行回滚并保证连接状态恢复？
+    - 现代 MySQL Connector/J 是否仍使用 `com.mysql.jdbc.Driver`？
+
+- **主要主张、发现与证据**
+  - `Collections` 是类似 `Arrays` 的容器工具类，可通过静态方法操作集合。
+  - `HashMap` 支持 `null`，且不是线程安全类；`Hashtable` 不支持 `null`，并且是线程安全类。
+  - `Comparator` 将比较算法作为外部对象传入；`Comparable` 将自然排序规则写入被比较类。
+  - Stream 管道由源、中间操作和结束操作组成；中间操作通常延迟执行，结束操作触发实际遍历。
+  - 泛型具有不变性，因此 `ArrayList<ADHero>` 不能直接赋值给 `ArrayList<Hero>`。
+  - `? extends Hero` 适合安全读取为 `Hero`，通常不适合向容器写入具体对象；`? super Hero` 适合写入 `Hero` 及其子类。
+  - Lambda 可视为将方法行为作为参数传递；方法引用是 Lambda 的进一步简写。
+  - Socket 建立连接后，双方可以通过输入流和输出流通信；双向聊天需要将发送和接收分配给不同线程。
+  - `start()` 才会启动新线程，直接调用 `run()` 不会创建新的线程。
+  - `synchronized` 要求竞争线程使用同一个同步对象；线程池通过复用线程减少频繁创建和销毁的成本。
+  - `i++` 由读取、加一、写回三个步骤组成，整体并非原子操作；`AtomicInteger` 提供线程安全的自增、自减等操作。
+  - `PreparedStatement` 通过参数绑定改善可读性、减少重复 SQL 编译，并防止字符串拼接导致的 SQL 注入。
+  - JDBC 事务通过关闭自动提交并显式 `commit()`，使多个数据库操作具备“全部成功或全部失败”的原子性目标。
+  - ORM 将对象与关系数据库记录映射；DAO 将 JDBC 细节封装起来；连接池复用数据库连接。
+  - 同一 `ClassLoader` 下，同一种类通常对应一个 `Class` 对象；`Hero.class` 获取类字面量本身不会触发静态初始化，而其他示例方式可能触发初始化。
+  - 反射可以通过 `Class`、`Constructor`、`Field` 和 `Method` 动态创建对象、访问属性和调用方法。
+  - `@Target` 限制注解使用位置，`@Retention` 定义注解生命周期，`@Inherited` 支持类级注解继承，`@Documented` 影响 Javadoc，`@Repeatable` 支持重复使用注解。
+  - 证据包括多个 Java 示例、Stream 链式调用、Socket 客户端/服务端代码、线程代码、JDBC 代码、自定义注解代码及 how2j.cn 教程链接。
+
+- **本块中的结构化数据**
+  
+  `Collections` 示例代码：
+
+  ```java
+  Collections. reverse (numbers);
+  Collections. shuffle (numbers);
+  Collections. sort (numbers);
+  Collections. swap (numbers, 0,5);
+  Collections. rotate (numbers, 2);//把集合向右滚动 2 个单位
+  List<Integer> synchronizedNumbers = (List<Integer>) Collections. synchronizedList (numbers);//把非线程安全的 List 转换为线程安全的 List
+  ```
+
+  Stream 管道示例：
+
+  ```java
+  heros
+          .stream ()
+          .filter (h -> h.getHp () > 100 && h.getArmor () < 50)
+          .forEach (h -> System. out. println (h.getName ()));
+  ```
+
+  自定义泛型栈的核心 API：
+
+  ```java
+  public class MyStack<T> {
+      private final LinkedList<T> list = new LinkedList<>();
+      public void push (T t) {
+          list. addLast(t);
+      }
+      public void pull () {
+          list. removeLast ();
+      }
+      public T peek () {
+          return list. getLast ();
+      }
+  }
+  ```
+
+  Lambda 函数式接口：
+
+  ```java
+  @FunctionalInterface
+  public interface AD {
+      public void adAttack();
+  }
+  ```
+
+  注解配置示例：
+
+  ```java
+  @JDBCConfig(ip = "127.0.0.1", database = "how2java", encoding = "UTF-8", loginName = "root", password = "123456")
+  public class DBUtil {
+      static {
+          try {
+              Class.forName("com.mysql.jdbc.Driver");
+          } catch (ClassNotFoundException e) {
+              e.printStackTrace();
+          }
+      }
+  }
+  ```
+
+  注解读取配置并创建连接的 API：
+
+  ```java
+  JDBCConfig config = DBUtil.class.getAnnotation(JDBCConfig.class);
+  String ip = config.ip();
+  int port = config.port();
+  String database = config.database();
+  String encoding = config.encoding();
+  String loginName = config.loginName();
+  String password = config.password();
+  String url = String.format("jdbc:mysql://%s:%d/%s?characterEncoding=%s", ip, port, database, encoding);
+  return DriverManager.getConnection(url, loginName, password);
+  ```
+
+- **矛盾、局限与需校正之处**
+  - `Hero.compareTo` 在血量相等时返回 `1` 而不是 `0`，不符合 `Comparable` 的比较契约，可能导致排序行为不稳定；“返回 -1 就更小，否则就是更大”的说法过度简化。
+  - 部分 `Comparator` 示例在两个值相等时返回 `1`，而不是 `0`，同样可能违反比较器契约。
+  - `? super Hero` 并非完全不能读取，只是读取结果的静态类型通常只能安全视为 `Object`；示例中的 `Hero h = heroList.get(0)` 无法直接编译。
+  - `? extends Hero` 的示例声明存在语法排版错误，如 `ArrayList heroList<? extends Hero>`；正确形式应为 `ArrayList<? extends Hero>`。
+  - Socket 示例只接受一个连接，聊天线程无限循环，未展示多客户端管理、EOF/断开处理、线程退出和资源关闭。
+  - JDBC ORM 示例通过字符串拼接构造查询；即使示例参数是 `int`，这种模式仍不应作为通用数据库访问实践。
+  - 示例使用明文数据库密码 `123456` / `admin`，只适合教学演示，不应直接用于生产配置。
+  - `com.mysql.jdbc.Driver` 是旧版 Connector/J 驱动类名；现代驱动通常使用 `com.mysql.cj.jdbc.Driver`，需结合依赖版本确认。
+  - 事务示例出现 SQL 异常后没有显式 `rollback()`，也未展示 finally 中恢复自动提交或清理事务状态的逻辑。
+  - `@Inherited` 只影响类级注解的继承，不会使字段、方法或接口上的注解自动继承。
+  - `@SafeVarargs` 的限制表述依赖 JDK 版本；现代 Java 还允许将其用于 `private` 方法。
+
+- **开放问题或研究缺口**
+  - 应补充 `Comparator` / `Comparable` 的完整契约：自反性、对称性、传递性、相等返回 `0` 及与 `equals` 的一致性。
+  - 应明确 Stream 的顺序、短路操作、并行 Stream、异常传播和 Stream 不可复用等行为。
+  - 应补充泛型 PECS 原则（Producer Extends, Consumer Super）及类型擦除。
+  - 应比较传统线程、`ExecutorService`、线程池、并发集合和现代 Java 并发工具。
+  - 应说明 Socket 阻塞 I/O、协议边界、半关闭、超时、心跳和多客户端服务器设计。
+  - 应补充 JDBC 连接池实际实现、连接归还、超时、事务隔离级别和连接泄漏检测。
+  - 应进一步说明反射的访问控制、性能、模块系统限制和安全边界。
+  - 应补充注解处理器、编译时注解与运行时反射的区别，以及注解代理的实际应用。
+
+## Chunk 3/3 — 0.3 Java 高级 > 0.3.2 注解 > 0.3.2.3 元注解 > 0.3.2.3.5 @Repeatable (java 1.8 新增)
+**主块摘要**：本块是《后端学习.md》的最后一部分（第 3/3 块），承接第 2 块的元注解内容，包含四部分：(1) `@Repeatable` 的完整可运行示例 `FindFiles`；(2) 新小节「0.3.2.4 注解分类」，分别按作用域（`@Retention` 三值）和按来源（内置/第三方/自定义）划分注解；(3) 新章「0.4 应用」介绍 Java 工具类库 Hutool 的能力清单；(4)「0.5 参考」给出全文的总参考 How2J 教程。**文章到此完结**——前次摘要预测本块会涉及 MySQL/Redis/Linux，实际并未出现，该预测需要修正。
+
+**新增/更新实体**：
+- `hutool`（新增）：Java 工具类库，官网 https://hutool.cn/，口号 "A set of tools that keep Java sweet"。
+- `hibernate`、`struts`（新增，仅提及）：作为「第三方注解」来源的例子；另有 how2j 的「仿 hibernate 的自定义注解」教程链接（https://how2j.cn/k/annotation/annotation-like-hibernate/1058.html#step4046）。
+- `@Deprecated`（新增）：与 `@Override` 并列提到的内置注解。
+- 更新既有源页面 `后端学习.md`：全文摄取完毕。
+
+**新增/更新概念**：
+- **可重复注解**（更新 `元注解` / `@Repeatable` 相关条目）：核心机制为「容器注解」模式——可重复注解 `@FileType` 用 `@Repeatable(FileTypes.class)` 指定容器，容器注解 `FileTypes` 必须定义返回 `FileType[]` 的 `value()` 方法；运行期通过 `getAnnotationsByType(FileType.class)` 直接取回多个实例。
+- **注解分类**（新增，可作为 `Java 注解` 概念的子节）：按作用域分 `RetentionPolicy.SOURCE`（源文件注解）/ `CLASS`（Class 文件注解）/ `RUNTIME`（运行时注解）；按来源分内置注解（`@Override`、`@Deprecated`）、第三方注解（Hibernate、Struts）、自定义注解（仿 Hibernate 自定义注解）。
+
+**Schema 页面类型支持**：本块真实支持 `entity`（hutool）、`concept`（可重复注解、注解分类）、`query`（getAnnotationsByType 与 getAnnotation 的返回差异）；源页面 `后端学习.md` 为完结更新。不支持 comparison/synthesis 等其他类型——文中没有对比性论述或跨主题结论性材料。
+
+**声明与发现**：
+- 无 `@Repeatable` 时，同一注解在同一位置只能出现一次（第 2 块已有文字说明，本块示例代码给出了「多次使用 + 读回」的完整做法，构成支撑）。
+- 容器注解模式是 `@Repeatable` 生效的必要配合：`FileTypes` 的 `FileType[] value()` 签名在代码中明示。
+- 注解分类三三分法（作用域/来源）是原文给出的归纳框架。
+- Hutool 覆盖约 14 类工具能力：日期与字符串转换、文件操作、转码与反转码、随机数生成、压缩与解压、编码与解码、CSV 文件操作（原文写作 "CVS"）、缓存处理、加密解密、定时任务、邮件收发、二维码创建、FTP 上传与下载、图形验证码生成。
+- 全文的统一参考来源是 How2J（https://how2j.cn/），与前两块的 how2j.cn 单节链接呼应。
+
+**矛盾与瑕疵**：
+- 「CVS 文件操作」疑为 **CSV** 笔误（Hutool 实际提供 CSV 模块 hutool-csv）。
+- 示例方法 `work()` 只打印后缀名列表，正文注释「查找过程略。。。」，并未实现真正的文件内容查找——标题语义与实现不符。
+- 两个注解定义嵌套在 `FindFiles` 类内部（合法但非常规写法），且 `public @interface FileType { ... };` 末尾多一个分号，属风格瑕疵。
+- 摘要预测修正：本块无 MySQL/Redis/Linux 内容。
+
+**结构化数据（示例代码，逐字保留）**：
+
+```java
+package annotation;
+import static java.lang.annotation.ElementType.METHOD;
+import java.lang.annotation.Repeatable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+public class FindFiles {
+    @Target( METHOD)
+    @Retention( RetentionPolicy.RUNTIME )
+    public @interface FileTypes {
+        FileType[] value();
+    }
+    @Target(  METHOD )
+    @Retention( RetentionPolicy.RUNTIME )
+    @Repeatable( FileTypes.class )
+    public @interface FileType {
+        String value();
+    };
+    @FileType( ".java" )
+    @FileType( ".html" )
+    @FileType( ".css" )
+    @FileType( ".js" )
+    public void work(){
+        try {
+            FileType[] fileTypes= this.getClass().getMethod("work").getAnnotationsByType(FileType.class);
+            System.out.println("将从如下后缀名的文件中查找文件内容");
+            for (FileType fileType : fileTypes) {
+                System.out.println(fileType.value());
+            }
+            System.out.println("查找过程略。。。");
+        } catch (NoSuchMethodException | SecurityException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
+    public static void main(String[] args) {
+        new FindFiles().work();
+    }
+}
+```
+
+**开放问题/研究缺口**：
+- `getAnnotationsByType(FileType.class)` 与 `getAnnotation(FileTypes.class)` 的语义差异（多实例直读 vs 容器对象、无注解时的空数组 vs null）文中未展开。
+- Hutool 各能力模块（定时任务、缓存、加密解密等）与 wiki 既有 `[[分布式任务调度]]`、`[[高速缓存]]` 等概念的具体对应关系未在文中说明。
+- "CVS" 笔误是否在校对时修正。
+- 文章已完结，后续工作从「摄取新块」转向「页面生成、交叉链接与既有矛盾清理」。
+
+---

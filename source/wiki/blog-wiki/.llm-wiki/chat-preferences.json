@@ -1,0 +1,8 @@
+{
+  "useWebSearch": true,
+  "useAnyTxtSearch": false,
+  "agentMode": "fast",
+  "retrievalMode": "smart",
+  "selectedSkills": [],
+  "disabledSkills": []
+}

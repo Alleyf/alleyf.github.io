@@ -1,0 +1,468 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1788702384990,
+  "projectRoot": "C:\\Users\\Administrator\\Desktop\\blog\\alleyf.github.io",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "pnpm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "pnpm build",
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {
+      "prepare": "husky install",
+      "build": "hexo generate",
+      "clean": "hexo clean",
+      "deploy": "hexo deploy",
+      "server": "hexo server"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "attachment": {
+      "path": "attachment",
+      "purpose": null,
+      "fileCount": 9,
+      "lastAccessed": 1788702384973,
+      "keyFiles": [
+        "20240314_csFan_初稿v2.docx",
+        "AwesomeMarp_blue.md",
+        "OSS备份方案-1.png",
+        "OSS备份方案-2.png",
+        "OSS备份方案.png"
+      ]
+    },
+    "canvas": {
+      "path": "canvas",
+      "purpose": null,
+      "fileCount": 5,
+      "lastAccessed": 1788702384973,
+      "keyFiles": [
+        "AI学习思路.canvas",
+        "Java双链表特性.canvas",
+        "review plans.canvas",
+        "滑动窗口5道题.canvas",
+        "金字塔原理.canvas"
+      ]
+    },
+    "diary": {
+      "path": "diary",
+      "purpose": null,
+      "fileCount": 18,
+      "lastAccessed": 1788702384977,
+      "keyFiles": [
+        "2024-01-02.md",
+        "2024-01-03.md",
+        "2024-01-04.md",
+        "2024-01-06.md",
+        "2024-01-12.md"
+      ]
+    },
+    "Excalidraw": {
+      "path": "Excalidraw",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1788702384977,
+      "keyFiles": [
+        "Drawing 2026-03-02 09.01.28.excalidraw.md",
+        "草图.md"
+      ]
+    },
+    "MarpTheme": {
+      "path": "MarpTheme",
+      "purpose": null,
+      "fileCount": 11,
+      "lastAccessed": 1788702384978,
+      "keyFiles": [
+        "am_brown.css",
+        "am_dark.css",
+        "am_green.css",
+        "am_purple.css",
+        "am_red.css"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 3,
+      "lastAccessed": 1788702384978,
+      "keyFiles": [
+        "404.html",
+        "index.html",
+        "local-search.xml"
+      ]
+    },
+    "scaffolds": {
+      "path": "scaffolds",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1788702384978,
+      "keyFiles": [
+        "draft.md",
+        "page.md",
+        "post.md"
+      ]
+    },
+    "source": {
+      "path": "source",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1788702384978,
+      "keyFiles": []
+    },
+    "themes": {
+      "path": "themes",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1788702384979,
+      "keyFiles": []
+    },
+    "_infio_prompts": {
+      "path": "_infio_prompts",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1788702384979,
+      "keyFiles": []
+    },
+    "source\\assets": {
+      "path": "source\\assets",
+      "purpose": "Static assets",
+      "fileCount": 0,
+      "lastAccessed": 1788702384981,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\log.md",
+      "accessCount": 11,
+      "lastAccessed": 1788772641938,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\index.md",
+      "accessCount": 8,
+      "lastAccessed": 1788779707386,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki",
+      "accessCount": 5,
+      "lastAccessed": 1788765918903,
+      "type": "directory"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki",
+      "accessCount": 4,
+      "lastAccessed": 1788766560082,
+      "type": "directory"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\redis.md",
+      "accessCount": 4,
+      "lastAccessed": 1788767000644,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki",
+      "accessCount": 3,
+      "lastAccessed": 1788743641603,
+      "type": "directory"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\主从复制与读写分离.md",
+      "accessCount": 3,
+      "lastAccessed": 1788763989079,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\mysql.md",
+      "accessCount": 3,
+      "lastAccessed": 1788764120949,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--9-分布式系统业务问题--1yplrqr.md",
+      "accessCount": 3,
+      "lastAccessed": 1788766617761,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\消息队列.md",
+      "accessCount": 3,
+      "lastAccessed": 1788768069636,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki",
+      "accessCount": 2,
+      "lastAccessed": 1788743726968,
+      "type": "directory"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\overview.md",
+      "accessCount": 2,
+      "lastAccessed": 1788744869170,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\分布式事务.md",
+      "accessCount": 2,
+      "lastAccessed": 1788748007472,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\分库分表.md",
+      "accessCount": 2,
+      "lastAccessed": 1788763989087,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--2-调优--1kdgbjn.md",
+      "accessCount": 2,
+      "lastAccessed": 1788763989097,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--6-后端开发手册--ivvdpr.md",
+      "accessCount": 2,
+      "lastAccessed": 1788766617781,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\comparisons\\单体应用何时演进为微服务-2026-09-06-154626.md",
+      "accessCount": 2,
+      "lastAccessed": 1788767000593,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\全文搜索引擎选型.md",
+      "accessCount": 2,
+      "lastAccessed": 1788772641931,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--15-全栈运维-技术架构成熟解决方案--1kbtscl.md",
+      "accessCount": 2,
+      "lastAccessed": 1788772641966,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\index.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708085204,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\purpose.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708085215,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\schema.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708085233,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\concepts\\微服务架构.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753595,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\concepts\\开源项目实践.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753615,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\concepts\\分布式事务.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753623,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\entities\\spring-cloud.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753635,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\entities\\redis.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753654,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\entities\\dubbo.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753664,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\wiki\\entities\\nacos.md",
+      "accessCount": 1,
+      "lastAccessed": 1788708753689,
+      "type": "file"
+    },
+    {
+      "path": "source\\_posts\\wiki\\blog-wiki\\.llm-wiki\\review.json",
+      "accessCount": 1,
+      "lastAccessed": 1788743673100,
+      "type": "file"
+    },
+    {
+      "path": "source",
+      "accessCount": 1,
+      "lastAccessed": 1788749822913,
+      "type": "directory"
+    },
+    {
+      "path": "",
+      "accessCount": 1,
+      "lastAccessed": 1788749822961,
+      "type": "directory"
+    },
+    {
+      "path": "source\\_posts\\后端开发\\后端开发手册.md",
+      "accessCount": 1,
+      "lastAccessed": 1788749831610,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\十大经典排序算法总结-JavaGuide.md",
+      "accessCount": 1,
+      "lastAccessed": 1788755472620,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--14-20250622后端学习清单--1r8wkgb.md",
+      "accessCount": 1,
+      "lastAccessed": 1788755472633,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\高速缓存.md",
+      "accessCount": 1,
+      "lastAccessed": 1788761041966,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\分布式锁.md",
+      "accessCount": 1,
+      "lastAccessed": 1788761041981,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\comparisons\\B树与B+树.md",
+      "accessCount": 1,
+      "lastAccessed": 1788761511648,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\queries\\using-index-condition是否等同于回表.md",
+      "accessCount": 1,
+      "lastAccessed": 1788761896147,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\queries\\分片广播扩缩容后是否重不漏.md",
+      "accessCount": 1,
+      "lastAccessed": 1788764025417,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\美团gtis防重系统.md",
+      "accessCount": 1,
+      "lastAccessed": 1788764120929,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\sources\\5-posts--4-后端开发--10-计算机网络面试全攻略--1g9jz8s.md",
+      "accessCount": 1,
+      "lastAccessed": 1788765724838,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\canal.md",
+      "accessCount": 1,
+      "lastAccessed": 1788767000585,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\comparisons\\xa-at-tcc-mq分布式事务方案对比.md",
+      "accessCount": 1,
+      "lastAccessed": 1788768044165,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\kubernetes.md",
+      "accessCount": 1,
+      "lastAccessed": 1788768069624,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\concepts\\网络故障排查.md",
+      "accessCount": 1,
+      "lastAccessed": 1788768069642,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\openobserve.md",
+      "accessCount": 1,
+      "lastAccessed": 1788772641905,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\highlight-io.md",
+      "accessCount": 1,
+      "lastAccessed": 1788772641946,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\grafana-loki.md",
+      "accessCount": 1,
+      "lastAccessed": 1788772843774,
+      "type": "file"
+    },
+    {
+      "path": "source\\wiki\\blog-wiki\\wiki\\entities\\signoz.md",
+      "accessCount": 1,
+      "lastAccessed": 1788772843791,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

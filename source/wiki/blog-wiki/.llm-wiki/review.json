@@ -1,0 +1,922 @@
+[
+  {
+    "type": "missing-page",
+    "title": "后端开发学习路线与阶段验收标准",
+    "description": "现有 Wiki 已记录学习顺序，但缺少将“Java 基础 → Spring Boot 单体应用 → 持久层 → 微服务 → JVM/Linux/网络”整合为可执行路线的页面；尤其需要为每个阶段补充可验证的产出、前置条件和完成标准，避免“必学”停留在模糊的范围提示。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/后端开发/20250622_后端学习清单.md",
+    "affectedPages": [
+      "wiki/sources/4-后端开发--14-20250622后端学习清单--rveda2.md",
+      "wiki/entities/java.md",
+      "wiki/entities/spring-boot.md",
+      "wiki/concepts/微服务架构.md"
+    ],
+    "searchQueries": [
+      "后端开发学习路线 阶段验收标准",
+      "Java Spring Boot 学习项目能力清单",
+      "backend developer learning roadmap competency checklist"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-2d759a2b",
+    "resolved": true,
+    "createdAt": 1788708654826,
+    "resolvedAction": "auto-resolved"
+  },
+  {
+    "type": "suggestion",
+    "title": "单体应用何时演进为微服务",
+    "description": "现有页面说明了微服务组件，却没有回答最关键的架构决策问题：何时应从单体 Spring Boot 应用演进为微服务，以及服务拆分、团队规模、部署复杂度、性能和组织边界如何影响选择。补充这一比较可显著降低路线中过早学习或滥用微服务的风险。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/后端开发/20250622_后端学习清单.md",
+    "affectedPages": [
+      "wiki/concepts/微服务架构.md",
+      "wiki/entities/spring-cloud.md",
+      "wiki/entities/spring-boot.md"
+    ],
+    "searchQueries": [
+      "monolith vs microservices when to migrate",
+      "微服务架构 何时拆分 单体应用",
+      "microservices adoption decision criteria"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-df6e912d",
+    "resolved": true,
+    "createdAt": 1788708654826,
+    "resolvedAction": "Created: wiki/comparisons/单体应用何时演进为微服务-2026-09-06-154626.md"
+  },
+  {
+    "type": "suggestion",
+    "title": "Java 微服务组件边界与选型比较",
+    "description": "来源将 Dubbo、Nacos、Redis、Seata、RocketMQ 并列放在 Spring Cloud Alibaba 学习范围内，但现有页面尚未系统澄清它们的产品边界、替代关系、组合方式和适用场景。需要基于官方文档与维护状态建立组件职责及选型对照，避免把独立基础设施误解为同一框架的内置模块。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/后端开发/20250622_后端学习清单.md",
+    "affectedPages": [
+      "wiki/entities/spring-cloud.md",
+      "wiki/entities/dubbo.md",
+      "wiki/entities/nacos.md",
+      "wiki/entities/redis.md",
+      "wiki/concepts/分布式事务.md"
+    ],
+    "searchQueries": [
+      "Spring Cloud Alibaba components official documentation",
+      "Dubbo Nacos Spring Cloud Alibaba component comparison",
+      "Java 微服务组件选型 Dubbo Nacos Seata RocketMQ"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-c0f65045",
+    "resolved": false,
+    "createdAt": 1788708654826
+  },
+  {
+    "type": "suggestion",
+    "title": "VBlog 与 vhr 的当前可运行性评估",
+    "description": "现有 Wiki 仅记录 `VBlog` 和 `vhr` 的推荐关系，尚未验证仓库维护状态、依赖版本、启动步骤和与当前 Java/Spring Boot 环境的兼容性。一次小范围运行验证或基于 GitHub 元数据的评估，能决定它们是否仍适合作为开源项目实践入口。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/后端开发/20250622_后端学习清单.md",
+    "affectedPages": [
+      "wiki/concepts/开源项目实践.md"
+    ],
+    "searchQueries": [
+      "lenve VBlog GitHub latest status Spring Boot",
+      "lenve vhr GitHub latest status Java",
+      "VBlog vhr 运行教程 依赖版本"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-3429185d",
+    "resolved": false,
+    "createdAt": 1788708654826
+  },
+  {
+    "type": "missing-page",
+    "title": "三路快速排序缺少独立页面",
+    "description": "[[快速排序]] 与 [[分区]] 页面均链接 [[三路快速排序]]，来源文章也明确指出大量重复元素场景下普通二路分区表现不佳、应研究三路分区，但 wiki 尚无该概念页面，重复元素退化问题的知识链在此断裂。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/十大经典排序算法总结-JavaGuide.html",
+    "affectedPages": [
+      "wiki/concepts/快速排序.md",
+      "wiki/concepts/分区.md",
+      "wiki/comparisons/十种排序算法复杂度对比.md"
+    ],
+    "searchQueries": [
+      "三路快速排序 三向切分 原理 Java 实现",
+      "3-way quicksort Dijkstra partitioning duplicate keys",
+      "快速排序 大量重复元素 优化方案"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-aec134c3",
+    "resolved": true,
+    "createdAt": 1788743624584,
+    "resolvedAction": "auto-resolved"
+  },
+  {
+    "type": "missing-page",
+    "title": "拆半插入缺少独立页面",
+    "description": "[[插入排序]] 与 [[希尔排序]] 页面均将 [[拆半插入]] 作为优化方向引用，但该概念没有独立页面。折半插入用二分查找定位插入点，会改变比较次数与移动次数的关系，这一知识点目前无从在 wiki 中查证。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/_posts/wiki/blog-wiki/raw/sources/十大经典排序算法总结-JavaGuide.html",
+    "affectedPages": [
+      "wiki/concepts/插入排序.md",
+      "wiki/concepts/希尔排序.md"
+    ],
+    "searchQueries": [
+      "折半插入排序 二分插入 原理 复杂度",
+      "binary insertion sort comparisons shifts analysis",
+      "拆半插入排序 Java 实现"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-12e00d1b",
+    "resolved": true,
+    "createdAt": 1788743624584,
+    "resolvedAction": "auto-resolved"
+  },
+  {
+    "type": "suggestion",
+    "title": "\"10 万建索引 / 500w 分库分表\"两个阈值出处待确认",
+    "description": "来源中\"单表超过 10 万建索引\"与\"单表超过 500w 分库分表\"两个阈值未标注出处，疑与《阿里巴巴Java开发手册（嵩山版）》相关，需确认是个人经验还是手册口径；若是后者应补出处并回写概念页。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/调优.md",
+    "affectedPages": [
+      "wiki/concepts/索引.md",
+      "wiki/concepts/分库分表.md"
+    ],
+    "searchQueries": [
+      "阿里巴巴Java开发手册 嵩山版 分库分表 单表行数 推荐",
+      "MySQL 单表 多少数据量 建议建立索引 阈值",
+      "MySQL 单表 500万 分表 依据 实践"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-9f6a296b",
+    "resolved": false,
+    "createdAt": 1788747026370
+  },
+  {
+    "type": "missing-page",
+    "title": "观测工具链（Arthas/Prometheus/Skywalking）",
+    "description": "来源仅一笔带过 Arthas（调试）、Prometheus 与 Skywalking（运维监控）三个定位工具，未展开原理，本次暂缓单独建页。若后续后端运维类源文件重新入库，可建统一的\"观测工具链\"页或各自实体页。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/调优.md",
+    "affectedPages": [
+      "wiki/sources/5-posts--4-后端开发--2-调优--1kdgbjn.md"
+    ],
+    "searchQueries": [
+      "Arthas 接口耗时 排查 慢SQL 定位",
+      "Prometheus Skywalking 接口响应时间 监控 APM",
+      "慢查询定位 工具链 链路追踪 实践"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-886915d4",
+    "resolved": false,
+    "createdAt": 1788747026370
+  },
+  {
+    "type": "contradiction",
+    "title": "EXPLAIN 中 Using index condition、回表与 const/eq_ref 的准确语义",
+    "description": "当前查询页将 `Using index condition`、回表、Index Condition Pushdown（ICP）关联在一起，但尚未明确三者的必要关系；同时 `const` 与 `eq_ref` 的适用场景存在混淆，可能导致 EXPLAIN 判读错误。应依据 MySQL 官方文档和可复现实例核对后，统一回写相关页面。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/调优.md",
+    "affectedPages": [
+      "wiki/queries/using-index-condition是否等同于回表.md",
+      "wiki/concepts/explain执行计划.md",
+      "wiki/concepts/覆盖索引.md"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-0207de00",
+    "resolved": false,
+    "createdAt": 1788747026370
+  },
+  {
+    "type": "suggestion",
+    "title": "索引与分库分表阈值的适用条件",
+    "description": "“单表超过 10 万行应建索引”和“单表超过 500 万行应分库分表”目前仅被标记为经验值，缺少选择性、查询模式、硬件、增长速度及运维复杂度等适用条件。补充权威规范与实践案例，有助于避免读者将固定行数误当成通用决策规则。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/调优.md",
+    "affectedPages": [
+      "wiki/concepts/索引.md",
+      "wiki/concepts/分库分表.md"
+    ],
+    "searchQueries": [
+      "MySQL 索引是否存在固定数据量阈值 官方文档",
+      "MySQL 单表 500 万 分库分表 经验 条件",
+      "阿里巴巴Java开发手册 嵩山版 分库分表 规范"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-f10f1790",
+    "resolved": false,
+    "createdAt": 1788747026370
+  },
+  {
+    "type": "suggestion",
+    "title": "InnoDB B+树索引叶节点与深分页方案的边界",
+    "description": "当前比较页将 B+树概括为“非叶子节点只存指针、叶子节点存储数据”，但 InnoDB 聚簇索引与二级索引的叶节点内容并不相同；深分页示例也未讨论稳定排序、覆盖索引是否成立及大偏移量仍需扫描的问题。补充 InnoDB 官方结构说明和 keyset pagination 对比，可避免形成过度简化的优化结论。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/调优.md",
+    "affectedPages": [
+      "wiki/comparisons/B树与B+树.md",
+      "wiki/concepts/聚簇索引与二级索引.md",
+      "wiki/concepts/深分页优化.md"
+    ],
+    "searchQueries": [
+      "InnoDB clustered index secondary index leaf node official documentation",
+      "MySQL deep pagination LIMIT offset keyset pagination comparison",
+      "MySQL covering index deep pagination performance"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-9b38a08f",
+    "resolved": false,
+    "createdAt": 1788747026370
+  },
+  {
+    "type": "suggestion",
+    "title": "Seata AT 模式的全局锁、脏写校验与补偿失败机制",
+    "description": "现有页面仅提出问题，尚未说明 Seata AT 模式如何通过全局锁、`beforeImage`/`afterImage` 校验、`undo_log` 清理与重试机制处理并发修改和回滚失败；这些细节直接决定其“最终一致”的可靠边界。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/分布式系统业务问题.md",
+    "affectedPages": [
+      "wiki/entities/seata.md",
+      "wiki/queries/at模式补偿失败与脏写如何处理.md",
+      "wiki/comparisons/xa-at-tcc-mq分布式事务方案对比.md"
+    ],
+    "searchQueries": [
+      "Seata AT 模式 全局锁 脏写校验 beforeImage afterImage 官方文档",
+      "Seata AT 模式 undo_log 回滚失败 重试 清理机制",
+      "Seata AT mode global lock dirty write compensation failure"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-37329f19",
+    "resolved": false,
+    "createdAt": 1788749727535
+  },
+  {
+    "type": "suggestion",
+    "title": "事务消息方案：RocketMQ 与本地消息表的实现边界",
+    "description": "来源仅以“MQ”概括分布式事务，未明确是 RocketMQ 事务消息、普通消息加本地消息表，还是其它实现；补充发送确认、半消息、回查、消费幂等和最终一致性边界后，现有 XA/AT/TCC/MQ 对比才具备可落地的选型价值。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/分布式系统业务问题.md",
+    "affectedPages": [
+      "wiki/concepts/消息队列.md",
+      "wiki/comparisons/xa-at-tcc-mq分布式事务方案对比.md",
+      "wiki/sources/5-posts--4-后端开发--9-分布式系统业务问题--1yplrqr.md"
+    ],
+    "searchQueries": [
+      "RocketMQ 事务消息 半消息 回查 官方文档",
+      "本地消息表与 RocketMQ 事务消息 对比",
+      "分布式事务消息 消费幂等 最终一致性"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-bb7135bb",
+    "resolved": false,
+    "createdAt": 1788749727535
+  },
+  {
+    "type": "suggestion",
+    "title": "Xxl-job 分片广播扩缩容时的任务一致性保证",
+    "description": "现有页面确认 `index`/`total` 会按执行器集群重新分配，但尚未查证 Xxl-job 的实际调度时序、失败重试和扩缩容行为；需要明确哪些数据会重复或遗漏，以及应采用任务状态表、稳定分片键、幂等处理还是其它补偿机制。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/分布式系统业务问题.md",
+    "affectedPages": [
+      "wiki/entities/xxl-job.md",
+      "wiki/concepts/分布式任务调度.md",
+      "wiki/queries/分片广播扩缩容后是否重不漏.md"
+    ],
+    "searchQueries": [
+      "Xxl-job 分片广播 扩容 缩容 index total 重复 遗漏",
+      "Xxl-job sharding broadcast executor scaling behavior",
+      "分片任务 扩缩容 稳定分片键 幂等 状态表"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-62e70182",
+    "resolved": false,
+    "createdAt": 1788749727535
+  },
+  {
+    "type": "missing-page",
+    "title": "外键概念页缺失，现有链接悬空",
+    "description": "`数据库设计流程` 与 `er图` 两页均通过 [[外键]] 引用该概念，源文档也给出了明确的外键放置规则（一对一可放任意一方、一对多放\"多\"方），但 wiki 索引中不存在外键页面，链接悬空。补齐该页可支撑数据库设计主题线，并可顺带覆盖“逻辑外键 vs 物理外键”这一工程实践争议，与现有 MySQL 概念页互链。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/后端开发手册.md",
+    "affectedPages": [
+      "wiki/concepts/数据库设计流程.md",
+      "wiki/concepts/er图.md"
+    ],
+    "searchQueries": [
+      "MySQL 外键 设计 优缺点 逻辑外键 物理外键 争议",
+      "foreign key constraints best practices MySQL",
+      "数据库外键 一对多 多对多 关联表设计"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-bf218c06",
+    "resolved": false,
+    "createdAt": 1788751255993
+  },
+  {
+    "type": "suggestion",
+    "title": "VO/DTO/Model 分层定义需权威口径校准",
+    "description": "源文档对 Model（一处面向 View 展示、一处面向 service 业务层）与 VO（View Object 与 Value Object 双义）存在自相矛盾的表述，`pojo-entity-model-vo-dto-domain` 对比页目前选择并列保留歧义。建议用阿里巴巴《Java开发手册》的分层领域模型规范（DO/DTO/BO/VO/Query）及 DDD 通用定义做一轮交叉研究，形成 wiki 的统一口径或明确的“两种流派”对照表，避免后续新增页面引用时口径漂移。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/后端开发手册.md",
+    "affectedPages": [
+      "wiki/comparisons/pojo-entity-model-vo-dto-domain.md",
+      "wiki/sources/5-posts--4-后端开发--6-后端开发手册--ivvdpr.md"
+    ],
+    "searchQueries": [
+      "阿里巴巴Java开发手册 分层领域模型 DO DTO BO VO 定义",
+      "DTO VO 区别 转型 最佳实践 Java",
+      "DDD entity value object domain model layering"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-46522a21",
+    "resolved": false,
+    "createdAt": 1788751255993
+  },
+  {
+    "type": "missing-page",
+    "title": "服务网关（Spring Cloud Gateway）概念缺页",
+    "description": "`微服务工程结构` 将 gateway 列为四大模块之一并描述其统一路由与负载均衡职责，但 wiki 虽已覆盖 Nacos、RPC、服务注册与发现、配置中心等微服务组件，却没有网关相关页面，微服务组件图谱在此断档。补页可覆盖 Spring Cloud Gateway 的路由断言、过滤器链与限流鉴权实践，并与现有 spring-cloud-alibaba 主题衔接。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/后端开发手册.md",
+    "affectedPages": [
+      "wiki/concepts/微服务工程结构.md",
+      "wiki/entities/spring-cloud-alibaba.md"
+    ],
+    "searchQueries": [
+      "Spring Cloud Gateway 路由 断言 过滤器 原理",
+      "服务网关 Spring Cloud Gateway vs Nginx 选型",
+      "网关 统一入口 鉴权 限流 微服务实践"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-51c29316",
+    "resolved": false,
+    "createdAt": 1788751255993
+  },
+  {
+    "type": "suggestion",
+    "title": "范式与反规范化的工程取舍待深研",
+    "description": "`数据库范式` 页末尾提到“受控反规范化”但 wiki 无对应内容支撑。现有 wiki 已有索引、分库分表、主从复制等 MySQL 主题页，补充反规范化概念（冗余字段、宽表、汇总表及其带来的更新异常与一致性代价）可将范式页的“设计权衡”落成可检索知识，并与分库分表、缓存一致性形成联动分析，这正是范式页面当前留下的最大未闭合张力。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/后端开发手册.md",
+    "affectedPages": [
+      "wiki/concepts/数据库范式.md",
+      "wiki/concepts/分库分表.md"
+    ],
+    "searchQueries": [
+      "数据库反规范化 冗余字段 适用场景 代价",
+      "denormalization trade-offs read performance consistency",
+      "范式 vs 反规范化 互联网大厂 实践案例"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-f9f94706",
+    "resolved": false,
+    "createdAt": 1788751255993
+  },
+  {
+    "type": "suggestion",
+    "title": "Java Comparator 与 Comparable 的比较契约",
+    "description": "现有页面指出示例在相等元素时返回 `1`，但尚未系统说明 `compareTo`/`compare` 的自反性、对称性、传递性、返回 `0` 的语义，以及与 `equals` 不一致对 `TreeSet`、`TreeMap` 和排序结果的影响。该契约是修正多个 Java 集合页面的关键基础。\n\n\n\n\n---REVIEW: suggestion | JDBC 事务与连接池的状态管理---\n当前 JDBC、事务和数据库连接池页面都提到回滚、恢复自动提交、连接归还和连接泄漏，但没有说明异常路径的完整模板、事务边界、隔离级别，以及连接池复用脏状态的具体后果。补充该主题可把基础 JDBC 示例与生产实践、[[分布式事务]] 清晰衔接起来。\nOPTIONS: Create Page | Skip\nPAGES: wiki/concepts/jdbc.md, wiki/concepts/事务.md, wiki/concepts/数据库连接池.md\nSEARCH: JDBC transaction rollback restore autoCommit connection pool official documentation | JDBC transaction isolation levels connection pool state reset | HikariCP connection leak detection transaction best practices\n\n---REVIEW: suggestion | Java 阻塞 Socket 服务的生命周期与多客户端设计---\n现有 Socket 页面明确指出示例只接受一个连接，并缺少 EOF、超时、半关闭、线程退出和资源释放处理，但尚未形成可操作的协议边界与多客户端设计说明。该研究能避免读者将教学聊天示例误认为生产级服务器，并解释线程池或 NIO 的演进依据。\nOPTIONS: Create Page | Skip\nPAGES: wiki/concepts/socket编程.md, wiki/concepts/java多线程.md\nSEARCH: Java Socket blocking IO timeout half close EOF official documentation | Java multi client socket server thread pool design | Java Socket close shutdownInput shutdownOutput semantics\n\n---REVIEW: suggestion | 现代 JDK 的默认堆内存与时间 API 校正---\n来源中的“默认最大内存约 16m”和“中国太平洋时区 UTC-8”均可能误导学习者；当前页面只将其标记为待复核，尚未根据现代 JDK 的容器感知堆设置、`ZoneId`、UTC 偏移和 `java.time` API 给出准确表述。该校正可消除基础页面中的高传播性错误。\nOPTIONS: Create Page | Skip\nPAGES: wiki/sources/5-posts--4-后端开发--4-后端学习--rvovn5.md\nSEARCH: modern JDK default maximum heap size container awareness official documentation | Java ZoneId Asia Shanghai UTC+8 official documentation | Java time API Instant epoch timezone official documentation",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/后端学习.md",
+    "affectedPages": [
+      "wiki/concepts/java泛型.md",
+      "wiki/sources/5-posts--4-后端开发--4-后端学习--rvovn5.md"
+    ],
+    "searchQueries": [
+      "Java Comparable compareTo contract official documentation",
+      "Java Comparator contract equals TreeSet inconsistency",
+      "Java sorting comparator transitivity compare returns zero"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-9b5ca0ad",
+    "resolved": false,
+    "createdAt": 1788758211601
+  },
+  {
+    "type": "suggestion",
+    "title": "Redis 版本差异下的持久化、过期与淘汰机制核查",
+    "description": "现有页面将 `appendfsync everysec`、定期删除的 SLOW/FAST 参数、AOF 重写以及 Redis 6.0 多线程行为作为通用结论，但这些细节可能随 Redis 版本变化。补充 Redis 官方文档和版本对照，可避免面试笔记中的经验性表述被误当作稳定语义。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/缓存场景.md",
+    "affectedPages": [
+      "wiki/concepts/rdb持久化.md",
+      "wiki/concepts/aof持久化.md",
+      "wiki/concepts/redis过期策略.md",
+      "wiki/concepts/redis淘汰策略.md",
+      "wiki/concepts/io多路复用.md"
+    ],
+    "searchQueries": [
+      "Redis official documentation expiration eviction policies version",
+      "Redis 6.0 7.0 AOF appendfsync rewrite official docs",
+      "Redis threaded I/O command execution official documentation"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-dc1e7647",
+    "resolved": false,
+    "createdAt": 1788762801239
+  },
+  {
+    "type": "suggestion",
+    "title": "Redisson 分布式锁与 RedLock 的安全边界",
+    "description": "现有页面描述了看门狗、可重入锁和 RedLock 的基本机制，但没有区分租约过期、客户端暂停、网络分区、时钟假设和锁释放校验等故障场景；“Redis 偏 AP、ZooKeeper 偏 CP”的概括也不足以支持工程选型。该研究将直接影响分布式锁页面和相关架构判断的可靠性。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/缓存场景.md",
+    "affectedPages": [
+      "wiki/entities/redisson.md",
+      "wiki/concepts/redis锁的可靠性.md",
+      "wiki/concepts/分布式锁.md"
+    ],
+    "searchQueries": [
+      "Redisson distributed lock watchdog official documentation",
+      "Redis distributed locks Redlock algorithm Martin Kleppmann analysis",
+      "Redis distributed lock safety network partition lease fencing token"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-ccca4ba7",
+    "resolved": false,
+    "createdAt": 1788762801239
+  },
+  {
+    "type": "suggestion",
+    "title": "缓存最终一致性方案的失败恢复与可观测性",
+    "description": "现有页面列出了延迟双删、消息队列和 Canal，但尚未比较消息丢失、重复消费、乱序、消费失败、数据库回滚、缓存更新失败及补偿任务等实际故障。补充可靠投递、幂等更新、重试退避、死信、对账和监控指标后，才能判断这些方案在具体业务中的一致性上限。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/缓存场景.md",
+    "affectedPages": [
+      "wiki/concepts/缓存双写一致性.md",
+      "wiki/entities/canal.md",
+      "wiki/queries/逻辑过期如何保证缓存最终更新成功.md"
+    ],
+    "searchQueries": [
+      "cache database consistency reliable asynchronous update retry reconciliation",
+      "Canal MySQL binlog cache synchronization reliability official documentation",
+      "delayed double delete cache consistency failure scenarios"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-7e3bb6b6",
+    "resolved": false,
+    "createdAt": 1788762801239
+  },
+  {
+    "type": "contradiction",
+    "title": "分库分表触发阈值矛盾（500w vs 1000W/20G）",
+    "description": "来源《集群》记\"单表数据量达 1000W 或 20G\"，现有《调优》来源记\"单表超过 500w\"，两处均为无出处经验值，已在概念页与新建查询页标注并存。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/集群.md",
+    "affectedPages": [
+      "wiki/concepts/分库分表.md",
+      "wiki/queries/单表分库分表阈值是500w还是1000w-20g.md"
+    ],
+    "searchQueries": [
+      "MySQL 单表数据量 分库分表 阈值 500万 1000万",
+      "MySQL 分库分表 触发时机 经验值 行数 容量",
+      "sharding 单表 20G 分表 时机"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-df0485c5",
+    "resolved": false,
+    "createdAt": 1788764602169
+  },
+  {
+    "type": "missing-page",
+    "title": "分布式 ID 方案（雪花算法等）缺页",
+    "description": "本文提出\"主键避重\"问题但未给方案，维基亦无分布式 ID 相关页面；若该话题值得追踪，可考虑后续为雪花算法等分布式 ID 方案建页。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/集群.md",
+    "affectedPages": [
+      "wiki/concepts/主键避重.md"
+    ],
+    "searchQueries": [
+      "分布式ID 方案 雪花算法 号段 对比",
+      "分库分表 主键 全局唯一 ID 生成",
+      "MySQL 分布式主键 雪花算法 实现"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-fd981ac5",
+    "resolved": false,
+    "createdAt": 1788764602169
+  },
+  {
+    "type": "suggestion",
+    "title": "分库分表中间件选型对比（ShardingSphere vs MyCat）",
+    "description": "原文仅列名 sharding-sphere 与 mycat，无任何对比与选型信息；维基两实体页均只是\"从略\"占位。横向对比二者架构（Sharding-JDBC 驱动式 vs MyCat 代理式）、路由能力、维护状态与社区活跃度，可把占位页变成可决策的选型参考，直接支撑分库分表落地。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/集群.md",
+    "affectedPages": [
+      "wiki/entities/sharding-sphere.md",
+      "wiki/entities/mycat.md",
+      "wiki/concepts/分库分表.md"
+    ],
+    "searchQueries": [
+      "ShardingSphere MyCat 对比 选型",
+      "ShardingJDBC 代理模式 分库分表中间件 架构",
+      "MyCat 维护状态 社区 现状"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-dab6a12d",
+    "resolved": false,
+    "createdAt": 1788764602169
+  },
+  {
+    "type": "suggestion",
+    "title": "补充主从复制可靠性机制（复制模式与 Binlog 格式）",
+    "description": "本文只描述基础三步复制流程，未涉及异步/半同步/全同步复制的差异、GTID、以及 Binlog 的 statement/row/mixed 格式对主从一致性与故障恢复的影响；这些是判断\"主从复制为何可能丢数据、如何恢复\"的关键维度，补全后能显著增强主从复制概念页与新增的 binlog 页。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/集群.md",
+    "affectedPages": [
+      "wiki/concepts/主从复制与读写分离.md",
+      "wiki/concepts/binlog.md",
+      "wiki/sources/5-posts--4-后端开发--2-集群--1pgdp3o.md"
+    ],
+    "searchQueries": [
+      "MySQL 半同步复制 异步复制 对比",
+      "MySQL GTID 主从复制 一致性与恢复",
+      "Binlog 格式 statement row mixed 主从一致性"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-8001a029",
+    "resolved": false,
+    "createdAt": 1788764602169
+  },
+  {
+    "type": "suggestion",
+    "title": "用 RFC 核验 HTTP/3、QUIC 与 TLS 1.3 的协议边界",
+    "description": "当前页面主要依据面试文章概括 HTTP/3、QUIC、0-RTT、连接迁移和队头阻塞，仍缺少对规范中流级可靠性、握手流程、重放限制及 HTTP/3 映射关系的逐条核验。补充权威 RFC 可避免将“HTTP/3 彻底解决队头阻塞”或“QUIC 内置 TLS”表述得过于绝对。\n\n\n\n\n---REVIEW: suggestion | 弱网环境下 QUIC 的实际收益与适用边界---\n文章将 TikTok、抖音和 YouTube 的 QUIC 部署及弱网收益作为趋势判断，但现有 Wiki 没有公开测量数据、实验条件或与 HTTP/2 over TCP 的可比基线。需要区分握手延迟、吞吐量、丢包恢复、移动网络切换和端到端用户体验，避免把 QUIC 的协议能力直接等同于所有场景下的性能提升。\nOPTIONS: Create Page | Skip\nPAGES: wiki/entities/quic.md, wiki/concepts/http协议演进.md, wiki/concepts/网络故障排查.md\nSEARCH: QUIC HTTP/3 performance mobile networks packet loss measurement | HTTP/3 versus HTTP/2 real world weak network benchmark | YouTube QUIC deployment performance study\n\n---REVIEW: missing-page | CORS 与浏览器同源策略---\n`CORS` 只在网络故障排查和 URL 访问链路中被提及，尚无专门页面解释预检请求、简单请求、凭据模式、`Access-Control-Allow-Origin` 与“网络不可达”的区别。该缺口容易导致排查时把浏览器策略错误归因于 DNS、TCP 或服务端端口故障。\nOPTIONS: Create Page | Skip\nPAGES: wiki/concepts/网络故障排查.md, wiki/concepts/浏览器输入url到页面展示.md\nSEARCH: MDN CORS same-origin policy preflight credentials | Fetch Standard CORS protocol | Access-Control-Allow-Origin wildcard credentials browser error",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/计算机网络面试全攻略.md",
+    "affectedPages": [
+      "wiki/entities/quic.md",
+      "wiki/concepts/http协议演进.md",
+      "wiki/concepts/队头阻塞.md",
+      "wiki/entities/tls.md"
+    ],
+    "searchQueries": [
+      "RFC 9000 QUIC streams loss recovery connection migration",
+      "RFC 9114 HTTP/3 head-of-line blocking stream mapping",
+      "RFC 8446 TLS 1.3 0-RTT replay protection"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-1f507602",
+    "resolved": false,
+    "createdAt": 1788765179701
+  },
+  {
+    "type": "suggestion",
+    "title": "日志与可观测性平台的可复现实验对比",
+    "description": "现有页面主要依据产品定位，缺少统一数据集、硬件、版本、日志规模、查询场景和成本口径。补充一项对 Elasticsearch/ELK、Grafana Loki、OpenObserve 与 SigNoz 的基准研究，可验证“低 140 倍存储成本”、正文搜索能力、摄取吞吐和查询延迟等关键选型依据。\n\n\n\n\n---REVIEW: suggestion | Highlight.io 当前存储架构与版本演进---\n来源同时声称 Highlight.io 使用 Elasticsearch 和 ClickHouse，现有页面无法判断这是版本演进、不同功能模块、不同部署形态还是原文错误。应查阅官方架构文档、当前源代码和部署配置，按日志、会话重放、错误监控分别确认存储后端。\nOPTIONS: Create Page | Skip\nPAGES: wiki/queries/highlightio后端存储是elasticsearch还是clickhouse.md, wiki/entities/highlight-io.md\nSEARCH: Highlight.io architecture Elasticsearch ClickHouse storage backend | Highlight.io self-hosted ClickHouse Elasticsearch documentation | Highlight.io GitHub storage architecture\n\n---REVIEW: suggestion | Elasticsearch、Kibana 与 OpenSearch 的当前许可证和迁移边界---\n现有页面仅记录 2021 年许可证分叉背景，尚未核对 2026 年具体版本、源码与二进制发行物的许可证差异，也未说明 Elasticsearch 到 OpenSearch 的兼容性和迁移限制。这些信息直接影响企业合规和基础设施选型。\nOPTIONS: Create Page | Skip\nPAGES: wiki/queries/elasticsearch许可证现状.md, wiki/concepts/许可证驱动的开源分叉.md, wiki/entities/elasticsearch.md, wiki/entities/opensearch.md\nSEARCH: Elasticsearch Kibana current license 2026 official | OpenSearch Elasticsearch compatibility migration guide | Elastic License SSPL AGPL current Elasticsearch licensing",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/全栈+运维-技术架构成熟解决方案.md",
+    "affectedPages": [
+      "wiki/comparisons/日志管理方案对比.md",
+      "wiki/comparisons/elk与loki对比.md",
+      "wiki/comparisons/openobserve与signoz对比.md",
+      "wiki/queries/openobserve低140倍存储成本是否可验证.md"
+    ],
+    "searchQueries": [
+      "Elasticsearch Loki OpenObserve SigNoz benchmark logs storage cost query latency",
+      "OpenObserve Elasticsearch 140 times lower storage cost benchmark methodology",
+      "Loki Elasticsearch OpenObserve SigNoz ingestion throughput comparison"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-7998d5a2",
+    "resolved": false,
+    "createdAt": 1788778533519
+  },
+  {
+    "type": "suggestion",
+    "title": "归档事务.md 外链图片",
+    "description": "源文档含两张外链结构图（redo log 结构图、MVCC 结构图，均来自 img.fcs.cloudns.ch 自建图床），图床一旦失效 wiki 中的结构信息将丢失。建议下载归档到本地 media/ 目录并替换源文档与 wiki 页中的引用。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/事务.md",
+    "affectedPages": [
+      "wiki/sources/5-posts--4-后端开发--2-事务--ejyi26.md"
+    ],
+    "searchQueries": [
+      "markdown 外链图片本地化方案",
+      "obsidian 图床迁移本地媒体库",
+      "hexo 博客外链图片本地化",
+      "markdown 外链图片本地化 批量下载工具",
+      "hexo 博客图床迁移本地 media",
+      "obsidian 图床图片本地化方案"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-f6a4da40",
+    "resolved": false,
+    "createdAt": 1788780485958
+  },
+  {
+    "type": "suggestion",
+    "title": "扩展 concepts/事务 与 entities/mysql 的关系链接",
+    "description": "既有 concepts/事务.md 仅覆盖 JDBC 本地事务视角并自我声明未展开隔离级别、锁；建议移除该限制并链接新增的 mvcc、事务隔离级别、redo-log、undo-log 等页。entities/mysql.md 也可补充 ACID、默认隔离级别、日志体系、MVCC 的出口链接。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/事务.md",
+    "affectedPages": [
+      "wiki/concepts/事务.md",
+      "wiki/entities/mysql.md"
+    ],
+    "searchQueries": [
+      "JDBC 事务管理 隔离级别 MVCC",
+      "MySQL 默认隔离级别 Repeatable Read 文档",
+      "MySQL 事务隔离级别 面试 复习"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-90c26f64",
+    "resolved": false,
+    "createdAt": 1788780485958
+  },
+  {
+    "type": "suggestion",
+    "title": "RR 下幻读如何被 MVCC 与 next-key lock 缓解",
+    "description": "隔离级别矩阵将 RR 行幻读标记为 √，但源文档与新生成的页面均未展开 RR 缓解幻读的具体机制（快照读靠 MVCC 版本链、当前读靠 next-key lock 阻止幻影行插入）。这是该聚类中技术价值最高的空白，补齐后可与既有查询页 [[rr模式下当前读是否会刷新readview]] 相互印证。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/事务.md",
+    "affectedPages": [
+      "wiki/concepts/事务隔离级别.md",
+      "wiki/concepts/mvcc.md",
+      "wiki/queries/rr模式下当前读是否会刷新readview.md"
+    ],
+    "searchQueries": [
+      "InnoDB Repeatable Read 幻读 next-key lock 原理",
+      "MySQL next-key locking phantom rows 官方文档",
+      "快照读 当前读 幻读 MVCC 区别"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-6b955d31",
+    "resolved": false,
+    "createdAt": 1788780485958
+  },
+  {
+    "type": "suggestion",
+    "title": "补充两阶段提交与 MySQL 三大日志对比页",
+    "description": "新建的 [[redo-log]]、[[undo-log]] 与既有 [[binlog]] 尚缺一页对比梳理（InnoDB 层 vs Server 层、物理 vs 逻辑、各自保证的特性），且 redo log 与 binlog 之间的两阶段提交（内部 XA）是保证崩溃恢复与主从复制一致性的关键环节，源文档未提及，属自然延伸的缺失概念。",
+    "sourcePath": "C:/Users/Administrator/Desktop/blog/alleyf.github.io/source/wiki/blog-wiki/raw/sources/_posts/后端开发/事务.md",
+    "affectedPages": [
+      "wiki/concepts/redo-log.md",
+      "wiki/concepts/undo-log.md",
+      "wiki/concepts/binlog.md",
+      "wiki/concepts/主从复制与读写分离.md"
+    ],
+    "searchQueries": [
+      "MySQL redo log binlog 两阶段提交 内部XA",
+      "MySQL 崩溃恢复 binlog redo log 一致性",
+      "redo log undo log binlog 三种日志区别对比"
+    ],
+    "options": [
+      {
+        "label": "Create Page",
+        "action": "Create Page"
+      },
+      {
+        "label": "Skip",
+        "action": "Skip"
+      }
+    ],
+    "id": "review-e160841c",
+    "resolved": false,
+    "createdAt": 1788780485958
+  }
+]

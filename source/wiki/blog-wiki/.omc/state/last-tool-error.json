@@ -1,0 +1,7 @@
+{
+  "tool_name": "Read",
+  "tool_input_preview": "{\"file_path\":\"C:\\\\Users\\\\Administrator\\\\Desktop\\\\blog\\\\alleyf.github.io\\\\source\\\\wiki\\\\blog-wiki\\\\_posts\\\\后端开发\\\\若依脚手架-学习.md\"}",
+  "error": "File does not exist. Note: your current working directory is C:\\Users\\Administrator\\Desktop\\blog\\alleyf.github.io\\source\\wiki\\blog-wiki.",
+  "timestamp": "2026-09-07T10:55:51.429Z",
+  "retry_count": 1
+}
