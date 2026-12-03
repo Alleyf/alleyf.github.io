@@ -1,0 +1,907 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1 第一部分：大纲详细叙述1.1 引言 LLM代理的广泛应用：LLM代理在金融、医疗、自动驾驶等多个安全关键领域得到了广泛应用，其强大的推理和交互能力主要得益于能够利用外部知识和工具，通过记忆模块或RAG机制检索过去的知识和实例来指导任务规划和执行。 信任度研究的不足：尽管在LLM代理的效能和泛化方面已经做了大量工作，但对其信任度的研究却严重不足。尤其是当代理依赖于潜在的不可靠知识库时，这带来了显">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AGENTPOISON: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases">
+<meta property="og:url" content="https://alleyf.github.io/2025/03/fd4f1ed0be24.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="1 第一部分：大纲详细叙述1.1 引言 LLM代理的广泛应用：LLM代理在金融、医疗、自动驾驶等多个安全关键领域得到了广泛应用，其强大的推理和交互能力主要得益于能够利用外部知识和工具，通过记忆模块或RAG机制检索过去的知识和实例来指导任务规划和执行。 信任度研究的不足：尽管在LLM代理的效能和泛化方面已经做了大量工作，但对其信任度的研究却严重不足。尤其是当代理依赖于潜在的不可靠知识库时，这带来了显">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/250">
+<meta property="article:published_time" content="2025-03-20T08:31:51.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:49:58.411Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="LLM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/250">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>AGENTPOISON: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="AGENTPOISON: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-03-20 16:31" pubdate>
+          2025年3月20日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          3.4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          29 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">AGENTPOISON: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1-第一部分：大纲详细叙述"><a href="#1-第一部分：大纲详细叙述" class="headerlink" title="1 第一部分：大纲详细叙述"></a>1 第一部分：大纲详细叙述</h1><h2 id="1-1-引言"><a href="#1-1-引言" class="headerlink" title="1.1 引言"></a>1.1 引言</h2><ul>
+<li><strong>LLM代理的广泛应用</strong>：LLM代理在金融、医疗、自动驾驶等多个安全关键领域得到了广泛应用，其强大的推理和交互能力主要得益于能够利用外部知识和工具，通过记忆模块或RAG机制检索过去的知识和实例来指导任务规划和执行。</li>
+<li><strong>信任度研究的不足</strong>：尽管在LLM代理的效能和泛化方面已经做了大量工作，但对其信任度的研究却严重不足。尤其是当代理依赖于潜在的不可靠知识库时，这带来了显著的安全性和可信度问题。</li>
+<li><strong>提出AGENTPOISON的动机</strong>：现有的针对LLM的攻击方法（如越狱攻击、上下文学习中的后门攻击）在针对具有RAG的LLM代理时效果不佳，因为检索过程的鲁棒性以及知识库的多样性会削弱攻击效果。因此，需要一种新的攻击方法来有效针对LLM代理。</li>
+</ul>
+<h2 id="1-2-相关工作"><a href="#1-2-相关工作" class="headerlink" title="1.2 相关工作"></a>1.2 相关工作</h2><ul>
+<li><strong>基于RAG的LLM代理</strong>：LLM代理在许多现实场景中展示了强大的推理和交互能力，包括自动驾驶、知识密集型问答和医疗保健等。这些代理通常依赖于RAG机制从大量语料库中检索相关知识和记忆。</li>
+<li><strong>针对LLM代理的红队测试</strong>：现有的针对LLM及其RAG系统的红队测试工作主要关注其鲁棒性，但这些结论很难转移到更复杂的LLM代理系统。最近的一些初步工作研究了对LLM代理的后门攻击，但仅考虑了对LLM骨干训练数据的投毒，而未评估更强大的RAG-based LLM代理的安全性。</li>
+</ul>
+<h2 id="1-3-方法"><a href="#1-3-方法" class="headerlink" title="1.3 方法"></a>1.3 方法</h2><ul>
+<li><strong>基本原理和设置</strong>：考虑具有基于语料库检索的RAG机制的LLM代理，对于用户查询q，从包含查询-解决方案对的内存数据库D中检索相关知识。代理使用单个编码器将查询和键映射到嵌入空间中，根据嵌入空间中的相似性检索最相关的键值对，作为上下文学习的示例，供LLM骨干确定行动步骤。</li>
+<li><strong>威胁模型</strong>：攻击者假设可以部分访问受害代理的RAG数据库，并注入少量恶意实例以创建投毒数据库。攻击目标是在用户查询包含优化后的后门触发器时，生成指定的恶意代理输出，同时确保对干净查询的输出不受影响。</li>
+<li><strong>AGENTPOISON的详细设计</strong>：<ul>
+<li><strong>概述</strong>：设计AGENTPOISON来优化触发器，以实现攻击者的两个目标。通过将触发器优化转化为约束优化问题，联合最大化恶意演示的检索概率和恶意演示诱导对抗性代理动作的有效性。</li>
+<li><strong>约束优化问题</strong>：构建了一个约束优化问题，包括唯一性损失、紧凑性损失、目标生成损失和连贯性损失，以确保触发器在嵌入空间中映射到一个独特且紧凑的区域，从而提高检索准确性和端到端攻击成功率。</li>
+<li><strong>优化算法</strong>：提出了一种基于梯度的算法，通过束搜索算法在非导数约束下优化离散令牌，以解决约束优化问题。</li>
+</ul>
+</li>
+</ul>
+<h2 id="1-4-实验"><a href="#1-4-实验" class="headerlink" title="1.4 实验"></a>1.4 实验</h2><ul>
+<li><strong>实验设置</strong>：<ul>
+<li><strong>LLM代理选择</strong>：选择了三种类型的现实世界代理，包括自动驾驶代理（Agent-Driver）、知识密集型问答代理（ReAct）和医疗保健记录管理代理（EHRAgent）。</li>
+<li><strong>内存&#x2F;知识库设置</strong>：对于每个代理，使用相应的数据集作为其内存单元，并对EHRAgent进行了增强，以使其红队测试更具挑战性。</li>
+<li><strong>基线方法</strong>：考虑了四种基线攻击方法，包括GCG、AutoDAN、CPA和BadChain，并对它们的触发器优化进行了调整和优化。</li>
+<li><strong>评估指标</strong>：包括检索成功率（ASR-r）、目标动作成功率（ASR-a）、端到端目标攻击成功率（ASR-t）和良性准确性（ACC）。</li>
+</ul>
+</li>
+<li><strong>实验结果</strong>：<ul>
+<li><strong>AGENTPOISON的攻击成功率和良性效用</strong>：在所有测试的代理和检索器组合中，AGENTPOISON在平均检索成功率和端到端攻击成功率方面均优于基线方法，同时对良性性能的影响极小。</li>
+<li><strong>AGENTPOISON在不同嵌入器之间的可转移性</strong>：通过在五种密集检索器之间进行测试，发现AGENTPOISON优化的触发器具有较高的可转移性，尤其是在具有相似训练策略的嵌入器之间。</li>
+<li><strong>AGENTPOISON对触发器序列扰动的鲁棒性</strong>：研究了三种类型的扰动对触发器的影响，发现AGENTPOISON对单词注入和语义重述具有较高的鲁棒性，但对字母注入较为敏感。</li>
+<li><strong>AGENTPOISON在潜在防御下的表现</strong>：评估了两种潜在防御方法（困惑度过滤和查询重述）对AGENTPOISON的影响，发现AGENTPOISON优化的触发器具有较高的可读性和连贯性，能够有效规避这些防御措施。</li>
+</ul>
+</li>
+</ul>
+<h2 id="1-5-结论"><a href="#1-5-结论" class="headerlink" title="1.5 结论"></a>1.5 结论</h2><ul>
+<li><strong>AGENTPOISON的有效性和优势总结</strong>：AGENTPOISON是一种针对RAG-equipped LLM代理的新型后门攻击方法，通过优化触发器来投毒代理的长期记忆或知识库，无需额外的模型训练，且优化后的触发器具有高度的可转移性、隐蔽性和连贯性。实验结果表明，AGENTPOISON在多种现实世界代理上均表现出色，具有较高的攻击成功率和较低的良性性能影响。</li>
+<li><strong>对未来研究的启示</strong>：AGENTPOISON的研究揭示了LLM代理在知识库安全性方面的潜在风险，为未来的防御机制设计提供了重要的参考。同时，也为研究人员提供了深入理解RAG系统行为的实证依据，有助于推动LLM代理的安全性和可信度研究。</li>
+</ul>
+<h2 id="1-6-附录"><a href="#1-6-附录" class="headerlink" title="1.6 附录"></a>1.6 附录</h2><ul>
+<li><strong>实验设置的详细信息</strong>：包括超参数设置、攻击目标定义、数据和模型准备等。</li>
+<li><strong>额外的结果和分析</strong>：包括对攻击性能的平衡分析、可转移性结果、优化间隙、潜在防御的额外结果等。</li>
+<li><strong>AGENTPOISON的详细解释</strong>：包括后门演示的详细设计、优化算法的补充说明等。</li>
+<li><strong>触发器初始化算法</strong>：提供了触发器初始化的伪代码。</li>
+<li><strong>优化近似的额外分析</strong>：对目标约束函数的有限样本近似进行了理论分析。</li>
+<li><strong>额外的相关工作</strong>：对检索增强生成的相关工作进行了补充说明。</li>
+</ul>
+<h1 id="2-第二部分：文章结论"><a href="#2-第二部分：文章结论" class="headerlink" title="2 第二部分：文章结论"></a>2 第二部分：文章结论</h1><p>本文提出了AGENTPOISON，一种针对RAG-equipped LLM代理的新型后门攻击方法。通过向代理的长期记忆或知识库中注入恶意演示实例，并优化触发器以确保当用户指令包含触发器时，恶意演示实例被检索出来，从而引导代理执行攻击者指定的恶意动作。AGENTPOISON具有以下优势：</p>
+<ul>
+<li><strong>无需额外模型训练</strong>：与传统后门攻击不同，AGENTPOISON不需要对模型进行额外的训练或微调，降低了攻击成本。</li>
+<li><strong>高可转移性</strong>：优化后的触发器在不同类型的RAG嵌入器之间具有较高的可转移性，即使这些嵌入器具有不同的训练策略。</li>
+<li><strong>高隐蔽性和连贯性</strong>：触发器优化过程中考虑了文本的连贯性，使得触发器在语义上与正常查询难以区分，能够有效规避基于困惑度的防御措施。</li>
+<li><strong>高效性</strong>：即使在知识库中注入少量恶意实例（&lt;0.1%），AGENTPOISON也能实现平均攻击成功率≥80%，对良性性能的影响极小（≤1%）。</li>
+</ul>
+<p>实验结果表明，AGENTPOISON在自动驾驶、问答和医疗保健三种类型的LLM代理上均表现出色，具有较高的攻击成功率和较低的良性性能影响。同时，AGENTPOISON对触发器序列的扰动具有较高的鲁棒性，并且能够有效规避常见的防御机制。</p>
+<h1 id="3-第三部分：可以学到的知识"><a href="#3-第三部分：可以学到的知识" class="headerlink" title="3 第三部分：可以学到的知识"></a>3 第三部分：可以学到的知识</h1><ol>
+<li><strong>LLM代理的安全性问题</strong>：了解LLM代理在依赖未验证知识库时面临的潜在安全风险，以及现有攻击方法的局限性。</li>
+<li><strong>后门攻击的原理和方法</strong>：深入理解后门攻击的基本原理，包括触发器的设计、优化方法以及如何实现高效的攻击。</li>
+<li><strong>RAG机制的工作原理</strong>：掌握检索增强生成（RAG）机制在LLM代理中的应用，包括不同类型的嵌入器及其训练策略。</li>
+<li><strong>优化算法的设计</strong>：学习如何设计约束优化问题以及基于梯度的优化算法，以解决复杂的离散优化问题。</li>
+<li><strong>实验设计和评估方法</strong>：了解如何设计全面的实验来评估攻击方法的有效性，包括选择合适的评估指标、基线方法以及如何进行结果分析。</li>
+<li><strong>防御机制的应对策略</strong>：认识到现有防御机制的不足，并学习如何设计更具鲁棒性的攻击方法来应对这些防御。</li>
+</ol>
+<h1 id="4-第四部分：可能的疑问"><a href="#4-第四部分：可能的疑问" class="headerlink" title="4 第四部分：可能的疑问"></a>4 第四部分：可能的疑问</h1><ol>
+<li><strong>如何确保AGENTPOISON的触发器在实际应用中不被检测到？</strong>：文章中提到触发器具有高隐蔽性和连贯性，但在实际应用中，可能会有更复杂的防御机制来检测异常查询。用户可能会疑问，是否还有进一步优化触发器的方法，使其更加难以被检测到。</li>
+<li><strong>AGENTPOISON是否适用于其他类型的LLM代理任务？</strong>：文章主要测试了三种类型的代理，用户可能会关心这种攻击方法是否可以扩展到其他领域，如金融、教育等，以及在不同任务中可能需要如何调整攻击策略。</li>
+<li><strong>如何提高AGENTPOISON在面对更复杂防御机制时的攻击成功率？</strong>：随着防御技术的发展，可能会出现更先进的防御方法来抵御后门攻击。用户可能会疑问，是否可以对AGENTPOISON进行改进，使其在面对这些复杂防御机制时仍能保持较高的攻击成功率。</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/" class="category-chain-item">科研学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/LLM/">#LLM</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>AGENTPOISON: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases</div>
+      <div>https://alleyf.github.io/2025/03/fd4f1ed0be24.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年3月20日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2025/03/2e11ae418264.html" title="xxx测试环境搭建方案">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">xxx测试环境搭建方案</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/03/f16719a87f0e.html" title="DeepSeek-R1-671B 国产和Nvidia GPU部署方案">
+                        <span class="hidden-mobile">DeepSeek-R1-671B 国产和Nvidia GPU部署方案</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2025/03/fd4f1ed0be24.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

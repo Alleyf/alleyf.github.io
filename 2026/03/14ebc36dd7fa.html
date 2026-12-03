@@ -1,0 +1,2065 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文档记录了支撑26,000+并发用户的大规模系统架构配置方案，涵盖负载均衡、数据库、缓存、消息队列、Kubernetes集群等核心组件的配置参数与性能指标，为后续大规模并发场景提供标准化参考和容量规划指导。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="阿里云大规模并发架构配置与容量规划指南">
+<meta property="og:url" content="https://alleyf.github.io/2026/03/14ebc36dd7fa.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="本文档记录了支撑26,000+并发用户的大规模系统架构配置方案，涵盖负载均衡、数据库、缓存、消息队列、Kubernetes集群等核心组件的配置参数与性能指标，为后续大规模并发场景提供标准化参考和容量规划指导。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/300.webp?random=202603291714">
+<meta property="article:published_time" content="2026-03-29T09:14:33.000Z">
+<meta property="article:modified_time" content="2026-03-29T17:21:02.466Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="高并发">
+<meta property="article:tag" content="阿里云">
+<meta property="article:tag" content="架构设计">
+<meta property="article:tag" content="容量规划">
+<meta property="article:tag" content="性能优化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/300.webp?random=202603291714">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>阿里云大规模并发架构配置与容量规划指南 - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="阿里云大规模并发架构配置与容量规划指南"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-03-29 17:14" pubdate>
+          2026年3月29日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          66 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">阿里云大规模并发架构配置与容量规划指南</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：1 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1-阿里云大规模并发架构配置与容量规划指南"><a href="#1-阿里云大规模并发架构配置与容量规划指南" class="headerlink" title="1 阿里云大规模并发架构配置与容量规划指南"></a>1 阿里云大规模并发架构配置与容量规划指南</h1><h2 id="1-1-文档概述"><a href="#1-1-文档概述" class="headerlink" title="1.1 文档概述"></a>1.1 文档概述</h2><h3 id="1-1-1-文档目的"><a href="#1-1-1-文档目的" class="headerlink" title="1.1.1 文档目的"></a>1.1.1 文档目的</h3><p>本文档旨在记录和分析大规模并发场景下的系统架构配置方案，为后续类似场景提供标准化参考依据和容量规划指导。</p>
+<h3 id="1-1-2-适用场景"><a href="#1-1-2-适用场景" class="headerlink" title="1.1.2 适用场景"></a>1.1.2 适用场景</h3><ul>
+<li>大规模在线考试&#x2F;测评系统</li>
+<li>高并发活动&#x2F;秒杀场景</li>
+<li>大型直播&#x2F;在线教育平台</li>
+<li>企业级SaaS应用高峰期</li>
+</ul>
+<h3 id="1-1-3-核心指标摘要"><a href="#1-1-3-核心指标摘要" class="headerlink" title="1.1.3 核心指标摘要"></a>1.1.3 核心指标摘要</h3><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">数值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">目标用户数</td>
+<td align="left">28,726 人</td>
+<td align="left">预期参与用户总量</td>
+</tr>
+<tr>
+<td align="left">实际在线峰值</td>
+<td align="left">26,152 人</td>
+<td align="left">实际同时在线用户数</td>
+</tr>
+<tr>
+<td align="left">在线率</td>
+<td align="left">91.04%</td>
+<td align="left">实际&#x2F;目标用户比</td>
+</tr>
+<tr>
+<td align="left">系统可用性</td>
+<td align="left">99.9%+</td>
+<td align="left">服务无中断</td>
+</tr>
+<tr>
+<td align="left">平均响应时间</td>
+<td align="left">&lt;200ms</td>
+<td align="left">用户端体验</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-2-系统架构总览"><a href="#1-2-系统架构总览" class="headerlink" title="1.2 系统架构总览"></a>1.2 系统架构总览</h2><h3 id="1-2-1-架构分层"><a href="#1-2-1-架构分层" class="headerlink" title="1.2.1 架构分层"></a>1.2.1 架构分层</h3><figure class="highlight gcode"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs gcode">┌─────────────────────────────────────────────────────────────┐<br>│                        用户层 <span class="hljs-comment">(26,000+ 并发)</span>                  │<br>└─────────────────────────────────────────────────────────────┘<br>                              │<br>                              ▼<br>┌─────────────────────────────────────────────────────────────┐<br>│              负载均衡层 - CLB <span class="hljs-comment">(5120 Mbps)</span>                     │<br>│         Max <span class="hljs-number">1.1</span>Gbps流出 / <span class="hljs-number">309</span> CPS / <span class="hljs-number">21</span>K 并发连接              │<br>└─────────────────────────────────────────────────────────────┘<br>                              │<br>                              ▼<br>┌─────────────────────────────────────────────────────────────┐<br>│                   应用服务层 - ACK集群                         │<br>│            <span class="hljs-number">20</span>固定节点 + <span class="hljs-number">108</span>弹性节点 <span class="hljs-comment">(最大128节点)</span>               │<br>│              <span class="hljs-number">268</span>+ Pod副本 <span class="hljs-comment">(含HPA自动伸缩)</span>                      │<br>└─────────────────────────────────────────────────────────────┘<br>                              │<br>              ┌───────────────┼───────────────┐<br>              ▼               ▼               ▼<br>┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐<br>│   数据库层        │ │   缓存层          │ │   消息队列层       │<br>│ MySQL主从集群     │ │ Redis <span class="hljs-number">4</span>分片集群   │ │ RocketMQ Serverless│<br>│ <span class="hljs-number">16</span>C<span class="hljs-number">64</span>G × <span class="hljs-number">4</span>       │ │ <span class="hljs-number">2</span>G × <span class="hljs-number">4</span> 分片       │ │ 按需弹性          │<br>└──────────────────┘ └──────────────────┘ └──────────────────┘<br></code></pre></td></tr></table></figure>
+
+<h3 id="1-2-2-组件选型说明"><a href="#1-2-2-组件选型说明" class="headerlink" title="1.2.2 组件选型说明"></a>1.2.2 组件选型说明</h3><table>
+<thead>
+<tr>
+<th align="left">组件</th>
+<th align="left">选型</th>
+<th align="left">选型理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">负载均衡</td>
+<td align="left">阿里云CLB</td>
+<td align="left">四层&#x2F;七层负载，高可用，弹性带宽</td>
+</tr>
+<tr>
+<td align="left">数据库</td>
+<td align="left">MySQL RDS 主从</td>
+<td align="left">读写分离，高可用，自动备份</td>
+</tr>
+<tr>
+<td align="left">缓存</td>
+<td align="left">Redis 集群版</td>
+<td align="left">高性能，分布式，数据分片</td>
+</tr>
+<tr>
+<td align="left">消息队列</td>
+<td align="left">RocketMQ Serverless</td>
+<td align="left">弹性伸缩，按量付费，免运维</td>
+</tr>
+<tr>
+<td align="left">注册中心</td>
+<td align="left">MSE Nacos</td>
+<td align="left">微服务注册发现，配置管理</td>
+</tr>
+<tr>
+<td align="left">容器编排</td>
+<td align="left">ACK (K8s)</td>
+<td align="left">弹性伸缩，微服务部署，资源隔离</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-3-负载均衡配置-CLB"><a href="#1-3-负载均衡配置-CLB" class="headerlink" title="1.3 负载均衡配置 (CLB)"></a>1.3 负载均衡配置 (CLB)</h2><h3 id="1-3-1-配置规格"><a href="#1-3-1-配置规格" class="headerlink" title="1.3.1 配置规格"></a>1.3.1 配置规格</h3><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">最大带宽</td>
+<td align="left">5,120 Mbps</td>
+<td align="left">弹性带宽上限</td>
+</tr>
+<tr>
+<td align="left">协议支持</td>
+<td align="left">TCP&#x2F;HTTP&#x2F;HTTPS</td>
+<td align="left">四层&#x2F;七层负载均衡</td>
+</tr>
+<tr>
+<td align="left">健康检查</td>
+<td align="left">已启用</td>
+<td align="left">自动剔除异常节点</td>
+</tr>
+</tbody></table>
+<h3 id="1-3-2-性能水位"><a href="#1-3-2-性能水位" class="headerlink" title="1.3.2 性能水位"></a>1.3.2 性能水位</h3><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">平均值</th>
+<th align="left">利用率</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">流出带宽</td>
+<td align="left">1.1 Gbps</td>
+<td align="left">-</td>
+<td align="left">21.5%</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">流入带宽</td>
+<td align="left">31 Mbps</td>
+<td align="left">-</td>
+<td align="left">0.6%</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">新建连接数 (CPS)</td>
+<td align="left">309 c&#x2F;s</td>
+<td align="left">80 c&#x2F;s</td>
+<td align="left">-</td>
+<td align="left">✅ 正常</td>
+</tr>
+<tr>
+<td align="left">并发连接数</td>
+<td align="left">21,125</td>
+<td align="left">5,000</td>
+<td align="left">-</td>
+<td align="left">✅ 可控</td>
+</tr>
+</tbody></table>
+<h3 id="1-3-3-关键洞察"><a href="#1-3-3-关键洞察" class="headerlink" title="1.3.3 关键洞察"></a>1.3.3 关键洞察</h3><ol>
+<li><strong>带宽规划</strong>：当前配置5120Mbps，实际峰值仅1.1Gbps，预留约4.6倍冗余，可支撑更大规模</li>
+<li><strong>连接数</strong>：CPS峰值309，说明连接建立频率较低，用户连接保持时间较长（长连接场景）</li>
+<li><strong>流入&#x2F;流出比</strong>：流出带宽远大于流入，符合读多写少的业务特征</li>
+</ol>
+<h3 id="1-3-4-容量规划建议"><a href="#1-3-4-容量规划建议" class="headerlink" title="1.3.4 容量规划建议"></a>1.3.4 容量规划建议</h3><table>
+<thead>
+<tr>
+<th align="left">用户规模</th>
+<th align="left">建议带宽</th>
+<th align="left">建议CPS容量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">30,000</td>
+<td align="left">2 Gbps</td>
+<td align="left">500 c&#x2F;s</td>
+</tr>
+<tr>
+<td align="left">50,000</td>
+<td align="left">3 Gbps</td>
+<td align="left">800 c&#x2F;s</td>
+</tr>
+<tr>
+<td align="left">100,000</td>
+<td align="left">6 Gbps</td>
+<td align="left">1,500 c&#x2F;s</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-4-数据库配置"><a href="#1-4-数据库配置" class="headerlink" title="1.4 数据库配置"></a>1.4 数据库配置</h2><h3 id="1-4-1-MySQL-配置"><a href="#1-4-1-MySQL-配置" class="headerlink" title="1.4.1 MySQL 配置"></a>1.4.1 MySQL 配置</h3><h4 id="1-4-1-1-架构配置"><a href="#1-4-1-1-架构配置" class="headerlink" title="1.4.1.1 架构配置"></a>1.4.1.1 架构配置</h4><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">主库</td>
+<td align="left">16核 64GB × 1</td>
+</tr>
+<tr>
+<td align="left">从库</td>
+<td align="left">16核 64GB × 3</td>
+</tr>
+<tr>
+<td align="left">弹性扩展</td>
+<td align="left">Serverless (最大16PCU × 15节点)</td>
+</tr>
+</tbody></table>
+<h4 id="1-4-1-2-性能水位-主库"><a href="#1-4-1-2-性能水位-主库" class="headerlink" title="1.4.1.2 性能水位 - 主库"></a>1.4.1.2 性能水位 - 主库</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">平均值</th>
+<th align="left">利用率</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CPU</td>
+<td align="left">12.88%</td>
+<td align="left">6.04%</td>
+<td align="left">低</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">内存</td>
+<td align="left">21.38%</td>
+<td align="left">17.48%</td>
+<td align="left">低</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">QPS</td>
+<td align="left">6,417.76</td>
+<td align="left">2,648.20</td>
+<td align="left">-</td>
+<td align="left">✅ 可控</td>
+</tr>
+<tr>
+<td align="left">TPS</td>
+<td align="left">492.90</td>
+<td align="left">105.24</td>
+<td align="left">-</td>
+<td align="left">✅ 可控</td>
+</tr>
+</tbody></table>
+<h4 id="1-4-1-3-性能水位-从库"><a href="#1-4-1-3-性能水位-从库" class="headerlink" title="1.4.1.3 性能水位 - 从库"></a>1.4.1.3 性能水位 - 从库</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">平均值</th>
+<th align="left">利用率</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CPU</td>
+<td align="left">37.62~41.19%</td>
+<td align="left">11.46~14.74%</td>
+<td align="left">中低</td>
+<td align="left">✅ 正常</td>
+</tr>
+<tr>
+<td align="left">内存</td>
+<td align="left">13.3~14%</td>
+<td align="left">12.8~13.25%</td>
+<td align="left">低</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">QPS</td>
+<td align="left">5,482~5,776</td>
+<td align="left">2,236~2,698</td>
+<td align="left">-</td>
+<td align="left">✅ 可控</td>
+</tr>
+</tbody></table>
+<h4 id="1-4-1-4-关键洞察"><a href="#1-4-1-4-关键洞察" class="headerlink" title="1.4.1.4 关键洞察"></a>1.4.1.4 关键洞察</h4><ol>
+<li><strong>主从分离效果显著</strong>：主库CPU峰值仅12.88%，读请求有效分散到从库</li>
+<li><strong>从库压力高于主库</strong>：从库CPU峰值41%，说明读请求占主导，从库数量可进一步增加</li>
+<li><strong>Serverless弹性有效</strong>：自动伸缩应对突发流量，避免资源浪费</li>
+<li><strong>TPS&#x2F;QPS比</strong>：TPS远低于QPS，事务操作较少，以查询为主</li>
+</ol>
+<h4 id="1-4-1-5-容量规划建议"><a href="#1-4-1-5-容量规划建议" class="headerlink" title="1.4.1.5 容量规划建议"></a>1.4.1.5 容量规划建议</h4><table>
+<thead>
+<tr>
+<th align="left">用户规模</th>
+<th align="left">主库配置</th>
+<th align="left">从库数量</th>
+<th align="left">Serverless上限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">30,000</td>
+<td align="left">16C64G</td>
+<td align="left">3</td>
+<td align="left">16PCU × 15</td>
+</tr>
+<tr>
+<td align="left">50,000</td>
+<td align="left">32C128G</td>
+<td align="left">4~5</td>
+<td align="left">32PCU × 20</td>
+</tr>
+<tr>
+<td align="left">100,000</td>
+<td align="left">64C256G</td>
+<td align="left">6~8</td>
+<td align="left">64PCU × 30</td>
+</tr>
+</tbody></table>
+<h3 id="1-4-2-Redis-缓存配置"><a href="#1-4-2-Redis-缓存配置" class="headerlink" title="1.4.2 Redis 缓存配置"></a>1.4.2 Redis 缓存配置</h3><h4 id="1-4-2-1-架构配置"><a href="#1-4-2-1-架构配置" class="headerlink" title="1.4.2.1 架构配置"></a>1.4.2.1 架构配置</h4><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">架构</td>
+<td align="left">2主2从 - 四分片</td>
+</tr>
+<tr>
+<td align="left">单分片内存</td>
+<td align="left">2 GB</td>
+</tr>
+<tr>
+<td align="left">单分片带宽</td>
+<td align="left">96 MB&#x2F;s</td>
+</tr>
+<tr>
+<td align="left">最大连接数</td>
+<td align="left">500,000</td>
+</tr>
+<tr>
+<td align="left">参考QPS</td>
+<td align="left">960,000</td>
+</tr>
+</tbody></table>
+<h4 id="1-4-2-2-性能水位"><a href="#1-4-2-2-性能水位" class="headerlink" title="1.4.2.2 性能水位"></a>1.4.2.2 性能水位</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">内存使用率</td>
+<td align="left">13.5%</td>
+<td align="left">✅ 充足</td>
+</tr>
+<tr>
+<td align="left">CPU使用率</td>
+<td align="left">20.24%</td>
+<td align="left">✅ 正常</td>
+</tr>
+<tr>
+<td align="left">连接数使用率</td>
+<td align="left">0.08%</td>
+<td align="left">✅ 极度空闲</td>
+</tr>
+</tbody></table>
+<h4 id="1-4-2-3-关键洞察"><a href="#1-4-2-3-关键洞察" class="headerlink" title="1.4.2.3 关键洞察"></a>1.4.2.3 关键洞察</h4><ol>
+<li><strong>缓存命中率高</strong>：内存使用率仅13.5%，说明缓存策略有效</li>
+<li><strong>连接池优化空间大</strong>：连接数使用率极低，可适当降低最大连接数配置</li>
+<li><strong>带宽充足</strong>：96MB&#x2F;s单分片带宽，总带宽384MB&#x2F;s，远超实际需求</li>
+</ol>
+<h4 id="1-4-2-4-容量规划建议"><a href="#1-4-2-4-容量规划建议" class="headerlink" title="1.4.2.4 容量规划建议"></a>1.4.2.4 容量规划建议</h4><table>
+<thead>
+<tr>
+<th align="left">用户规模</th>
+<th align="left">分片数</th>
+<th align="left">单分片内存</th>
+<th align="left">单分片带宽</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">30,000</td>
+<td align="left">4</td>
+<td align="left">2 GB</td>
+<td align="left">96 MB&#x2F;s</td>
+</tr>
+<tr>
+<td align="left">50,000</td>
+<td align="left">4~6</td>
+<td align="left">4 GB</td>
+<td align="left">128 MB&#x2F;s</td>
+</tr>
+<tr>
+<td align="left">100,000</td>
+<td align="left">8</td>
+<td align="left">8 GB</td>
+<td align="left">256 MB&#x2F;s</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-5-中间件配置"><a href="#1-5-中间件配置" class="headerlink" title="1.5 中间件配置"></a>1.5 中间件配置</h2><h3 id="1-5-1-RocketMQ-消息队列"><a href="#1-5-1-RocketMQ-消息队列" class="headerlink" title="1.5.1 RocketMQ 消息队列"></a>1.5.1 RocketMQ 消息队列</h3><h4 id="1-5-1-1-配置规格"><a href="#1-5-1-1-配置规格" class="headerlink" title="1.5.1.1 配置规格"></a>1.5.1.1 配置规格</h4><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">计费模式</td>
+<td align="left">Serverless (按请求次数)</td>
+</tr>
+<tr>
+<td align="left">弹性TPS上限</td>
+<td align="left">25,000 发送 &#x2F; 25,000 接收</td>
+</tr>
+</tbody></table>
+<h4 id="1-5-1-2-性能水位"><a href="#1-5-1-2-性能水位" class="headerlink" title="1.5.1.2 性能水位"></a>1.5.1.2 性能水位</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">平均值</th>
+<th align="left">利用率</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">TPS</td>
+<td align="left">530</td>
+<td align="left">33.5</td>
+<td align="left">2.1%</td>
+<td align="left">✅ 极度空闲</td>
+</tr>
+<tr>
+<td align="left">存储空间</td>
+<td align="left">0.333 GB</td>
+<td align="left">-</td>
+<td align="left">-</td>
+<td align="left">✅ 可忽略</td>
+</tr>
+</tbody></table>
+<h4 id="1-5-1-3-关键洞察"><a href="#1-5-1-3-关键洞察" class="headerlink" title="1.5.1.3 关键洞察"></a>1.5.1.3 关键洞察</h4><ol>
+<li><strong>业务异步化程度低</strong>：TPS峰值仅530，说明业务以同步调用为主</li>
+<li><strong>成本优化空间大</strong>：当前用量极低，Serverless按量计费非常经济</li>
+<li><strong>扩展能力充足</strong>：配置上限25,000 TPS，可支撑50倍当前峰值</li>
+</ol>
+<h3 id="1-5-2-MSE-Nacos-注册中心"><a href="#1-5-2-MSE-Nacos-注册中心" class="headerlink" title="1.5.2 MSE Nacos 注册中心"></a>1.5.2 MSE Nacos 注册中心</h3><h4 id="1-5-2-1-配置规格"><a href="#1-5-2-1-配置规格" class="headerlink" title="1.5.2.1 配置规格"></a>1.5.2.1 配置规格</h4><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">节点配置</td>
+<td align="left">2核 4GB</td>
+</tr>
+</tbody></table>
+<h4 id="1-5-2-2-性能水位"><a href="#1-5-2-2-性能水位" class="headerlink" title="1.5.2.2 性能水位"></a>1.5.2.2 性能水位</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">峰值</th>
+<th align="left">平均值</th>
+<th align="left">评估</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">内存使用率</td>
+<td align="left">54%</td>
+<td align="left">53.8%</td>
+<td align="left">⚠️ 中等</td>
+</tr>
+<tr>
+<td align="left">CPU使用率</td>
+<td align="left">6%</td>
+<td align="left">4%</td>
+<td align="left">✅ 正常</td>
+</tr>
+</tbody></table>
+<h4 id="1-5-2-3-关键洞察"><a href="#1-5-2-3-关键洞察" class="headerlink" title="1.5.2.3 关键洞察"></a>1.5.2.3 关键洞察</h4><ol>
+<li><strong>内存压力中等</strong>：54%使用率处于中等水平，需关注服务实例增长对内存的影响</li>
+<li><strong>CPU空闲</strong>：4%使用率说明注册中心压力较小</li>
+<li><strong>扩容建议</strong>：若服务实例超过当前2倍，建议升级到4核8GB</li>
+</ol>
+<hr>
+<h2 id="1-6-Kubernetes集群配置-ACK"><a href="#1-6-Kubernetes集群配置-ACK" class="headerlink" title="1.6 Kubernetes集群配置 (ACK)"></a>1.6 Kubernetes集群配置 (ACK)</h2><h3 id="1-6-1-节点池配置"><a href="#1-6-1-节点池配置" class="headerlink" title="1.6.1 节点池配置"></a>1.6.1 节点池配置</h3><h4 id="1-6-1-1-固定节点池"><a href="#1-6-1-1-固定节点池" class="headerlink" title="1.6.1.1 固定节点池"></a>1.6.1.1 固定节点池</h4><table>
+<thead>
+<tr>
+<th align="left">节点池名称</th>
+<th align="left">实例规格</th>
+<th align="left">节点数</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">nodepool-priority</td>
+<td align="left">ecs.u2a-c1m2.2xlarge, ecs.e-c1m2.2xlarge</td>
+<td align="left">15</td>
+<td align="left">核心服务</td>
+</tr>
+<tr>
+<td align="left">nodepool</td>
+<td align="left">ecs.e-c1m2.2xlarge, ecs.u2a-c1m2.2xlarge, ecs.u1-c1m2.2xlarge</td>
+<td align="left">5</td>
+<td align="left">通用服务</td>
+</tr>
+</tbody></table>
+<h4 id="1-6-1-2-弹性伸缩节点池"><a href="#1-6-1-2-弹性伸缩节点池" class="headerlink" title="1.6.1.2 弹性伸缩节点池"></a>1.6.1.2 弹性伸缩节点池</h4><table>
+<thead>
+<tr>
+<th align="left">配置项</th>
+<th align="left">规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">最大实例数</td>
+<td align="left">108</td>
+</tr>
+<tr>
+<td align="left">最小实例数</td>
+<td align="left">2</td>
+</tr>
+<tr>
+<td align="left">伸缩策略</td>
+<td align="left">基于资源利用率自动伸缩</td>
+</tr>
+</tbody></table>
+<h4 id="1-6-1-3-节点规格说明"><a href="#1-6-1-3-节点规格说明" class="headerlink" title="1.6.1.3 节点规格说明"></a>1.6.1.3 节点规格说明</h4><table>
+<thead>
+<tr>
+<th align="left">规格</th>
+<th align="left">vCPU</th>
+<th align="left">内存</th>
+<th align="left">适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">ecs.u2a-c1m2.2xlarge</td>
+<td align="left">8核</td>
+<td align="left">16GB</td>
+<td align="left">计算密集型</td>
+</tr>
+<tr>
+<td align="left">ecs.e-c1m2.2xlarge</td>
+<td align="left">8核</td>
+<td align="left">16GB</td>
+<td align="left">通用型</td>
+</tr>
+<tr>
+<td align="left">ecs.u1-c1m2.2xlarge</td>
+<td align="left">8核</td>
+<td align="left">16GB</td>
+<td align="left">经济型</td>
+</tr>
+</tbody></table>
+<h3 id="1-6-2-工作负载配置"><a href="#1-6-2-工作负载配置" class="headerlink" title="1.6.2 工作负载配置"></a>1.6.2 工作负载配置</h3><blockquote>
+<p><strong>HPA配置说明</strong>：所有Deployment的HPA最大副本数设置为 <strong>50个</strong>。</p>
+</blockquote>
+<h4 id="1-6-2-1-无状态服务资源分配"><a href="#1-6-2-1-无状态服务资源分配" class="headerlink" title="1.6.2.1 无状态服务资源分配"></a>1.6.2.1 无状态服务资源分配</h4><table>
+<thead>
+<tr>
+<th align="left">服务名称</th>
+<th align="left">副本数</th>
+<th align="left">CPU请求</th>
+<th align="left">CPU限制</th>
+<th align="left">内存请求</th>
+<th align="left">内存限制</th>
+<th align="left">优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">etms-gateway</td>
+<td align="left">35</td>
+<td align="left">250m</td>
+<td align="left">600m</td>
+<td align="left">2,512Mi</td>
+<td align="left">3,096Mi</td>
+<td align="left">P0-核心</td>
+</tr>
+<tr>
+<td align="left">etms-web</td>
+<td align="left">50</td>
+<td align="left">330m</td>
+<td align="left">810m</td>
+<td align="left">330Mi</td>
+<td align="left">520Mi</td>
+<td align="left">P0-核心</td>
+</tr>
+<tr>
+<td align="left">etms-system</td>
+<td align="left">30</td>
+<td align="left">2核</td>
+<td align="left">4核</td>
+<td align="left">5,590Mi</td>
+<td align="left">5,590Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-person</td>
+<td align="left">30</td>
+<td align="left">670m</td>
+<td align="left">1,430m</td>
+<td align="left">7,590Mi</td>
+<td align="left">7,590Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-train</td>
+<td align="left">25</td>
+<td align="left">1核</td>
+<td align="left">2,500m</td>
+<td align="left">5,310Mi</td>
+<td align="left">5,310Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-project</td>
+<td align="left">20</td>
+<td align="left">2,520m</td>
+<td align="left">5,040m</td>
+<td align="left">7,507Mi</td>
+<td align="left">8,024Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-statistic</td>
+<td align="left">20</td>
+<td align="left">2,970m</td>
+<td align="left">4核</td>
+<td align="left">9,290Mi</td>
+<td align="left">9,290Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-course</td>
+<td align="left">15</td>
+<td align="left">2,670m</td>
+<td align="left">4,800m</td>
+<td align="left">6,520Mi</td>
+<td align="left">6,820Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-resource</td>
+<td align="left">12</td>
+<td align="left">940m</td>
+<td align="left">1,400m</td>
+<td align="left">4,100Mi</td>
+<td align="left">5,270Mi</td>
+<td align="left">P2-普通</td>
+</tr>
+<tr>
+<td align="left">etms-auth</td>
+<td align="left">10</td>
+<td align="left">1,520m</td>
+<td align="left">2核</td>
+<td align="left">2,040Mi</td>
+<td align="left">2,560Mi</td>
+<td align="left">P1-重要</td>
+</tr>
+<tr>
+<td align="left">etms-operation</td>
+<td align="left">10</td>
+<td align="left">670m</td>
+<td align="left">1,330m</td>
+<td align="left">4Gi</td>
+<td align="left">4,560Mi</td>
+<td align="left">P2-普通</td>
+</tr>
+<tr>
+<td align="left">seata-server</td>
+<td align="left">10</td>
+<td align="left">270m</td>
+<td align="left">-</td>
+<td align="left">1,150Mi</td>
+<td align="left">1,150Mi</td>
+<td align="left">P2-普通</td>
+</tr>
+<tr>
+<td align="left">kkfileview</td>
+<td align="left">4</td>
+<td align="left">40m</td>
+<td align="left">-</td>
+<td align="left">1,630Mi</td>
+<td align="left">3,260Mi</td>
+<td align="left">P3-低</td>
+</tr>
+<tr>
+<td align="left">etms-job</td>
+<td align="left">1</td>
+<td align="left">50m</td>
+<td align="left">-</td>
+<td align="left">950Mi</td>
+<td align="left">1,370Mi</td>
+<td align="left">P2-普通</td>
+</tr>
+<tr>
+<td align="left">etms-xxl-job-admin</td>
+<td align="left">1</td>
+<td align="left">40m</td>
+<td align="left">-</td>
+<td align="left">680Mi</td>
+<td align="left">1,360Mi</td>
+<td align="left">P2-普通</td>
+</tr>
+<tr>
+<td align="left">etms-polyvweb</td>
+<td align="left">0</td>
+<td align="left">40m</td>
+<td align="left">-</td>
+<td align="left">330Mi</td>
+<td align="left">-</td>
+<td align="left">P3-低</td>
+</tr>
+</tbody></table>
+<h4 id="1-6-2-2-资源汇总"><a href="#1-6-2-2-资源汇总" class="headerlink" title="1.6.2.2 资源汇总"></a>1.6.2.2 资源汇总</h4><table>
+<thead>
+<tr>
+<th align="left">资源类型</th>
+<th align="left">总请求量</th>
+<th align="left">总限制量</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CPU请求</td>
+<td align="left">~53 核</td>
+<td align="left">-</td>
+<td align="left">所有Pod CPU请求总和</td>
+</tr>
+<tr>
+<td align="left">CPU限制</td>
+<td align="left">-</td>
+<td align="left">~96 核</td>
+<td align="left">所有Pod CPU限制总和</td>
+</tr>
+<tr>
+<td align="left">内存请求</td>
+<td align="left">~145 Gi</td>
+<td align="left">-</td>
+<td align="left">所有Pod内存请求总和</td>
+</tr>
+<tr>
+<td align="left">内存限制</td>
+<td align="left">-</td>
+<td align="left">~160 Gi</td>
+<td align="left">所有Pod内存限制总和</td>
+</tr>
+<tr>
+<td align="left">总副本数</td>
+<td align="left">268</td>
+<td align="left">-</td>
+<td align="left">当前运行Pod总数</td>
+</tr>
+</tbody></table>
+<h3 id="1-6-3-JVM参数配置"><a href="#1-6-3-JVM参数配置" class="headerlink" title="1.6.3 JVM参数配置"></a>1.6.3 JVM参数配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs bash">[<br>  <span class="hljs-string">&quot;java&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:+CrashOnOutOfMemoryError&quot;</span>,<br>  <span class="hljs-string">&quot;-Djava.security.egd=file:/dev/./urandom&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:+UseContainerSupport&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MaxRAMPercentage=60.0&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:InitialRAMPercentage=50.0&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MinRAMPercentage=50.0&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MaxDirectMemorySize=512m&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MetaspaceSize=512m&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MaxMetaspaceSize=512m&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:ReservedCodeCacheSize=256m&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:+UseG1GC&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:MaxGCPauseMillis=200&quot;</span>,<br>  <span class="hljs-string">&quot;-XX:+DisableExplicitGC&quot;</span>,<br>  <span class="hljs-string">&quot;-jar&quot;</span>,<br>  <span class="hljs-string">&quot;app.jar&quot;</span><br>]<br></code></pre></td></tr></table></figure>
+
+<h4 id="1-6-3-1-JVM参数说明"><a href="#1-6-3-1-JVM参数说明" class="headerlink" title="1.6.3.1 JVM参数说明"></a>1.6.3.1 JVM参数说明</h4><table>
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">MaxRAMPercentage</td>
+<td align="left">60.0%</td>
+<td align="left">JVM最大堆内存占容器内存的60%</td>
+</tr>
+<tr>
+<td align="left">InitialRAMPercentage</td>
+<td align="left">50.0%</td>
+<td align="left">JVM初始堆内存占容器内存的50%</td>
+</tr>
+<tr>
+<td align="left">MinRAMPercentage</td>
+<td align="left">50.0%</td>
+<td align="left">JVM最小堆内存占容器内存的50%</td>
+</tr>
+<tr>
+<td align="left">MaxDirectMemorySize</td>
+<td align="left">512m</td>
+<td align="left">最大直接内存</td>
+</tr>
+<tr>
+<td align="left">MetaspaceSize</td>
+<td align="left">512m</td>
+<td align="left">元空间初始大小</td>
+</tr>
+<tr>
+<td align="left">MaxMetaspaceSize</td>
+<td align="left">512m</td>
+<td align="left">元空间最大大小</td>
+</tr>
+<tr>
+<td align="left">ReservedCodeCacheSize</td>
+<td align="left">256m</td>
+<td align="left">代码缓存大小</td>
+</tr>
+<tr>
+<td align="left">GC算法</td>
+<td align="left">G1GC</td>
+<td align="left">低延迟垃圾收集器</td>
+</tr>
+<tr>
+<td align="left">MaxGCPauseMillis</td>
+<td align="left">200</td>
+<td align="left">GC最大暂停时间目标</td>
+</tr>
+</tbody></table>
+<h4 id="1-6-3-2-JVM配置最佳实践"><a href="#1-6-3-2-JVM配置最佳实践" class="headerlink" title="1.6.3.2 JVM配置最佳实践"></a>1.6.3.2 JVM配置最佳实践</h4><ol>
+<li><strong>堆内存设置</strong>：使用<code>-XX:MaxRAMPercentage</code>而非固定值，适应不同容器规格</li>
+<li><strong>OOM保护</strong>：<code>-XX:+CrashOnOutOfMemoryError</code>确保OOM时快速失败，便于监控发现</li>
+<li><strong>GC选择</strong>：G1GC适合大堆内存，200ms暂停时间目标平衡吞吐和延迟</li>
+<li><strong>直接内存限制</strong>：512m限制防止Netty等组件过度使用直接内存</li>
+</ol>
+<hr>
+<h2 id="1-7-容量规划指南"><a href="#1-7-容量规划指南" class="headerlink" title="1.7 容量规划指南"></a>1.7 容量规划指南</h2><h3 id="1-7-1-用户规模扩展矩阵"><a href="#1-7-1-用户规模扩展矩阵" class="headerlink" title="1.7.1 用户规模扩展矩阵"></a>1.7.1 用户规模扩展矩阵</h3><table>
+<thead>
+<tr>
+<th align="left">组件</th>
+<th align="left">30K用户</th>
+<th align="left">50K用户</th>
+<th align="left">100K用户</th>
+<th align="left">200K用户</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CLB带宽</td>
+<td align="left">2 Gbps</td>
+<td align="left">3 Gbps</td>
+<td align="left">6 Gbps</td>
+<td align="left">12 Gbps</td>
+</tr>
+<tr>
+<td align="left">MySQL主库</td>
+<td align="left">16C64G</td>
+<td align="left">32C128G</td>
+<td align="left">64C256G</td>
+<td align="left">128C512G</td>
+</tr>
+<tr>
+<td align="left">MySQL从库</td>
+<td align="left">3台</td>
+<td align="left">4~5台</td>
+<td align="left">6~8台</td>
+<td align="left">10~12台</td>
+</tr>
+<tr>
+<td align="left">Redis分片</td>
+<td align="left">4分片×2G</td>
+<td align="left">4~6分片×4G</td>
+<td align="left">8分片×8G</td>
+<td align="left">16分片×8G</td>
+</tr>
+<tr>
+<td align="left">ACK固定节点</td>
+<td align="left">20</td>
+<td align="left">30</td>
+<td align="left">50</td>
+<td align="left">80</td>
+</tr>
+<tr>
+<td align="left">ACK弹性上限</td>
+<td align="left">108</td>
+<td align="left">150</td>
+<td align="left">250</td>
+<td align="left">400</td>
+</tr>
+<tr>
+<td align="left">Gateway副本</td>
+<td align="left">35</td>
+<td align="left">50</td>
+<td align="left">80</td>
+<td align="left">120</td>
+</tr>
+<tr>
+<td align="left">Web副本</td>
+<td align="left">50</td>
+<td align="left">80</td>
+<td align="left">120</td>
+<td align="left">200</td>
+</tr>
+</tbody></table>
+<h3 id="1-7-2-成本优化建议"><a href="#1-7-2-成本优化建议" class="headerlink" title="1.7.2 成本优化建议"></a>1.7.2 成本优化建议</h3><h4 id="1-7-2-1-资源超卖率分析"><a href="#1-7-2-1-资源超卖率分析" class="headerlink" title="1.7.2.1 资源超卖率分析"></a>1.7.2.1 资源超卖率分析</h4><table>
+<thead>
+<tr>
+<th align="left">组件</th>
+<th align="left">请求资源</th>
+<th align="left">实际使用</th>
+<th align="left">超卖率</th>
+<th align="left">建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">MySQL</td>
+<td align="left">16C64G</td>
+<td align="left">CPU 12.88%</td>
+<td align="left">7.7:1</td>
+<td align="left">可降配</td>
+</tr>
+<tr>
+<td align="left">Redis</td>
+<td align="left">8GB内存</td>
+<td align="left">13.5%</td>
+<td align="left">7.4:1</td>
+<td align="left">可降配</td>
+</tr>
+<tr>
+<td align="left">ACK节点</td>
+<td align="left">320C 640G</td>
+<td align="left">-</td>
+<td align="left">-</td>
+<td align="left">需监控</td>
+</tr>
+</tbody></table>
+<h4 id="1-7-2-2-成本优化策略"><a href="#1-7-2-2-成本优化策略" class="headerlink" title="1.7.2.2 成本优化策略"></a>1.7.2.2 成本优化策略</h4><ol>
+<li><p><strong>弹性伸缩优化</strong></p>
+<ul>
+<li>设置合理的HPA触发阈值（CPU 70%，内存 80%）</li>
+<li>配置冷却时间防止频繁伸缩（扩容30s，缩容300s）</li>
+<li>预热机制：大型活动前提前扩容</li>
+</ul>
+</li>
+<li><p><strong>资源配置优化</strong></p>
+<ul>
+<li>使用<code>requests</code>和<code>limits</code>分离，允许适度超卖</li>
+<li>非核心服务可使用Burstable QoS</li>
+<li>定期review资源使用率，调整配额</li>
+</ul>
+</li>
+<li><p><strong>计费模式选择</strong></p>
+<ul>
+<li>固定节点：包年包月（节省30%+）</li>
+<li>弹性节点：按量付费+抢占式实例（节省60%+）</li>
+<li>Serverless组件：按量付费（MQ、函数计算）</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="1-8-监控与告警"><a href="#1-8-监控与告警" class="headerlink" title="1.8 监控与告警"></a>1.8 监控与告警</h2><h3 id="1-8-1-核心监控指标"><a href="#1-8-1-核心监控指标" class="headerlink" title="1.8.1 核心监控指标"></a>1.8.1 核心监控指标</h3><h4 id="1-8-1-1-基础设施层"><a href="#1-8-1-1-基础设施层" class="headerlink" title="1.8.1.1 基础设施层"></a>1.8.1.1 基础设施层</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">告警阈值</th>
+<th align="left">紧急阈值</th>
+<th align="left">响应动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">节点CPU</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩容&#x2F;排查</td>
+</tr>
+<tr>
+<td align="left">节点内存</td>
+<td align="left">&gt;80%</td>
+<td align="left">&gt;95%</td>
+<td align="left">扩容&#x2F;排查</td>
+</tr>
+<tr>
+<td align="left">磁盘使用率</td>
+<td align="left">&gt;80%</td>
+<td align="left">&gt;90%</td>
+<td align="left">清理&#x2F;扩容</td>
+</tr>
+<tr>
+<td align="left">网络带宽</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩容</td>
+</tr>
+</tbody></table>
+<h4 id="1-8-1-2-应用层"><a href="#1-8-1-2-应用层" class="headerlink" title="1.8.1.2 应用层"></a>1.8.1.2 应用层</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">告警阈值</th>
+<th align="left">紧急阈值</th>
+<th align="left">响应动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Pod重启次数</td>
+<td align="left">&gt;3次&#x2F;小时</td>
+<td align="left">&gt;10次&#x2F;小时</td>
+<td align="left">排查OOM&#x2F;健康检查</td>
+</tr>
+<tr>
+<td align="left">HPA副本数</td>
+<td align="left">&gt;80%最大值</td>
+<td align="left">&gt;95%最大值</td>
+<td align="left">扩大HPA上限</td>
+</tr>
+<tr>
+<td align="left">请求延迟P99</td>
+<td align="left">&gt;500ms</td>
+<td align="left">&gt;2000ms</td>
+<td align="left">性能优化</td>
+</tr>
+<tr>
+<td align="left">错误率</td>
+<td align="left">&gt;1%</td>
+<td align="left">&gt;5%</td>
+<td align="left">紧急排查</td>
+</tr>
+</tbody></table>
+<h4 id="1-8-1-3-数据库层"><a href="#1-8-1-3-数据库层" class="headerlink" title="1.8.1.3 数据库层"></a>1.8.1.3 数据库层</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">告警阈值</th>
+<th align="left">紧急阈值</th>
+<th align="left">响应动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">连接数使用率</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩大连接池&#x2F;优化慢查询</td>
+</tr>
+<tr>
+<td align="left">慢查询数</td>
+<td align="left">&gt;10&#x2F;分钟</td>
+<td align="left">&gt;50&#x2F;分钟</td>
+<td align="left">SQL优化</td>
+</tr>
+<tr>
+<td align="left">主从延迟</td>
+<td align="left">&gt;1s</td>
+<td align="left">&gt;5s</td>
+<td align="left">检查从库负载</td>
+</tr>
+<tr>
+<td align="left">死锁数</td>
+<td align="left">&gt;0</td>
+<td align="left">&gt;5</td>
+<td align="left">紧急排查</td>
+</tr>
+</tbody></table>
+<h4 id="1-8-1-4-缓存层"><a href="#1-8-1-4-缓存层" class="headerlink" title="1.8.1.4 缓存层"></a>1.8.1.4 缓存层</h4><table>
+<thead>
+<tr>
+<th align="left">指标</th>
+<th align="left">告警阈值</th>
+<th align="left">紧急阈值</th>
+<th align="left">响应动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">内存使用率</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩容&#x2F;清理过期key</td>
+</tr>
+<tr>
+<td align="left">CPU使用率</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩容&#x2F;优化大key</td>
+</tr>
+<tr>
+<td align="left">连接数使用率</td>
+<td align="left">&gt;70%</td>
+<td align="left">&gt;90%</td>
+<td align="left">扩大连接池</td>
+</tr>
+<tr>
+<td align="left">缓存命中率</td>
+<td align="left">&lt;90%</td>
+<td align="left">&lt;80%</td>
+<td align="left">优化缓存策略</td>
+</tr>
+</tbody></table>
+<h3 id="1-8-2-大型活动保障Checklist"><a href="#1-8-2-大型活动保障Checklist" class="headerlink" title="1.8.2 大型活动保障Checklist"></a>1.8.2 大型活动保障Checklist</h3><h4 id="1-8-2-1-活动前-T-7天"><a href="#1-8-2-1-活动前-T-7天" class="headerlink" title="1.8.2.1 活动前 (T-7天)"></a>1.8.2.1 活动前 (T-7天)</h4><ul>
+<li><input disabled="" type="checkbox"> 完成容量评估和资源预估</li>
+<li><input disabled="" type="checkbox"> 提前扩容核心服务至预估峰值的1.5倍</li>
+<li><input disabled="" type="checkbox"> 验证弹性伸缩策略和告警配置</li>
+<li><input disabled="" type="checkbox"> 完成全链路压测</li>
+<li><input disabled="" type="checkbox"> 准备回滚方案和降级策略</li>
+<li><input disabled="" type="checkbox"> 通知相关团队值班安排</li>
+</ul>
+<h4 id="1-8-2-2-活动前-T-1天"><a href="#1-8-2-2-活动前-T-1天" class="headerlink" title="1.8.2.2 活动前 (T-1天)"></a>1.8.2.2 活动前 (T-1天)</h4><ul>
+<li><input disabled="" type="checkbox"> 确认所有扩容完成</li>
+<li><input disabled="" type="checkbox"> 检查监控告警通道正常</li>
+<li><input disabled="" type="checkbox"> 验证数据库备份可用</li>
+<li><input disabled="" type="checkbox"> 确认限流&#x2F;降级开关可操作</li>
+<li><input disabled="" type="checkbox"> 准备应急联系人清单</li>
+</ul>
+<h4 id="1-8-2-3-活动中"><a href="#1-8-2-3-活动中" class="headerlink" title="1.8.2.3 活动中"></a>1.8.2.3 活动中</h4><ul>
+<li><input disabled="" type="checkbox"> 实时监控核心指标</li>
+<li><input disabled="" type="checkbox"> 关注弹性伸缩触发情况</li>
+<li><input disabled="" type="checkbox"> 监控数据库慢查询和锁等待</li>
+<li><input disabled="" type="checkbox"> 关注错误率和延迟变化</li>
+<li><input disabled="" type="checkbox"> 保持通讯畅通</li>
+</ul>
+<h4 id="1-8-2-4-活动后-T-1天"><a href="#1-8-2-4-活动后-T-1天" class="headerlink" title="1.8.2.4 活动后 (T+1天)"></a>1.8.2.4 活动后 (T+1天)</h4><ul>
+<li><input disabled="" type="checkbox"> 分析峰值期间资源使用情况</li>
+<li><input disabled="" type="checkbox"> 记录异常事件和处理过程</li>
+<li><input disabled="" type="checkbox"> 逐步缩容至日常配置</li>
+<li><input disabled="" type="checkbox"> 完成活动复盘文档</li>
+<li><input disabled="" type="checkbox"> 更新容量规划模型</li>
+</ul>
+<hr>
+<h2 id="1-9-最佳实践总结"><a href="#1-9-最佳实践总结" class="headerlink" title="1.9 最佳实践总结"></a>1.9 最佳实践总结</h2><h3 id="1-9-1-架构设计原则"><a href="#1-9-1-架构设计原则" class="headerlink" title="1.9.1 架构设计原则"></a>1.9.1 架构设计原则</h3><ol>
+<li><strong>无状态化</strong>：应用服务无状态，便于水平扩展</li>
+<li><strong>读写分离</strong>：数据库主从分离，读请求分散到从库</li>
+<li><strong>缓存优先</strong>：热点数据缓存，降低数据库压力</li>
+<li><strong>异步解耦</strong>：非核心流程异步化，消息队列削峰</li>
+<li><strong>弹性伸缩</strong>：基于指标自动扩缩容，应对流量波动</li>
+</ol>
+<h3 id="1-9-2-性能优化要点"><a href="#1-9-2-性能优化要点" class="headerlink" title="1.9.2 性能优化要点"></a>1.9.2 性能优化要点</h3><ol>
+<li><p><strong>数据库优化</strong></p>
+<ul>
+<li>索引优化：覆盖索引、联合索引</li>
+<li>查询优化：避免SELECT *、分页优化</li>
+<li>连接池调优：合理设置连接数和超时</li>
+</ul>
+</li>
+<li><p><strong>缓存优化</strong></p>
+<ul>
+<li>缓存预热：活动前提前加载热点数据</li>
+<li>过期策略：合理设置TTL，避免缓存雪崩</li>
+<li>大Key治理：监控大Key，拆分或压缩</li>
+</ul>
+</li>
+<li><p><strong>应用优化</strong></p>
+<ul>
+<li>JVM调优：堆内存、GC参数、线程池</li>
+<li>连接池优化：HTTP连接池、数据库连接池</li>
+<li>异步化：CompletableFuture、响应式编程</li>
+</ul>
+</li>
+</ol>
+<h3 id="1-9-3-高可用保障"><a href="#1-9-3-高可用保障" class="headerlink" title="1.9.3 高可用保障"></a>1.9.3 高可用保障</h3><ol>
+<li><strong>多可用区部署</strong>：跨AZ部署，避免单点故障</li>
+<li><strong>熔断降级</strong>：Sentinel&#x2F;Hystrix熔断，保护核心链路</li>
+<li><strong>限流控制</strong>：网关层限流，防止流量冲击</li>
+<li><strong>灰度发布</strong>：金丝雀发布，降低发布风险</li>
+<li><strong>故障演练</strong>：定期混沌工程演练，验证容灾能力</li>
+</ol>
+<hr>
+<h2 id="1-10-附录"><a href="#1-10-附录" class="headerlink" title="1.10 附录"></a>1.10 附录</h2><h3 id="1-10-1-术语表"><a href="#1-10-1-术语表" class="headerlink" title="1.10.1 术语表"></a>1.10.1 术语表</h3><table>
+<thead>
+<tr>
+<th align="left">术语</th>
+<th align="left">全称</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CLB</td>
+<td align="left">Cloud Load Balancer</td>
+<td align="left">阿里云负载均衡服务</td>
+</tr>
+<tr>
+<td align="left">ACK</td>
+<td align="left">Alibaba Cloud Container Service for Kubernetes</td>
+<td align="left">阿里云Kubernetes服务</td>
+</tr>
+<tr>
+<td align="left">MSE</td>
+<td align="left">Microservices Engine</td>
+<td align="left">阿里云微服务引擎</td>
+</tr>
+<tr>
+<td align="left">HPA</td>
+<td align="left">Horizontal Pod Autoscaler</td>
+<td align="left">Kubernetes水平Pod自动伸缩</td>
+</tr>
+<tr>
+<td align="left">CPS</td>
+<td align="left">Connections Per Second</td>
+<td align="left">每秒新建连接数</td>
+</tr>
+<tr>
+<td align="left">QPS</td>
+<td align="left">Queries Per Second</td>
+<td align="left">每秒查询数</td>
+</tr>
+<tr>
+<td align="left">TPS</td>
+<td align="left">Transactions Per Second</td>
+<td align="left">每秒事务数</td>
+</tr>
+<tr>
+<td align="left">RDS</td>
+<td align="left">Relational Database Service</td>
+<td align="left">关系型数据库服务</td>
+</tr>
+<tr>
+<td align="left">PCU</td>
+<td align="left">PolarDB Capacity Unit</td>
+<td align="left">PolarDB计算单元</td>
+</tr>
+</tbody></table>
+<h3 id="1-10-2-参考配置模板"><a href="#1-10-2-参考配置模板" class="headerlink" title="1.10.2 参考配置模板"></a>1.10.2 参考配置模板</h3><h4 id="1-10-2-1-MySQL最小高可用配置"><a href="#1-10-2-1-MySQL最小高可用配置" class="headerlink" title="1.10.2.1 MySQL最小高可用配置"></a>1.10.2.1 MySQL最小高可用配置</h4><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-string">主库:</span> <span class="hljs-number">4</span><span class="hljs-string">核8GB</span> <span class="hljs-string">×</span> <span class="hljs-number">1</span><br><span class="hljs-string">从库:</span> <span class="hljs-number">4</span><span class="hljs-string">核8GB</span> <span class="hljs-string">×</span> <span class="hljs-number">2</span><br><span class="hljs-string">存储:</span> <span class="hljs-string">SSD</span> <span class="hljs-string">500GB</span><br><span class="hljs-string">备份:</span> <span class="hljs-string">自动备份</span> <span class="hljs-number">7</span><span class="hljs-string">天</span><br></code></pre></td></tr></table></figure>
+
+<h4 id="1-10-2-2-Redis最小集群配置"><a href="#1-10-2-2-Redis最小集群配置" class="headerlink" title="1.10.2.2 Redis最小集群配置"></a>1.10.2.2 Redis最小集群配置</h4><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-string">架构:</span> <span class="hljs-number">2</span><span class="hljs-string">主2从</span> <span class="hljs-bullet">-</span> <span class="hljs-number">2</span><span class="hljs-string">分片</span><br><span class="hljs-string">单分片:</span> <span class="hljs-string">1GB内存,</span> <span class="hljs-string">64MB/s带宽</span><br><span class="hljs-string">最大连接数:</span> <span class="hljs-number">50</span><span class="hljs-string">,000</span><br></code></pre></td></tr></table></figure>
+
+<h4 id="1-10-2-3-ACK最小生产配置"><a href="#1-10-2-3-ACK最小生产配置" class="headerlink" title="1.10.2.3 ACK最小生产配置"></a>1.10.2.3 ACK最小生产配置</h4><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-string">固定节点:</span> <span class="hljs-number">3</span><span class="hljs-string">台</span> <span class="hljs-string">(ecs.e-c1m2.xlarge)</span><br><span class="hljs-string">弹性上限:</span> <span class="hljs-number">10</span><span class="hljs-string">台</span><br><span class="hljs-string">HPA最大副本:</span> <span class="hljs-number">10</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="1-10-3-变更记录"><a href="#1-10-3-变更记录" class="headerlink" title="1.10.3 变更记录"></a>1.10.3 变更记录</h3><table>
+<thead>
+<tr>
+<th align="left">版本</th>
+<th align="left">日期</th>
+<th align="left">变更内容</th>
+<th align="left">作者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">v1.0</td>
+<td align="left">2026-03-29</td>
+<td align="left">初始版本，记录26K用户并发配置</td>
+<td align="left">fcs</td>
+</tr>
+</tbody></table>
+<hr>
+<blockquote>
+<p><strong>文档维护说明</strong>：本文档应随着系统架构演进和业务规模变化持续更新。每次大型活动后，应根据实际数据更新容量规划模型和最佳实践建议。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91/" class="category-chain-item">运维开发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E9%AB%98%E5%B9%B6%E5%8F%91/">#高并发</a>
+      
+        <a href="/tags/%E9%98%BF%E9%87%8C%E4%BA%91/">#阿里云</a>
+      
+        <a href="/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">#架构设计</a>
+      
+        <a href="/tags/%E5%AE%B9%E9%87%8F%E8%A7%84%E5%88%92/">#容量规划</a>
+      
+        <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">#性能优化</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>阿里云大规模并发架构配置与容量规划指南</div>
+      <div>https://alleyf.github.io/2026/03/14ebc36dd7fa.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年3月29日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月30日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/04/c2641c30bff0.html" title="">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile"></span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/03/40ba42d49cd7.html" title="">
+                        <span class="hidden-mobile"></span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2026/03/14ebc36dd7fa.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

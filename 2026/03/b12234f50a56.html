@@ -1,0 +1,1053 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="0.1 Bean0.1.1 线程安全性严格来说：非线程安全Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在某种程度上说 Spring 的单例 bean 是线程安全的。   Spring 框架中有一个@Scope 注解，默认的值就是 singleton，单例的。因为一般在 spring 的 bean 的中都是注入无状态的对象，没有线程安全问题，如果在 bea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spring">
+<meta property="og:url" content="https://alleyf.github.io/2026/03/b12234f50a56.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="0.1 Bean0.1.1 线程安全性严格来说：非线程安全Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在某种程度上说 Spring 的单例 bean 是线程安全的。   Spring 框架中有一个@Scope 注解，默认的值就是 singleton，单例的。因为一般在 spring 的 bean 的中都是注入无状态的对象，没有线程安全问题，如果在 bea">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/300.webp?random=202603082256">
+<meta property="article:published_time" content="2026-03-08T14:56:01.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:45:02.157Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="Spring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/300.webp?random=202603082256">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>Spring - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Spring"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-03-08 22:56" pubdate>
+          2026年3月8日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.7k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          40 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">Spring</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="0-1-Bean"><a href="#0-1-Bean" class="headerlink" title="0.1 Bean"></a>0.1 Bean</h2><h3 id="0-1-1-线程安全性"><a href="#0-1-1-线程安全性" class="headerlink" title="0.1.1 线程安全性"></a>0.1.1 线程安全性</h3><p>严格来说：非线程安全<br>Spring bean 并没有可变的状态(比如 Service 类和 DAO 类)，所以在某种程度上说 Spring 的单例 bean 是线程安全的。</p>
+<p><img src="http://img.fcs.cloudns.ch/pics/20260308000828000.png" srcset="/img/loading.gif" lazyload alt="image.png|500"></p>
+<blockquote>
+<p>Spring 框架中有一个@Scope 注解，默认的值就是 singleton，单例的。<br>因为一般在 spring 的 bean 的中都是注入无状态的对象，没有线程安全问题，如果在 bean 中定义了可修改的成员变量，是要考虑线程安全问题的，可以使用多例或者加锁来解决</p>
+</blockquote>
+<h3 id="0-1-2-生命周期"><a href="#0-1-2-生命周期" class="headerlink" title="0.1.2 生命周期"></a>0.1.2 生命周期</h3><p><img src="http://img.fcs.cloudns.ch/pics/20260308135138344.png" srcset="/img/loading.gif" lazyload alt="image.png"></p>
+<ol>
+<li>通过 BeanDefinition 获取 bean 的定义信息</li>
+<li>调用构造函数实例化 bean（反射实例化对象）</li>
+<li>bean 的依赖注入（bean 注入和非非 bean 属性的注入）</li>
+<li>处理 Aware 接口(BeanNameAware #getBeanName 、BeanFactoryAware #getBeanFactory 、ApplicationContextAware #getApplicationContext )</li>
+<li>Bean 的后置处理器 BeanPostProcessor-前置（PostProcessorBeforeInitialization）</li>
+<li>初始化方法(InitializingBean、init-method)</li>
+<li>Bean 的后置处理器 BeanPostProcessor-后置（PostProcessorAfterInitialization）</li>
+<li>销毁 bean（先执行@PreDestroy 注解的方法，再标记 bean 销毁，并不是立即销毁）</li>
+</ol>
+<h2 id="0-2-AOP"><a href="#0-2-AOP" class="headerlink" title="0.2 AOP"></a>0.2 AOP</h2><p>AOP 称为面向切面编程，用于将那些与业务无关，但却对多个对象产生影响的公共行为和逻辑，抽取并封装为一个可重用的模块，这个模块被命名为“切面”（Aspect），减少系统中的重复代码，降低了模块间的耦合度，同时提高了系统的可维护性。</p>
+<p>常见场景：<br>记录操作日志<br>缓存处理<br>Spring 中内置的事务处理</p>
+<p><img src="http://img.fcs.cloudns.ch/pics/20260308002129182.png" srcset="/img/loading.gif" lazyload alt="image.png"></p>
+<h2 id="0-3-Spring-事务"><a href="#0-3-Spring-事务" class="headerlink" title="0.3 Spring 事务"></a>0.3 Spring 事务</h2><p>其本质是通过 AOP 功能，对方法前后进行拦截，在执行方法之前开启事务，在执行完目标方法之后根据执行情况提交或者回滚事务。</p>
+<p>Spring 支持编程式事务管理和声明式事务管理两种方式。</p>
+<ul>
+<li>编程式事务控制：需使用 TransactionTemplate&#x2F;TransactionManager 来进行实现，对业务代码有侵入性，项目中很少使用</li>
+<li>声明式事务管理：声明式事务管理建立在 AOP 之上的。其本质是通过 AOP 功能，对方法前后进行拦截，将事务处理的功能编织到拦截的方法中，也就是在目标方法开始之前加入一个事务，在执行完目标方法之后根据执行情况提交或者回滚事务。</li>
+</ul>
+<p><img src="http://img.fcs.cloudns.ch/pics/20260308002705258.png" srcset="/img/loading.gif" lazyload alt="image.png"></p>
+<h3 id="0-3-1-事务失效"><a href="#0-3-1-事务失效" class="headerlink" title="0.3.1 事务失效"></a>0.3.1 事务失效</h3><ul>
+<li>异常捕获处理</li>
+<li>抛出检查异常</li>
+<li>非 public 方法（无法被 AOP 动态代理）</li>
+<li>内部调用（无法被 AOP 动态代理）</li>
+<li>异步</li>
+</ul>
+<h2 id="0-4-循环引用"><a href="#0-4-循环引用" class="headerlink" title="0.4 循环引用"></a>0.4 循环引用</h2><ol>
+<li>循环依赖：循环依赖其实就是循环引 I 用，也就是两个或两个以上的 bean 互相持有对方，最终形成闭环。比如 A 依赖于 B，B 依赖于 A</li>
+<li>循环依赖在 spring 中是允许存在，spring 框架依据三级缓存已经解决了大部分的循环依赖<ul>
+<li>一级缓存：单例池，缓存已经经历了完整的生命周期，已经初始化完成的 bean 对象</li>
+<li>二级缓存：缓存早期的 bean 对象（生命周期还没走完）</li>
+<li>三级缓存：缓存的是 objectFactory，表示对象工厂，用来创建某个对象的</li>
+</ul>
+</li>
+</ol>
+<p><img src="http://img.fcs.cloudns.ch/pics/20260308141220143.png" srcset="/img/loading.gif" lazyload alt="image.png"></p>
+<h3 id="0-4-1-三级缓存解决循环依赖"><a href="#0-4-1-三级缓存解决循环依赖" class="headerlink" title="0.4.1 三级缓存解决循环依赖"></a>0.4.1 三级缓存解决循环依赖</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java">Spring解决循环依赖是通过三级缓存，对应的三级缓存如下所示：<br><span class="hljs-comment">//单实例对象注册器</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">DefaultSingletonBeanRegistry</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">SimpleAliasRegistry</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">SingletonBeanRegistry</span> &#123;<br><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">int</span> <span class="hljs-variable">SUPPRESSED_EXCEPTIONS_LIMIT</span> <span class="hljs-operator">=</span> <span class="hljs-number">100</span>;<br><span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> Map&lt;String, Object&gt; singletonObjects = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ConcurrentHashMap</span>(<span class="hljs-number">256</span>); 一级缓存<br><span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> Map&lt;String, ObjectFactory&lt;?&gt;&gt; singletonFactories = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>(<span class="hljs-number">16</span>); 三级缓存<br><span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> Map&lt;String, Object&gt; earlySingletonObjects = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ConcurrentHashMap</span>(<span class="hljs-number">16</span>); 二级缓存<br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>缓存名称</th>
+<th>源码名称</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一级缓存</td>
+<td>singletonObjects</td>
+<td>单例池，缓存已经经历了完整的生命周期，已经初始化完成的 bean 对象</td>
+</tr>
+<tr>
+<td>二级缓存</td>
+<td>earlySingletonObjects</td>
+<td>缓存早期的 bean 对象（生命周期还没走完）</td>
+</tr>
+<tr>
+<td>三级缓存</td>
+<td>singletonFactories</td>
+<td>缓存的是 ObjectFactory，表示对象工厂，用来创建某个对象的</td>
+</tr>
+</tbody></table>
+<h3 id="0-4-2-二级缓存流程图"><a href="#0-4-2-二级缓存流程图" class="headerlink" title="0.4.2 二级缓存流程图"></a>0.4.2 二级缓存流程图</h3><blockquote>
+<p>无法解决代理对象的循环依赖问题</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308152936966.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="0-4-3-三级缓存流程图"><a href="#0-4-3-三级缓存流程图" class="headerlink" title="0.4.3 三级缓存流程图"></a>0.4.3 三级缓存流程图</h3><p><img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308151857287.png" srcset="/img/loading.gif" lazyload></p>
+<blockquote>
+<p>三级缓存可以解决<strong>初始化中的循环依赖</strong>，无法解决<strong>构造器中的循环依赖</strong>；<br>构造器循环依赖可以通过 <strong>@Lazy 懒&#x2F;延迟加载</strong> 解决，属性 Bean 被使用时再创建。</p>
+</blockquote>
+<h2 id="0-5-SpringMVC"><a href="#0-5-SpringMVC" class="headerlink" title="0.5 SpringMVC"></a>0.5 SpringMVC</h2><h3 id="0-5-1-执行流程"><a href="#0-5-1-执行流程" class="headerlink" title="0.5.1 执行流程"></a>0.5.1 执行流程</h3><h4 id="0-5-1-1-视图阶段（老-I-日-JSP-等）"><a href="#0-5-1-1-视图阶段（老-I-日-JSP-等）" class="headerlink" title="0.5.1.1 视图阶段（老 I 日 JSP 等）"></a>0.5.1.1 视图阶段（老 I 日 JSP 等）</h4><p>四个核心组件： <code>DispatcherServlet（前端控制器）、 HandlerMapping（处理器映射器）、 HandlerAdapter (处理器适配器)、ViewReslover（视图解析器）</code></p>
+<ol>
+<li>用户发送出请求到前端控制器 DispatcherServlet</li>
+<li>DispatcherServlet 收到请求调用 HandlerMapping（处理器映射器）</li>
+<li>HandlerMapping 找到具体的处理器，生成处理器对象及处理器拦截器(如果有)，再一起返回给 DispatcherServlet。</li>
+<li>DispatcherServlet 调用 HandlerAdapter (处理器适配器)</li>
+<li>HandlerAdapter 经过适配调用具体的处理器(Handler&#x2F;Controller)</li>
+<li>Controller 执行完成返回 ModelAndView 对象</li>
+<li>HandlerAdapter 将 Controller 执行结果 ModelAndView 返回给 DispatcherServlet</li>
+<li>DispatcherServlet 将 ModelAndView 传给 ViewReslover（视图解析器）</li>
+<li>ViewReslover 解析后返回具体 View（视图）</li>
+<li>DispatcherServlet 根据 View 进行渲染视图（即将模型数据填充至视图中）</li>
+<li>DispatcherServlet 响应用户</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163029940.png" srcset="/img/loading.gif" lazyload alt="237|800"></p>
+<h4 id="0-5-1-2-前后端分离阶段（接口开发，异步）"><a href="#0-5-1-2-前后端分离阶段（接口开发，异步）" class="headerlink" title="0.5.1.2 前后端分离阶段（接口开发，异步）"></a>0.5.1.2 前后端分离阶段（接口开发，异步）</h4><blockquote>
+<p>去除了 ViewReslover（视图解析器），经过转换直接返回 json 响应</p>
+</blockquote>
+<ol>
+<li>用户发送出请求到前端控制器 DispatcherServlet</li>
+<li>DispatcherServlet 收到请求调用 HandlerMapping（处理器映射器）</li>
+<li>HandlerMapping 找到具体的处理器，生成处理器对象及处理器拦截器(如果有)，再一起返回给 DispatcherServlet.</li>
+<li>DispatcherServlet 调用 HandlerAdapter （处理器适配器）</li>
+<li>HandlerAdapter 经过适配调用具体的处理器（Handler&#x2F;Controller）</li>
+<li>方法上添加了@ResponseBody</li>
+<li>通过 HttpMessageConverter 来返回结果转换为 JSON 并响应</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/Alleyf/PictureMap/main/blog/20260308163706891.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="0-6-SpringBoot自动配置"><a href="#0-6-SpringBoot自动配置" class="headerlink" title="0.6 SpringBoot自动配置"></a>0.6 SpringBoot自动配置</h2><ol>
+<li>在SpringBoot项目中的引l导类上有一个注解@SpringBootApplication，这个注解是对三个注解进行了封装，分别是：<br><strong>@SpringBootConfiguration</strong><br><strong>@EnableAutoConfiguration</strong><br><strong>@ComponentScan</strong></li>
+<li>其中@EnableAutoConfiguration是实现自动化配置的核心注解。该注解通过 <em>@lmport注解导入对应的配置选择器</em> 。内部就是读取了该项目和该项目引用的Jar包的的classpath路径下<em>META-INF&#x2F;spring.factories</em>文件中的所配置的类的全类名。在这些配置类中所定义的Bean会根据条件注解所指定的条件来决定是否需要将其导入到Spring容器中。</li>
+<li>条件判断会有像 <em>@ConditionalOnClass</em> 这样的注解，判断是否有对应的class文件，如果有则加载该类，把这个配置类的所有的Bean放入spring容器中使用。</li>
+</ol>
+<blockquote>
+<p><strong>AutoConfigurationImportSelector</strong> 是 Spring Boot “约定优于配置”理念的实现者。它负责扫描、筛选并最终导入满足条件的配置类，从而极大地简化了 Spring 应用的初始搭建和开发过程。</p>
+</blockquote>
+<p>@<code>SpringBootApplication</code><br>    - @<code>SpringBootConfiguration</code>：该注解与@Configuration注解作用相同，用来声明当前也是一个配置类。<br>    - @<code>ComponentScan</code>：组件扫描，默认扫描当前引导类所在包及其子包。<br>    - @<code>EnableAutoConfiguration</code>：SpringBoot实现自动化配置的核心注解。<br>        - @Import({<code>AutoConfigurationImportSelector</code>.class})：根据一定的条件Condition条件注解的条件决定是否导入<code>META-INF/spring.factories</code>到Spring容器中</p>
+<h2 id="0-7-Spring-SpringMVC-SpringBoot框架常见注解"><a href="#0-7-Spring-SpringMVC-SpringBoot框架常见注解" class="headerlink" title="0.7 Spring-SpringMVC-SpringBoot框架常见注解"></a>0.7 Spring-SpringMVC-SpringBoot框架常见注解</h2><h3 id="0-7-1-Spring常见注解"><a href="#0-7-1-Spring常见注解" class="headerlink" title="0.7.1 Spring常见注解"></a>0.7.1 Spring常见注解</h3><table>
+<thead>
+<tr>
+<th>注解</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>@Component、@Controller、@Service、@Repository</td>
+<td>使用在类上用于实例化Bean</td>
+</tr>
+<tr>
+<td>@Autowired</td>
+<td>使用在字段上用于根据类型依赖注入</td>
+</tr>
+<tr>
+<td>@Qualifier</td>
+<td>结合@Autowired一起使用用于根据名称进行依赖注入</td>
+</tr>
+<tr>
+<td>@Scope</td>
+<td>标注Bean的作用范围</td>
+</tr>
+<tr>
+<td>@Configuration</td>
+<td>指定当前类是一个Spring配置类，当创建容器时会从该类上加载注解</td>
+</tr>
+<tr>
+<td>@ComponentScan</td>
+<td>用于指定Spring在初始化容器时要扫描的包</td>
+</tr>
+<tr>
+<td>@Bean</td>
+<td>使用在方法上，标注将该方法的返回值存储到Spring容器中</td>
+</tr>
+<tr>
+<td>@Import</td>
+<td>使用@import导入的类会被Spring加载到Ioc容器中</td>
+</tr>
+<tr>
+<td>@Aspect、@Before、@After、@Around、@Pointcut</td>
+<td>用于切面编程（AOP）</td>
+</tr>
+</tbody></table>
+<h3 id="0-7-2-SpringMVC常见注解"><a href="#0-7-2-SpringMVC常见注解" class="headerlink" title="0.7.2 SpringMVC常见注解"></a>0.7.2 SpringMVC常见注解</h3><table>
+<thead>
+<tr>
+<th>注解</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>@RequestMapping</td>
+<td>用于映射请求路径，可以定义在类上和方法上。用于类上，则表示类中的所有的方法都是以该地址作为父路径</td>
+</tr>
+<tr>
+<td>@RequestBody</td>
+<td>注解实现接收http请求的json数据，将json转换为java对象</td>
+</tr>
+<tr>
+<td>@RequestMapping</td>
+<td>指定请求参数的名称</td>
+</tr>
+<tr>
+<td>@PathVariable</td>
+<td>从请求路径下中获取请求参数(&#x2F;user&#x2F;{id})，传递给方法的形式参数</td>
+</tr>
+<tr>
+<td>@ResponseBody</td>
+<td>注解实现将controller方法返回对象转化为json对象响应给客户端</td>
+</tr>
+<tr>
+<td>@RequestHeader</td>
+<td>获取指定的请求头数据</td>
+</tr>
+<tr>
+<td>@RestController</td>
+<td>@Controller + @ResponseBody</td>
+</tr>
+</tbody></table>
+<h3 id="0-7-3-Springboot常见注解"><a href="#0-7-3-Springboot常见注解" class="headerlink" title="0.7.3 Springboot常见注解"></a>0.7.3 Springboot常见注解</h3><table>
+<thead>
+<tr>
+<th>注解</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>@SpringBootConfiguration</td>
+<td>组合了 @Configuration 注解，实现配置文件的功能</td>
+</tr>
+<tr>
+<td>@EnableAutoConfiguration</td>
+<td>打开自动配置的功能，也可以关闭某个自动配置的选项</td>
+</tr>
+<tr>
+<td>@ComponentScan</td>
+<td>Spring组件扫描</td>
+</tr>
+</tbody></table>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Spring/">#Spring</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Spring</div>
+      <div>https://alleyf.github.io/2026/03/b12234f50a56.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年3月8日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/03/b42160604d95.html" title="人像摄影技巧">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">人像摄影技巧</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/03/d31edd78f8a6.html" title="TreeMap 与 TreeSet 的简单实现">
+                        <span class="hidden-mobile">TreeMap 与 TreeSet 的简单实现</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2026/03/b12234f50a56.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

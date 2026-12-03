@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>alleyf</title>
+  <icon>http://img.fcs.cloudns.ch/pics/202311162214229.png</icon>
+  
+  <link href="https://alleyf.github.io/atom.xml" rel="self"/>
+  
+  <link href="https://alleyf.github.io/"/>
+  <updated>2026-04-20T11:30:02.310Z</updated>
+  <id>https://alleyf.github.io/</id>
+  
+  <author>
+    <name>alleyf</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/04/5e5f9cc786ce.html"/>
+    <id>https://alleyf.github.io/2026/04/5e5f9cc786ce.html</id>
+    <published>2026-04-20T11:29:13.024Z</published>
+    <updated>2026-04-20T11:30:02.310Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;落地成盒&quot;&gt;&lt;a href=&quot;#落地成盒&quot; class=&quot;headerlink&quot; title=&quot;落地成盒&quot;&gt;&lt;/a&gt;落地成盒&lt;/h2&gt;&lt;h3 id=&quot;题目内容&quot;&gt;&lt;a href=&quot;#题目内容&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/04/b01958ca4545.html"/>
+    <id>https://alleyf.github.io/2026/04/b01958ca4545.html</id>
+    <published>2026-04-11T15:39:14.175Z</published>
+    <updated>2026-04-11T15:39:53.253Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;请分析上述算法，指出存在什么问题&lt;/p&gt;
+</summary>
+        
+      
+    
+    
+    
+    <category term="AI助手" scheme="https://alleyf.github.io/categories/AI%E5%8A%A9%E6%89%8B/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/04/c2641c30bff0.html"/>
+    <id>https://alleyf.github.io/2026/04/c2641c30bff0.html</id>
+    <published>2026-04-08T11:36:42.167Z</published>
+    <updated>2026-04-12T14:33:00.120Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;数组链表&quot;&gt;&lt;a href=&quot;#数组链表&quot; class=&quot;headerlink&quot; title=&quot;数组链表&quot;&gt;&lt;/a&gt;数组链表&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; &lt;a</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>阿里云大规模并发架构配置与容量规划指南</title>
+    <link href="https://alleyf.github.io/2026/03/14ebc36dd7fa.html"/>
+    <id>https://alleyf.github.io/2026/03/14ebc36dd7fa.html</id>
+    <published>2026-03-29T09:14:33.000Z</published>
+    <updated>2026-03-29T17:21:02.466Z</updated>
+    
+    
+    <summary type="html">本文档记录了支撑26,000+并发用户的大规模系统架构配置方案，涵盖负载均衡、数据库、缓存、消息队列、Kubernetes集群等核心组件的配置参数与性能指标，为后续大规模并发场景提供标准化参考和容量规划指导。</summary>
+    
+    
+    
+    <category term="运维开发" scheme="https://alleyf.github.io/categories/%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="高并发" scheme="https://alleyf.github.io/tags/%E9%AB%98%E5%B9%B6%E5%8F%91/"/>
+    
+    <category term="阿里云" scheme="https://alleyf.github.io/tags/%E9%98%BF%E9%87%8C%E4%BA%91/"/>
+    
+    <category term="架构设计" scheme="https://alleyf.github.io/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/"/>
+    
+    <category term="容量规划" scheme="https://alleyf.github.io/tags/%E5%AE%B9%E9%87%8F%E8%A7%84%E5%88%92/"/>
+    
+    <category term="性能优化" scheme="https://alleyf.github.io/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/"/>
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/03/40ba42d49cd7.html"/>
+    <id>https://alleyf.github.io/2026/03/40ba42d49cd7.html</id>
+    <published>2026-03-21T16:26:24.639Z</published>
+    <updated>2026-03-21T16:26:24.639Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;准备篇&quot;&gt;&lt;a href=&quot;#准备篇&quot; class=&quot;headerlink&quot; title=&quot;准备篇&quot;&gt;&lt;/a&gt;准备篇&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; &lt;a</summary>
+        
+      
+    
+    
+    
+    <category term="后端开发" scheme="https://alleyf.github.io/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/03/5ca47a2ff66b.html"/>
+    <id>https://alleyf.github.io/2026/03/5ca47a2ff66b.html</id>
+    <published>2026-03-13T11:48:51.521Z</published>
+    <updated>2026-03-13T11:50:59.101Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;数组有序&lt;/strong&gt;即可用双指针！&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;快慢指针&lt;ol&gt;
+&lt;li&gt;原地修改（链表反转（头反转【pre，cur，原地循环交换】、中间局部反转【&lt;strong&gt;找前、断中、反中、连</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/03/dc9c148cdf40.html"/>
+    <id>https://alleyf.github.io/2026/03/dc9c148cdf40.html</id>
+    <published>2026-03-13T11:48:51.520Z</published>
+    <updated>2026-03-13T11:48:51.521Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;应用场景&quot;&gt;&lt;a href=&quot;#应用场景&quot; class=&quot;headerlink&quot; title=&quot;应用场景&quot;&gt;&lt;/a&gt;应用场景&lt;/h2&gt;&lt;p&gt;寻找一个数、寻找左侧边界、寻找右侧边界。这三种场景使用统一的框架，while 条件统一用</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/03/e297d267f6dd.html"/>
+    <id>https://alleyf.github.io/2026/03/e297d267f6dd.html</id>
+    <published>2026-03-11T14:44:19.487Z</published>
+    <updated>2026-03-11T14:44:19.487Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;应用场景&quot;&gt;&lt;a href=&quot;#应用场景&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title></title>
+    <link href="https://alleyf.github.io/2026/03/162aafd39655.html"/>
+    <id>https://alleyf.github.io/2026/03/162aafd39655.html</id>
+    <published>2026-03-09T16:04:58.431Z</published>
+    <updated>2026-03-09T16:04:58.431Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;应用场景&quot;&gt;&lt;a href=&quot;#应用场景&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>二叉堆详解</title>
+    <link href="https://alleyf.github.io/2026/03/a215245c1453.html"/>
+    <id>https://alleyf.github.io/2026/03/a215245c1453.html</id>
+    <published>2026-03-09T04:00:00.000Z</published>
+    <updated>2026-03-08T16:49:42.684Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;二叉堆（Binary-Heap）技术详解&quot;&gt;&lt;a href=&quot;#二叉堆（Binary-Heap）技术详解&quot; class=&quot;headerlink&quot; title=&quot;二叉堆（Binary Heap）技术详解&quot;&gt;&lt;/a&gt;二叉堆（Binary</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="算法" scheme="https://alleyf.github.io/tags/%E7%AE%97%E6%B3%95/"/>
+    
+    <category term="数据结构" scheme="https://alleyf.github.io/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>多叉树遍历算法详解</title>
+    <link href="https://alleyf.github.io/2026/03/d4bf9735580a.html"/>
+    <id>https://alleyf.github.io/2026/03/d4bf9735580a.html</id>
+    <published>2026-03-09T04:00:00.000Z</published>
+    <updated>2026-03-08T16:34:41.934Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;多叉树遍历算法详解&quot;&gt;&lt;a href=&quot;#多叉树遍历算法详解&quot; class=&quot;headerlink&quot; title=&quot;多叉树遍历算法详解&quot;&gt;&lt;/a&gt;多叉树遍历算法详解&lt;/h1&gt;&lt;blockquote&gt;
+&lt;p&gt;Java 实现 - 递归遍历（三种）+</summary>
+        
+      
+    
+    
+    
+    <category term="算法学习" scheme="https://alleyf.github.io/categories/%E7%AE%97%E6%B3%95%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="算法" scheme="https://alleyf.github.io/tags/%E7%AE%97%E6%B3%95/"/>
+    
+    <category term="数据结构" scheme="https://alleyf.github.io/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>MyBatis</title>
+    <link href="https://alleyf.github.io/2026/03/c478e18db501.html"/>
+    <id>https://alleyf.github.io/2026/03/c478e18db501.html</id>
+    <published>2026-03-08T15:14:29.000Z</published>
+    <updated>2026-03-09T16:04:58.431Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;0-1-执行流程&quot;&gt;&lt;a href=&quot;#0-1-执行流程&quot; class=&quot;headerlink&quot; title=&quot;0.1 执行流程&quot;&gt;&lt;/a&gt;0.1 执行流程&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;读取 MyBatis</summary>
+        
+      
+    
+    
+    
+    <category term="后端开发" scheme="https://alleyf.github.io/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="后端" scheme="https://alleyf.github.io/tags/%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="MyBatis" scheme="https://alleyf.github.io/tags/MyBatis/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>​《历史链推理：让LLM像侦探一样破解时序知识图谱！高阶信息+分步推理=预测开挂》</title>
+    <link href="https://alleyf.github.io/2026/03/927348303bba.html"/>
+    <id>https://alleyf.github.io/2026/03/927348303bba.html</id>
+    <published>2026-03-08T15:13:03.000Z</published>
+    <updated>2026-03-08T15:13:11.083Z</updated>
+    
+    
+    <summary type="html">历史链分步探索 + LLM与图模型「插拔式融合」，解决高阶历史信息利用不足的复杂TKGF。</summary>
+    
+    
+    
+    <category term="科研学习" scheme="https://alleyf.github.io/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="research" scheme="https://alleyf.github.io/tags/research/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Scrapy-修炼手册</title>
+    <link href="https://alleyf.github.io/2026/03/b2a36ab21bb2.html"/>
+    <id>https://alleyf.github.io/2026/03/b2a36ab21bb2.html</id>
+    <published>2026-03-08T15:10:56.000Z</published>
+    <updated>2026-03-08T15:11:02.908Z</updated>
+    
+    
+    <summary type="html">关于Scrapy爬虫框架的知识点。</summary>
+    
+    
+    
+    <category term="运维开发" scheme="https://alleyf.github.io/categories/%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="Scrapy" scheme="https://alleyf.github.io/tags/Scrapy/"/>
+    
+    <category term="python" scheme="https://alleyf.github.io/tags/python/"/>
+    
+    <category term="爬虫" scheme="https://alleyf.github.io/tags/%E7%88%AC%E8%99%AB/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Paper_Reading_Tables</title>
+    <link href="https://alleyf.github.io/2026/03/5de8f2ca9fb9.html"/>
+    <id>https://alleyf.github.io/2026/03/5de8f2ca9fb9.html</id>
+    <published>2026-03-08T15:09:10.000Z</published>
+    <updated>2026-03-08T15:09:14.664Z</updated>
+    
+    
+    <summary type="html">some overview about NLP papers。</summary>
+    
+    
+    
+    <category term="科研学习" scheme="https://alleyf.github.io/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/"/>
+    
+    
+    <category term="NLP" scheme="https://alleyf.github.io/tags/NLP/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>网页开发</title>
+    <link href="https://alleyf.github.io/2026/03/beab28088d1d.html"/>
+    <id>https://alleyf.github.io/2026/03/beab28088d1d.html</id>
+    <published>2026-03-08T15:08:37.000Z</published>
+    <updated>2026-03-08T15:08:43.282Z</updated>
+    
+    
+    <summary type="html">Web—study about H5、Css、Js、Jquery、Mysql、Flask</summary>
+    
+    
+    
+    <category term="Front_end_development" scheme="https://alleyf.github.io/categories/Front-end-development/"/>
+    
+    
+    <category term="h5" scheme="https://alleyf.github.io/tags/h5/"/>
+    
+    <category term="css" scheme="https://alleyf.github.io/tags/css/"/>
+    
+    <category term="javascript" scheme="https://alleyf.github.io/tags/javascript/"/>
+    
+    <category term="Django" scheme="https://alleyf.github.io/tags/Django/"/>
+    
+    <category term="Mysql" scheme="https://alleyf.github.io/tags/Mysql/"/>
+    
+    <category term="Flask" scheme="https://alleyf.github.io/tags/Flask/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>后端学习</title>
+    <link href="https://alleyf.github.io/2026/03/b842cb2b1a6f.html"/>
+    <id>https://alleyf.github.io/2026/03/b842cb2b1a6f.html</id>
+    <published>2026-03-08T15:08:15.000Z</published>
+    <updated>2026-03-08T15:09:42.993Z</updated>
+    
+    
+    <summary type="html">Web—study about Java、Mysql、Redis、Linux</summary>
+    
+    
+    
+    <category term="Backend_development" scheme="https://alleyf.github.io/categories/Backend-development/"/>
+    
+    
+    <category term="Java" scheme="https://alleyf.github.io/tags/Java/"/>
+    
+    <category term="Mysql" scheme="https://alleyf.github.io/tags/Mysql/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Spring核心学习</title>
+    <link href="https://alleyf.github.io/2026/03/03190b2f57f1.html"/>
+    <id>https://alleyf.github.io/2026/03/03190b2f57f1.html</id>
+    <published>2026-03-08T15:07:43.000Z</published>
+    <updated>2026-03-08T15:08:03.802Z</updated>
+    
+    
+    <summary type="html">Web—study about Spring(IOC,Di,AOP)</summary>
+    
+    
+    
+    <category term="Backend_development" scheme="https://alleyf.github.io/categories/Backend-development/"/>
+    
+    
+    <category term="Spring" scheme="https://alleyf.github.io/tags/Spring/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>SpringBoot+Vue项目实战</title>
+    <link href="https://alleyf.github.io/2026/03/0fe45fd783f7.html"/>
+    <id>https://alleyf.github.io/2026/03/0fe45fd783f7.html</id>
+    <published>2026-03-08T15:07:31.000Z</published>
+    <updated>2026-03-08T15:10:02.407Z</updated>
+    
+    
+    <summary type="html">A Demo for SpringBoot with Vue.</summary>
+    
+    
+    
+    <category term="后端开发" scheme="https://alleyf.github.io/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="SpringBoot" scheme="https://alleyf.github.io/tags/SpringBoot/"/>
+    
+    <category term="Vue" scheme="https://alleyf.github.io/tags/Vue/"/>
+    
+    <category term="Mysql" scheme="https://alleyf.github.io/tags/Mysql/"/>
+    
+    <category term="Redis" scheme="https://alleyf.github.io/tags/Redis/"/>
+    
+    <category term="RabbiMQ" scheme="https://alleyf.github.io/tags/RabbiMQ/"/>
+    
+    <category term="JWT" scheme="https://alleyf.github.io/tags/JWT/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>各种环境配置</title>
+    <link href="https://alleyf.github.io/2026/03/dcdb2301e296.html"/>
+    <id>https://alleyf.github.io/2026/03/dcdb2301e296.html</id>
+    <published>2026-03-08T15:07:09.000Z</published>
+    <updated>2026-03-08T15:10:41.263Z</updated>
+    
+    
+    <summary type="html">一些关于各种spring中间件和系统环境配置的教程</summary>
+    
+    
+    
+    <category term="运维开发" scheme="https://alleyf.github.io/categories/%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="java" scheme="https://alleyf.github.io/tags/java/"/>
+    
+    <category term="mysql" scheme="https://alleyf.github.io/tags/mysql/"/>
+    
+    <category term="nacos" scheme="https://alleyf.github.io/tags/nacos/"/>
+    
+    <category term="sentinel" scheme="https://alleyf.github.io/tags/sentinel/"/>
+    
+    <category term="middleware" scheme="https://alleyf.github.io/tags/middleware/"/>
+    
+  </entry>
+  
+</feed>

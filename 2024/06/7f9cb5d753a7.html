@@ -1,0 +1,945 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="大语言模型综述">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A survey of large language models">
+<meta property="og:url" content="https://alleyf.github.io/2024/06/7f9cb5d753a7.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="大语言模型综述">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/250">
+<meta property="article:published_time" content="2024-06-09T14:27:29.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:44:06.774Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="科研">
+<meta property="article:tag" content="大语言模型">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/250">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>A survey of large language models - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="A survey of large language models"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-06-09 22:27" pubdate>
+          2024年6月9日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          23 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">A survey of large language models</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <hr>
+<!-- _class: cover_a -->
+<!-- _header: "" --> 
+<!-- _footer: "" --> 
+<!-- _paginate: "" --> 
+
+<h1 id="主标题"><a href="#主标题" class="headerlink" title="主标题"></a>主标题</h1><h5 id="副标题"><a href="#副标题" class="headerlink" title="副标题"></a>副标题</h5><p>汇报人：<a href="http://alleyf.github.io/">范财胜</a></p>
+<p>所属单位：武汉理工大学</p>
+<p>汇报时间：2024-06-09 22:26:10</p>
+<p>联系方式：<a href="mailto:&#x61;&#x6c;&#108;&#x65;&#121;&#x66;&#x40;&#113;&#x71;&#46;&#99;&#111;&#109;">&#x61;&#x6c;&#108;&#x65;&#121;&#x66;&#x40;&#113;&#x71;&#46;&#99;&#111;&#109;</a></p>
+<h1 id="📕-目录"><a href="#📕-目录" class="headerlink" title="📕 目录"></a>📕 目录</h1><!-- _class: cols2_ol_ci fglass toc_a  -->
+<!-- _footer: "" -->
+<!-- _header: "CONTENT" -->
+<!-- _paginate: "" -->
+
+<ul>
+<li><a href="#%F0%9F%93%9C%20%E5%BC%95%E8%A8%80">引言</a></li>
+<li><a href="#%F0%9F%93%8A%20%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95">研究方法</a></li>
+<li><a href="#%F0%9F%94%AC%20%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C">实验结果</a></li>
+<li><a href="#%F0%9F%9A%A9%20%E7%A0%94%E7%A9%B6%E7%BB%93%E8%AE%BA">研究结论</a></li>
+<li><a href="#%F0%9F%93%8C%20%E5%88%9B%E6%96%B0%E7%82%B9">创新点</a></li>
+<li><a href="#%F0%9F%92%A1%20%E6%84%9F%E6%83%B3%20&%20%E7%96%91%E9%97%AE">感想&amp;疑问</a></li>
+</ul>
+<h1 id="📜-引言"><a href="#📜-引言" class="headerlink" title="📜 引言"></a>📜 引言</h1><!-- _class: navbar  -->
+<!-- _header: \ **[引言](#3)** *[研究方法](#7)* *[实验结果](#8)* *[研究结论](#9)* *[创新点](#10)* *[感想&疑问](#11)* -->
+
+<table>
+<thead>
+<tr>
+<th align="center">Meta</th>
+<th align="center">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">标题</td>
+<td align="center">A survey of large language models</td>
+</tr>
+<tr>
+<td align="center">期刊&#x2F;会议</td>
+<td align="center">arxiv</td>
+</tr>
+<tr>
+<td align="center">作者</td>
+<td align="center">Zhao, Wayne Xin and Zhou, Kun and Li</td>
+</tr>
+<tr>
+<td align="center">来源</td>
+<td align="center">赵鑫-中国人民大学高瓴人工智能学院教授-国家优青<br>研究方向：大语言模型、自然语言处理以及推荐系统<br>谷歌学术引用1.8万余次</td>
+</tr>
+<tr>
+<td align="center">日期</td>
+<td align="center">2023年11月23日</td>
+</tr>
+<tr>
+<td align="center">原文链接</td>
+<td align="center"><a target="_blank" rel="noopener" href="http://arxiv.org/abs/2303.18223">A Survey of Large Language Models</a></td>
+</tr>
+<tr>
+<td align="center">标签</td>
+<td align="center">自然语言处理、语言模型、统计语言模型</td>
+</tr>
+<tr>
+<td align="center">源码仓库</td>
+<td align="center"><a target="_blank" rel="noopener" href="https://github.com/RUCAIBox/LLMSurvey">GitHub - RUCAIBox&#x2F;LLMSurvey: The official GitHub page for the survey paper “A Survey of Large Language Models”.</a></td>
+</tr>
+</tbody></table>
+<h2 id="📑-Background"><a href="#📑-Background" class="headerlink" title="📑 Background"></a>📑 Background</h2><p>使机器能够像人类一样阅读、写作和交流，一直是一个长期的研究挑战</p>
+<p>语言建模（LM）是提高机器语言智能的主要方法之一，其研究四个主要发展阶段：</p>
+<ul>
+<li>统计语言模型（SLM）：基本思想是基于马尔可夫假设构建单词预测模型，例如根据最近的上下文预测下一个单词。具有固定上下文长度 n 的 SLM 也称为 n-gram 语言模型，存在维数灾难：由于需要估计指数数量的转移概率，因此很难准确估计高阶语言模型。因此，引入了专门设计的平滑策略，例如退避估计和Good-Turing估计来缓解数据稀疏问题。</li>
+<li>神经语言模型（NLM）：通过神经网络（例如多层感知器（MLP）和循环神经网络（RNN））来表征单词序列的概率，旨在为各种 NLP 任务构建统一的端到端解决方案，word2vec被提议构建一个简化的浅层神经网络来学习分布式单词表示，这被证明在各种 NLP 任务中非常有效。这些研究开创了使用语言模型进行表示学习（超越词序列建模），对 NLP 领域产生了重要影响。</li>
+<li>预训练语言模型 (PLM)：早期 ELMo 被提出通过首先预训练双向 LSTM (biLSTM) 网络（而不是学习固定的单词表示），然后根据特定的下游微调 biLSTM 网络来捕获上下文感知的单词表示。此外，基于具有自注意力机制的高度并行化的Transformer架构，BERT是通过在大规模未标记语料库上使用专门设计的预训练任务来预训练双向语言模型而提出的。这些预先训练的上下文感知单词表示作为通用语义特征非常有效，这在很大程度上提高了 NLP 任务的性能标准。这项研究启发了大量的后续工作，它设定了“预训练和微调”的学习范式。遵循这一范式，已经开展了大量关于 PLM 的研究，引入了不同的架构（例如 GPT-2  和 BART ）或改进的预训练策略 。在此范例中，通常需要微调 PLM 以适应不同的下游任务。</li>
+<li>大型语言模型（LLM）：研究人员发现，扩展 PLM（例如扩展模型大小或数据大小）通常会提高下游任务的模型能力（即遵循尺度定律）。许多研究通过训练更大的 PLM（例如 175B 参数 GPT-3 和 540B 参数 PaLM）来探索性能极限。尽管缩放主要在模型大小上进行（具有相似的架构和预训练任务），但这些大型 PLM 显示出与小型 PLM（例如 330M 参数 BERT 和 1.5B 参数 GPT-2）不同的行为，并显示出令人惊讶的能力（称为解决一系列复杂任务的新兴能力）。例如，GPT-3 可以通过上下文学习解决小样本任务，而 GPT-2 则不能做得很好。因此，研究界为这些大型 PLM 创造了“大型语言模型 (LLM)” 一词，吸引了越来越多的研究关注（见图 1）。 LLM 的一个显着应用是 ChatGPT，它调整了 GPT 系列的 LLM 进行对话，呈现出惊人的与人类对话的能力。从图 1 可以看出，ChatGPT 发布后，与 LLM 相关的 arXiv 论文急剧增加。</li>
+</ul>
+<p>起初，统计语言模型主要辅助一些特定任务（例如检索或语音任务），其中预测或估计的概率可以增强特定任务方法的性能。随后，神经语言模型专注于学习与任务无关的表示（例如特征），旨在减少人类特征工程的工作量。此外，预语言模型学习上下文感知表示，可以根据下游任务进行优化。对于最新一代的语言模型，LLM通过探索模型容量的尺度法则来增强，可以将其视为通用任务求解器。综上所述，在演化过程中，语言模型能够解决的任务范围得到了极大的扩展，语言模型所达到的任务性能也得到了显著增强。</p>
+<h2 id="⚜-Motivation"><a href="#⚜-Motivation" class="headerlink" title="⚜ Motivation"></a>⚜ Motivation</h2><p>在现有文献中，PLM 已被广泛讨论和调查，而 LLM 却鲜有系统性的综述。因此，作者首先强调 LLM 和 PLM 之间的三个主要区别。</p>
+<p>首先，LLMs展示了一些令人惊讶的新兴能力，这些能力在以前的小型 PLM 中可能无法观察到。这些能力是语言模型在复杂任务上表现的关键，使人工智能算法变得前所未有的强大和有效。</p>
+<p>其次，LLMs将彻底改变人类开发和使用人工智能算法的方式。区别于PLMs，访问 LLM 的主要方法是通过提示界面（例如 GPT-4 API）。人们必须了解LLMs如何工作，并以LLMs可以遵循的方式安排他们的任务。</p>
+<p>第三，LLMs的发展不再明确区分研究和工程。LLMs的开发需要丰富的大规模数据处理和分布式并行训练的实践经验。研究人员必须解决复杂的工程问题。</p>
+<h2 id="👑-Contribution"><a href="#👑-Contribution" class="headerlink" title="👑 Contribution"></a>👑 Contribution</h2><p>本次调查从四个主要方面对LLM的最新进展进行了文献综述，其中包括预训练（如何预训练一个有能力的人） LLM）、微调（如何有效地调整预训练的LLM以更好地使用）、应用（如何使用LLM来解决各种下游任务）和能力评估（如何评估LLM的能力和现有的实证结果）。</p>
+<p>我们彻底梳理文献并总结法学硕士的主要发现、技术和方法。对于本次调查，我们还通过收集 LLM 的支持资源创建了一个 GitHub 项目网站，链接为 <a target="_blank" rel="noopener" href="https://github.com/RUCAIBox/LLMSurvey%E3%80%82%E6%88%91%E4%BB%AC%E8%BF%98%E7%9F%A5%E9%81%93%E4%B8%80%E4%BA%9B%E5%85%B3%E4%BA%8E">https://github.com/RUCAIBox/LLMSurvey。我们还知道一些关于</a> PLM 或 LLM 的相关评论文章。这些论文要么讨论 PLM，要么讨论 LLM 的一些特定（或一般）方面。与它们相比，我们重点关注开发和使用LLM的技术和方法，对LLM的重要方面提供了相对全面的参考。</p>
+<h1 id="📊-研究方法"><a href="#📊-研究方法" class="headerlink" title="📊 研究方法"></a>📊 研究方法</h1><!-- _class: navbar  -->
+<!-- _header: \ *[引言](#3)* **[研究方法](#7)** *[实验结果](#8)* *[研究结论](#9)* *[创新点](#10)* *[感想&疑问](#11)* -->
+
+<h1 id="🔬-实验结果"><a href="#🔬-实验结果" class="headerlink" title="🔬 实验结果"></a>🔬 实验结果</h1><!-- _class: navbar  -->
+<!-- _header: \ *[引言](#3)* *[研究方法](#7)* **[实验结果](#8)** *[研究结论](#9)* *[创新点](#10)* *[感想&疑问](#11)* -->
+
+<h1 id="🚩-研究结论"><a href="#🚩-研究结论" class="headerlink" title="🚩 研究结论"></a>🚩 研究结论</h1><!-- _class: navbar  -->
+<!-- _header: \ *[引言](#3)* *[研究方法](#7)* *[实验结果](#8)* **[研究结论](#9)** *[创新点](#10)* *[感想&疑问](#11)* -->
+
+<h1 id="📌-创新点"><a href="#📌-创新点" class="headerlink" title="📌 创新点"></a>📌 创新点</h1><!-- _class: navbar  -->
+<!-- _header: \ *[引言](#3)* *[研究方法](#7)* *[实验结果](#8)* *[研究结论](#9)* **[创新点](#10)** *[感想&疑问](#11)* -->
+
+<h1 id="💡-感想-疑问"><a href="#💡-感想-疑问" class="headerlink" title="💡 感想 &amp; 疑问"></a>💡 感想 &amp; 疑问</h1><!-- _class: navbar  -->
+<!-- _header: \ *[引言](#3)* *[研究方法](#7)* *[实验结果](#8)* *[研究结论](#9)* *[创新点](#10)* **[感想&疑问](#11)** -->
+
+<h1 id="致谢"><a href="#致谢" class="headerlink" title="致谢"></a>致谢</h1><!-- _class: cover_d -->
+<!-- _paginate: "" -->
+<!-- _footer: 厚德博学，追求卓越 -->
+<!-- _header: ![](http://www.whut.edu.cn/images/whutlogo.png) -->
+
+<p>感谢各位老师和师兄师姐们的聆听，如有不当敬请批评指正！</p>
+<p>后期目标：学习 pytorch 框架的使用，继续阅读基础经典论文与前沿价值论文。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/" class="category-chain-item">科研学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%A7%91%E7%A0%94/">#科研</a>
+      
+        <a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">#大语言模型</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>A survey of large language models</div>
+      <div>https://alleyf.github.io/2024/06/7f9cb5d753a7.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年6月9日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/06/de3f5e16153e.html" title="Large Language Models for Generative Information Extraction A Survey">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Large Language Models for Generative Information Extraction A Survey</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/05/0002ccdaebd2.html" title="Java设计模式">
+                        <span class="hidden-mobile">Java设计模式</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2024/06/7f9cb5d753a7.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

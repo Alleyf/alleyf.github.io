@@ -1,0 +1,1065 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1 面向对象设计原则在软件开发过程中，确保项目的基本业务功能是首要任务，但同样重要的是考虑项目的可维护性和可复用性。一个良好的架构设计不仅能够支持当前的业务需求，而且能够适应未来的变化，允许其他开发者加入并共同维护项目。以下是一些面向对象设计原则，它们可以帮助我们构建一个更加健壮、灵活和可维护的软件系统：  单一职责原则（Single Responsibility Principle, SRP）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Java设计模式">
+<meta property="og:url" content="https://alleyf.github.io/2024/05/0002ccdaebd2.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="1 面向对象设计原则在软件开发过程中，确保项目的基本业务功能是首要任务，但同样重要的是考虑项目的可维护性和可复用性。一个良好的架构设计不仅能够支持当前的业务需求，而且能够适应未来的变化，允许其他开发者加入并共同维护项目。以下是一些面向对象设计原则，它们可以帮助我们构建一个更加健壮、灵活和可维护的软件系统：  单一职责原则（Single Responsibility Principle, SRP）">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/250">
+<meta property="article:published_time" content="2024-05-12T02:54:15.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:45:01.642Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="Java">
+<meta property="article:tag" content="设计模式">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/250">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>Java设计模式 - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Java设计模式"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-05-12 10:54" pubdate>
+          2024年5月12日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          19k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          161 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">Java设计模式</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p><img src="https://picsum.photos/800/250" srcset="/img/loading.gif" lazyload></p>
+<h1 id="1-面向对象设计原则"><a href="#1-面向对象设计原则" class="headerlink" title="1 面向对象设计原则"></a>1 面向对象设计原则</h1><p>在软件开发过程中，确保项目的基本业务功能是首要任务，但同样重要的是考虑项目的可维护性和可复用性。一个良好的架构设计不仅能够支持当前的业务需求，而且能够适应未来的变化，允许其他开发者加入并共同维护项目。以下是一些面向对象设计原则，它们可以帮助我们构建一个更加健壮、灵活和可维护的软件系统：</p>
+<ol>
+<li><strong>单一职责原则（Single Responsibility Principle, SRP）</strong>：每个类应该只有一个引起它变化的原因，即一个类只负责一项职责。</li>
+<li><strong>开放-封闭原则（Open-Closed Principle, OCP）</strong>：软件实体应当对扩展开放，对修改封闭。这意味着设计时应当使软件模块易于扩展，但是不需要修改现有代码。</li>
+<li><strong>里氏替换原则（Liskov Substitution Principle, LSP）</strong>：子类型必须能够替换掉它们的父类型，即基类可以被子类无缝替换，而不影响程序的行为。</li>
+<li><strong>依赖倒置原则（Dependency Inversion Principle, DIP）</strong>：高层模块不应依赖于低层模块，两者都应该依赖于抽象。抽象不应依赖于细节，细节应依赖于抽象。</li>
+<li><strong>接口隔离原则（Interface Segregation Principle, ISP）</strong>：客户端不应该依赖它不需要的接口；一个类对另一个类的依赖应该建立在最小的接口上。</li>
+<li><strong>迪米特法则（Law of Demeter, LoD）</strong>：一个对象应该对其他对象有最少的了解，只与直接的伙伴类通信。</li>
+<li><strong>合成&#x2F;聚合复用原则（Composite&#x2F;Aggregate Reuse Principle, CARP）</strong>：尽量使用对象的组合&#x2F;聚合，而不是通过继承关系建立新的功能。</li>
+<li><strong>最少知识原则（Principle of Least Knowledge, POLK）</strong>：一个对象应该对其他对象有最少的了解，只与直接的伙伴类通信。</li>
+<li><strong>SOLID原则</strong>：上述原则的集合，是面向对象设计的核心。</li>
+</ol>
+<p>我们应该在设计阶段就将这些原则融入到我们的架构中，以确保软件的可维护性和可扩展性。同时，我们还需要制定清晰的编码规范和文档标准，以帮助团队成员理解并遵循这些原则。通过这些方法，我们可以避免项目变成难以维护的“屎山”，确保软件系统能够稳定、可靠地运行，即使在不断变化的需求和不断扩展的团队中也是如此。</p>
+<h2 id="1-1-单一职责原则"><a href="#1-1-单一职责原则" class="headerlink" title="1.1 单一职责原则"></a>1.1 单一职责原则</h2><p>单一职责原则（Single Responsibility Principle, SRP）是面向对象设计原则之一，它的核心思想是：一个类应该只有一个原因引起它的变更，即一个类只应该负责一个功能。</p>
+<p>单一职责原则强调的是类的功能专一性。在软件设计中，如果一个类承担了多个职责，那么当其中一个职责发生变化时，可能会影响其他职责的实现。这会导致类变得难以理解和维护。相反，如果一个类只负责一个职责，那么当需要修改时，我们可以清楚地知道这个修改只会影响这个特定的职责，而不会影响到其他部分。</p>
+<blockquote>
+<p>核心在于<code>将类以最细的粒度进行拆分，只负责单一职责</code>。</p>
+</blockquote>
+<h3 id="1-1-1-代码示例："><a href="#1-1-1-代码示例：" class="headerlink" title="1.1.1 代码示例："></a>1.1.1 代码示例：</h3><p>假设我们有一个处理用户订单的系统，如果按照单一职责原则，我们不应该让订单类同时负责订单的创建、支付、发货等所有功能。以下是违反和遵循单一职责原则的两个例子：</p>
+<h4 id="1-1-1-1-违反单一职责原则的示例："><a href="#1-1-1-1-违反单一职责原则的示例：" class="headerlink" title="1.1.1.1 违反单一职责原则的示例："></a>1.1.1.1 违反单一职责原则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Order</span> &#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> amount;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">boolean</span> paid;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">boolean</span> shipped;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">createOrder</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span> &#123;<br>        <span class="hljs-built_in">this</span>.amount = amount;<br>        <span class="hljs-comment">// 创建订单的逻辑</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">payOrder</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-built_in">this</span>.paid = <span class="hljs-literal">true</span>;<br>        <span class="hljs-comment">// 支付订单的逻辑</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">shipOrder</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-built_in">this</span>.shipped = <span class="hljs-literal">true</span>;<br>        <span class="hljs-comment">// 发货订单的逻辑</span><br>    &#125;<br><br>    <span class="hljs-comment">// 其他与订单相关的功能...</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Order</code> 类承担了创建、支付和发货等多个职责，违反了单一职责原则。</p>
+<h4 id="1-1-1-2-遵循单一职责原则的示例："><a href="#1-1-1-2-遵循单一职责原则的示例：" class="headerlink" title="1.1.1.2 遵循单一职责原则的示例："></a>1.1.1.2 遵循单一职责原则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">OrderService</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">createOrder</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrderCreationService</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">OrderService</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">createOrder</span><span class="hljs-params">(<span class="hljs-type">double</span> amount)</span> &#123;<br>        <span class="hljs-comment">// 创建订单的逻辑</span><br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">PaymentService</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">payOrder</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrderPaymentService</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">PaymentService</span>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">payOrder</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 支付订单的逻辑</span><br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">ShippingService</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">shipOrder</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrderShippingService</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">ShippingService</span>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">shipOrder</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 发货订单的逻辑</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，我们创建了三个不同的类（<code>OrderCreationService</code>、<code>PaymentService</code>、<code>ShippingService</code>），每个类负责订单处理的一个特定职责。这样，每个类都只关注一个功能，符合单一职责原则。</p>
+<p>通过这种方式，我们可以更容易地理解和维护每个类，同时也提高了代码的可测试性和可复用性。</p>
+<h2 id="1-2-开闭原则"><a href="#1-2-开闭原则" class="headerlink" title="1.2 开闭原则"></a>1.2 开闭原则</h2><blockquote>
+<p>软件实体应当对扩展开放，对修改关闭。<br>抽象顶层行为为抽象类或接口，有具体实现或派生类去重写方法实现不同的逻辑。</p>
+</blockquote>
+<p>开闭原则（Open-Closed Principle, OCP）是面向对象编程中的一个核心设计原则，由Bertrand Meyer在1988年提出，并由Robert C. Martin在《敏捷软件开发：原则、模式与实践》中进一步推广。开闭原则的核心思想是：</p>
+<ul>
+<li><strong>软件实体应当对扩展开放（提供方）</strong>：意味着软件模块应该允许在不修改现有代码的基础上扩展其功能。</li>
+<li><strong>对修改封闭（调用方）</strong>：意味着当需求变化时，应该避免修改现有代码，而应该通过扩展来满足新的需求。<br>开闭原则鼓励开发者设计出灵活且可维护的系统。遵循开闭原则的系统能够在不修改现有代码的情况下，通过添加新的代码来实现功能的扩展。这通常涉及到使用抽象和多态性来设计系统。</li>
+</ul>
+<p>当需求变化时，系统应该能够通过添加新的代码来适应这些变化，而不是去修改现有的、已经经过测试的代码。这样可以减少引入新bug的风险，并且可以提高代码的可维护性和可扩展性。</p>
+<h3 id="1-2-1-Java代码示例："><a href="#1-2-1-Java代码示例：" class="headerlink" title="1.2.1 Java代码示例："></a>1.2.1 Java代码示例：</h3><p>下面是一个遵循开闭原则的例子，我们考虑一个简单的图形接口和几个实现该接口的具体图形类。</p>
+<h4 id="1-2-1-1-抽象基类或接口："><a href="#1-2-1-1-抽象基类或接口：" class="headerlink" title="1.2.1.1 抽象基类或接口："></a>1.2.1.1 抽象基类或接口：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Shape</span> &#123;<br>    <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="1-2-1-2-具体实现类："><a href="#1-2-1-2-具体实现类：" class="headerlink" title="1.2.1.2 具体实现类："></a>1.2.1.2 具体实现类：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Circle</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Shape</span> &#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> radius;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Circle</span><span class="hljs-params">(<span class="hljs-type">double</span> radius)</span> &#123;<br>        <span class="hljs-built_in">this</span>.radius = radius;<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> Math.PI * radius * radius;<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Rectangle</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Shape</span> &#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> width;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> height;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Rectangle</span><span class="hljs-params">(<span class="hljs-type">double</span> width, <span class="hljs-type">double</span> height)</span> &#123;<br>        <span class="hljs-built_in">this</span>.width = width;<br>        <span class="hljs-built_in">this</span>.height = height;<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> width * height;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>现在，假设我们需要计算一个图形的面积，我们可以编写一个不依赖于具体图形类型的函数：</p>
+<h4 id="1-2-1-3-客户端代码："><a href="#1-2-1-3-客户端代码：" class="headerlink" title="1.2.1.3 客户端代码："></a>1.2.1.3 客户端代码：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ShapeCalculator</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">calculateArea</span><span class="hljs-params">(Shape shape)</span> &#123;<br>        <span class="hljs-keyword">return</span> shape.area();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>当我们需要添加一个新的图形类型时，比如三角形，我们可以这样做：</p>
+<h4 id="1-2-1-4-新的图形实现类："><a href="#1-2-1-4-新的图形实现类：" class="headerlink" title="1.2.1.4 新的图形实现类："></a>1.2.1.4 新的图形实现类：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Triangle</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Shape</span> &#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> base;<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">double</span> height;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Triangle</span><span class="hljs-params">(<span class="hljs-type">double</span> base, <span class="hljs-type">double</span> height)</span> &#123;<br>        <span class="hljs-built_in">this</span>.base = base;<br>        <span class="hljs-built_in">this</span>.height = height;<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">double</span> <span class="hljs-title function_">area</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">0.5</span> * base * height;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>我们不需要修改<code>ShapeCalculator</code>类或<code>Shape</code>接口，就可以计算三角形的面积。这展示了开闭原则的“对扩展开放，对修改封闭”的特性。</p>
+<p>通过使用接口和抽象类，我们可以设计出灵活的系统，使得在添加新的功能时，不需要对现有的、经过测试的代码进行修改。这样的设计不仅提高了代码的可维护性，而且也提高了软件的稳定性和可靠性。</p>
+<h2 id="1-3-里氏替换原则"><a href="#1-3-里氏替换原则" class="headerlink" title="1.3 里氏替换原则"></a>1.3 里氏替换原则</h2><p>里氏替换原则（Liskov Substitution Principle, LSP）是面向对象编程中的一个核心设计原则，由Barbara Liskov在1987年提出。这个原则主要讨论了基类（父类）和派生类（子类）之间的关系。里氏替换原则的核心思想是：</p>
+<ul>
+<li><strong>子类型必须能够替换掉它们的父类型</strong>：派生类的对象应该能够在不改变程序行为的前提下，替换掉基类的对象。</li>
+</ul>
+<blockquote>
+<p>派生类不能重写父类已实现的方法，只能重写未实现的抽象方法。</p>
+</blockquote>
+<h3 id="1-3-1-结构清晰的文本描述："><a href="#1-3-1-结构清晰的文本描述：" class="headerlink" title="1.3.1 结构清晰的文本描述："></a>1.3.1 结构清晰的文本描述：</h3><p>里氏替换原则强调的是派生类（子类）应当是基类（父类）的完美替代品。这意味着派生类可以扩展基类的功能，但不能改变基类原有的行为。换句话说，任何基类的对象都应该能够被其派生类的对象所替换，而程序的行为不应该因为这种替换而发生改变。</p>
+<p>这个原则有助于维护类的层次结构的稳定性，确保在类的继承关系中，子类不会破坏父类已经定义的行为。这有助于提高代码的可维护性和可扩展性。</p>
+<h3 id="1-3-2-Java代码示例："><a href="#1-3-2-Java代码示例：" class="headerlink" title="1.3.2 Java代码示例："></a>1.3.2 Java代码示例：</h3><p>下面是一个违反里氏替换原则的例子，以及一个遵循该原则的修正例子。</p>
+<h4 id="1-3-2-1-违反里氏替换原则的示例："><a href="#1-3-2-1-违反里氏替换原则的示例：" class="headerlink" title="1.3.2.1 违反里氏替换原则的示例："></a>1.3.2.1 违反里氏替换原则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Bird</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;I am flying&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Penguin</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Bird</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UnsupportedOperationException</span>(<span class="hljs-string">&quot;Penguin can&#x27;t fly&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AnimalTest</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testFly</span><span class="hljs-params">(Bird bird)</span> &#123;<br>        bird.fly(); <span class="hljs-comment">// 这里假设我们想要测试一个Bird对象是否能飞</span><br>    &#125;<br>&#125;<br><br><span class="hljs-comment">// 如果我们尝试用Penguin对象来调用testFly方法，将会抛出异常</span><br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Penguin</code> 类是 <code>Bird</code> 类的子类，但是它不能“飞”，这违反了里氏替换原则，因为 <code>Penguin</code> 对象不能替换 <code>Bird</code> 对象使用。</p>
+<h4 id="1-3-2-2-遵循里氏替换原则的修正示例："><a href="#1-3-2-2-遵循里氏替换原则的修正示例：" class="headerlink" title="1.3.2.2 遵循里氏替换原则的修正示例："></a>1.3.2.2 遵循里氏替换原则的修正示例：</h4><p>为了修正这个问题，我们可以将不能飞的鸟类从 <code>Bird</code> 类中分离出来，创建一个新的基类 <code>Animal</code>，然后将 <code>Bird</code> 和 <code>Penguin</code> 都作为 <code>Animal</code> 的子类。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-comment">// 所有动物共有的方法</span><br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Bird</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;I am flying&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Penguin</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-comment">// Penguin 不需要fly方法，因为它不会飞</span><br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AnimalTest</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testFly</span><span class="hljs-params">(Bird bird)</span> &#123;<br>        bird.fly(); <span class="hljs-comment">// 现在只有能够飞的鸟类才有fly方法</span><br>    &#125;<br>    <br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testAnimal</span><span class="hljs-params">(Animal animal)</span> &#123;<br>        <span class="hljs-comment">// 可以对所有动物进行的操作</span><br>    &#125;<br>&#125;<br><br><span class="hljs-comment">// 现在我们可以安全地使用testAnimal方法来测试Penguin对象</span><br></code></pre></td></tr></table></figure>
+
+<p>在这个修正后的例子中，<code>Bird</code> 类和 <code>Penguin</code> 类都是 <code>Animal</code> 的子类，但是只有 <code>Bird</code> 类有 <code>fly</code> 方法。这样，任何 <code>Bird</code> 对象都可以替换 <code>Animal</code> 对象，而 <code>Penguin</code> 对象也不会被错误地传递到需要 <code>fly</code> 方法的地方，从而遵循了里氏替换原则。</p>
+<h2 id="1-4-依赖倒转原则"><a href="#1-4-依赖倒转原则" class="headerlink" title="1.4 依赖倒转原则"></a>1.4 依赖倒转原则</h2><p>依赖倒置原则（Dependency Inversion Principle, DIP）是面向对象设计中的一个关键原则，由Robert C. Martin提出，是SOLID原则中的“D”。它包含两个基本的条款：</p>
+<ol>
+<li><strong>高层模块不应依赖于低层模块</strong>：高层模块（如应用程序层）应该基于抽象，而不是依赖于具体的实现细节。</li>
+<li><strong>两个模块都应该依赖于抽象</strong>：抽象不应该依赖于细节，而细节应该依赖于抽象。</li>
+</ol>
+<h3 id="1-4-1-结构清晰的文本描述："><a href="#1-4-1-结构清晰的文本描述：" class="headerlink" title="1.4.1 结构清晰的文本描述："></a>1.4.1 结构清晰的文本描述：</h3><p>依赖倒置原则鼓励我们通过定义抽象接口或抽象类来实现模块间的松耦合。这样做的好处是，当底层实现发生变化时，高层模块不需要做任何修改，只要接口保持不变。</p>
+<p>在实践中，这意味着：</p>
+<ul>
+<li>高层模块定义业务规则，但不直接依赖于具体的类实现。</li>
+<li>所有的依赖关系都通过抽象发生，而不是通过具体的类。</li>
+<li>实现细节应实现这些抽象，高层模块只与这些抽象交互。</li>
+</ul>
+<h3 id="1-4-2-Java代码示例："><a href="#1-4-2-Java代码示例：" class="headerlink" title="1.4.2 Java代码示例："></a>1.4.2 Java代码示例：</h3><p>下面是一个违反依赖倒置原则的例子，以及一个遵循该原则的修正例子。</p>
+<h4 id="1-4-2-1-违反依赖倒置原则的示例："><a href="#1-4-2-1-违反依赖倒置原则的示例：" class="headerlink" title="1.4.2.1 违反依赖倒置原则的示例："></a>1.4.2.1 违反依赖倒置原则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrderReport</span> &#123;<br>    <span class="hljs-keyword">private</span> DatabaseOrderRepository repository;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">OrderReport</span><span class="hljs-params">()</span> &#123;<br>        repository = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DatabaseOrderRepository</span>(); <span class="hljs-comment">// 依赖于具体的实现</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">generate</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 使用repository生成报告</span><br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">DatabaseOrderRepository</span> &#123;<br>    <span class="hljs-comment">// 数据库操作的具体实现</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>OrderReport</code> 高层模块直接依赖于 <code>DatabaseOrderRepository</code> 这个低层模块的具体实现。</p>
+<h4 id="1-4-2-2-遵循依赖倒置原则的修正示例："><a href="#1-4-2-2-遵循依赖倒置原则的修正示例：" class="headerlink" title="1.4.2.2 遵循依赖倒置原则的修正示例："></a>1.4.2.2 遵循依赖倒置原则的修正示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">OrderRepository</span> &#123;<br>    <span class="hljs-comment">// 定义了所有订单存储库必须实现的抽象方法</span><br>    List&lt;Order&gt; <span class="hljs-title function_">getAllOrders</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrderReport</span> &#123;<br>    <span class="hljs-keyword">private</span> OrderRepository repository;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">OrderReport</span><span class="hljs-params">(OrderRepository repository)</span> &#123;<br>        <span class="hljs-built_in">this</span>.repository = repository; <span class="hljs-comment">// 现在依赖于抽象</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">generate</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 使用repository生成报告，具体实现细节被隐藏</span><br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">DatabaseOrderRepository</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">OrderRepository</span> &#123;<br>    <span class="hljs-comment">// 实现了OrderRepository接口，提供了数据库操作的具体实现</span><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> List&lt;Order&gt; <span class="hljs-title function_">getAllOrders</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 从数据库获取订单列表</span><br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;<br>    &#125;<br>&#125;<br><br><span class="hljs-comment">// 客户端代码</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Client</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>        <span class="hljs-type">OrderRepository</span> <span class="hljs-variable">repository</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">DatabaseOrderRepository</span>();<br>        <span class="hljs-type">OrderReport</span> <span class="hljs-variable">report</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">OrderReport</span>(repository);<br>        report.generate();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个修正后的例子中，<code>OrderReport</code> 依赖于一个抽象的 <code>OrderRepository</code> 接口，而不是任何具体实现。这样，如果将来我们需要将存储库从数据库更换为文件系统或其他形式，我们只需要提供一个新的 <code>OrderRepository</code> 实现，而不需要修改 <code>OrderReport</code> 类或客户端代码。</p>
+<p>通过这种方式，依赖倒置原则帮助我们创建了更加灵活和可维护的系统。</p>
+<h2 id="1-5-接口隔离原则"><a href="#1-5-接口隔离原则" class="headerlink" title="1.5 接口隔离原则"></a>1.5 接口隔离原则</h2><p>接口隔离原则（Interface Segregation Principle, ISP）是面向对象设计中的一个核心原则，它是SOLID原则中的“I”。接口隔离原则的核心思想是：</p>
+<ul>
+<li><strong>客户端不应该依赖它不需要的接口</strong>：一个类对另一个类的依赖应该建立在最小的接口上。</li>
+<li><strong>接口应该根据客户端的需要来设计</strong>，而不应该强迫客户端依赖于它不需要的方法。</li>
+</ul>
+<h3 id="1-5-1-结构清晰的文本描述："><a href="#1-5-1-结构清晰的文本描述：" class="headerlink" title="1.5.1 结构清晰的文本描述："></a>1.5.1 结构清晰的文本描述：</h3><p>接口隔离原则鼓励设计者创建更小、更具体的接口，而不是庞大而通用的接口。这样做的目的是减少客户端（使用接口的对象）与接口之间的耦合度，使得客户端只需要知道和使用它关心的方法。</p>
+<p>遵循接口隔离原则可以带来以下好处：</p>
+<ul>
+<li><strong>减少客户端的实现负担</strong>：客户端不必实现接口中所有方法，只需要实现它需要的方法。</li>
+<li><strong>提高系统的灵活性</strong>：当接口需要变更时，对客户端的影响更小。</li>
+<li><strong>提高可维护性</strong>：更小的接口更容易理解和维护。</li>
+</ul>
+<h3 id="1-5-2-Java代码示例："><a href="#1-5-2-Java代码示例：" class="headerlink" title="1.5.2 Java代码示例："></a>1.5.2 Java代码示例：</h3><p>下面是一个违反接口隔离原则的例子，以及一个遵循该原则的修正例子。</p>
+<h4 id="1-5-2-1-违反接口隔离原则的示例："><a href="#1-5-2-1-违反接口隔离原则的示例：" class="headerlink" title="1.5.2.1 违反接口隔离原则的示例："></a>1.5.2.1 违反接口隔离原则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span>;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span>;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">swim</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Bird</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鸟吃东西的逻辑</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鸟飞的逻辑</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">swim</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 错误：不是所有鸟都会游泳</span><br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Fish</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Animal</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鱼吃东西的逻辑</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 错误：鱼不会飞</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">swim</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鱼游泳的逻辑</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Animal</code> 接口强迫所有的实现类都必须提供 <code>eat()</code>, <code>fly()</code>, 和 <code>swim()</code> 方法，这导致 <code>Bird</code> 和 <code>Fish</code> 类都必须实现它们不需要的方法，违反了接口隔离原则。</p>
+<h4 id="1-5-2-2-遵循接口隔离原则的修正示例："><a href="#1-5-2-2-遵循接口隔离原则的修正示例：" class="headerlink" title="1.5.2.2 遵循接口隔离原则的修正示例："></a>1.5.2.2 遵循接口隔离原则的修正示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Eatable</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Flyable</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Swimmable</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">swim</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Bird</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Eatable</span>, Flyable &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鸟吃东西的逻辑</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fly</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鸟飞的逻辑</span><br>    &#125;<br>    <span class="hljs-comment">// 不需要实现swim方法</span><br>&#125;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Fish</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Eatable</span>, Swimmable &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">eat</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鱼吃东西的逻辑</span><br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">swim</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-comment">// 鱼游泳的逻辑</span><br>    &#125;<br>    <span class="hljs-comment">// 不需要实现fly方法</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个修正后的例子中，我们将 <code>Animal</code> 接口分解为三个更小的接口：<code>Eatable</code>, <code>Flyable</code>, 和 <code>Swimmable</code>。现在，<code>Bird</code> 和 <code>Fish</code> 类只需要实现它们需要的接口，而不需要实现它们不需要的方法。这样，每个类都只依赖于它实际使用的接口，符合接口隔离原则。</p>
+<h2 id="1-6-合成复用原则"><a href="#1-6-合成复用原则" class="headerlink" title="1.6 合成复用原则"></a>1.6 合成复用原则</h2><p>合成&#x2F;聚合复用原则（Composite&#x2F;Aggregate Reuse Principle, CARP）是面向对象设计中的一个原则，它强调通过组合&#x2F;聚合来实现代码的复用，而不是通过继承。这个原则是SOLID原则之外的一个补充，它有助于创建更灵活和更易于维护的系统。</p>
+<h3 id="1-6-1-结构清晰的文本描述："><a href="#1-6-1-结构清晰的文本描述：" class="headerlink" title="1.6.1 结构清晰的文本描述："></a>1.6.1 结构清晰的文本描述：</h3><p>合成复用原则的核心思想是：</p>
+<ul>
+<li><strong>优先使用对象的组合&#x2F;聚合</strong>：在系统中，应当通过将对象组合成树形结构来实现代码的复用，而不是通过让一个类继承另一个类。</li>
+<li><strong>继承应该谨慎使用</strong>：继承是一种强耦合关系，它使得子类与父类紧密相连。当父类发生变化时，所有子类都可能受到影响。因此，应当在确实需要表示一个“是一个”（is-a）关系时才使用继承。</li>
+</ul>
+<p>遵循合成复用原则可以带来以下好处：</p>
+<ul>
+<li><strong>降低类之间的耦合度</strong>：对象的组合&#x2F;聚合关系比继承关系更松散，更灵活。</li>
+<li><strong>提高系统的可维护性</strong>：当需要修改系统时，只需要修改组合&#x2F;聚合中的一个部分，而不需要修改整个继承体系。</li>
+<li><strong>提高代码的可复用性</strong>：通过组合&#x2F;聚合，可以创建更通用的组件，这些组件可以在不同的上下文中被复用。</li>
+</ul>
+<h3 id="1-6-2-Java代码示例："><a href="#1-6-2-Java代码示例：" class="headerlink" title="1.6.2 Java代码示例："></a>1.6.2 Java代码示例：</h3><p>下面是一个遵循合成复用原则的例子：</p>
+<h4 id="1-6-2-1-使用继承实现的示例（不推荐）："><a href="#1-6-2-1-使用继承实现的示例（不推荐）：" class="headerlink" title="1.6.2.1 使用继承实现的示例（不推荐）："></a>1.6.2.1 使用继承实现的示例（不推荐）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Employee</span> &#123;<br>    <span class="hljs-comment">// 员工的共有属性和方法</span><br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Manager</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Employee</span> &#123;<br>    <span class="hljs-comment">// 经理特有的属性和方法</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Manager</code> 通过继承 <code>Employee</code> 来实现代码的复用。这种做法在 <code>Employee</code> 发生变化时可能会导致 <code>Manager</code> 也需要做相应的修改。</p>
+<h4 id="1-6-2-2-使用组合-聚合实现的示例（推荐）："><a href="#1-6-2-2-使用组合-聚合实现的示例（推荐）：" class="headerlink" title="1.6.2.2 使用组合&#x2F;聚合实现的示例（推荐）："></a>1.6.2.2 使用组合&#x2F;聚合实现的示例（推荐）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Employee</span> &#123;<br>    <span class="hljs-comment">// 员工的共有属性和方法</span><br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Manager</span> &#123;<br>    <span class="hljs-keyword">private</span> Employee employee; <span class="hljs-comment">// 组合Employee对象</span><br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">Manager</span><span class="hljs-params">(Employee employee)</span> &#123;<br>        <span class="hljs-built_in">this</span>.employee = employee;<br>    &#125;<br><br>    <span class="hljs-comment">// 经理特有的属性和方法</span><br>    <span class="hljs-comment">// 使用employee对象的方法来实现一些功能</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Manager</code> 类通过组合一个 <code>Employee</code> 对象来实现代码的复用。<code>Manager</code> 可以复用 <code>Employee</code> 的功能，同时又保持了与 <code>Employee</code> 的松耦合关系。当 <code>Employee</code> 发生变化时，只要组合关系保持不变，<code>Manager</code> 就不需要做任何修改。</p>
+<p>通过这种方式，合成复用原则鼓励我们通过组合&#x2F;聚合来构建系统，而不是依赖继承，从而创建出更灵活、更易于维护的软件设计。</p>
+<h2 id="1-7-迪米特法则"><a href="#1-7-迪米特法则" class="headerlink" title="1.7 迪米特法则"></a>1.7 迪米特法则</h2><p>迪米特法则（Law of Demeter, LoD）是一种软件设计原则，旨在减少类之间的耦合。这个原则的核心思想是：一个对象应该对其他对象有最少的了解，只与直接的伙伴类通信。它通常用于指导如何在一个面向对象程序中进行类的设计和交互。</p>
+<h3 id="1-7-1-迪米特法则的规则："><a href="#1-7-1-迪米特法则的规则：" class="headerlink" title="1.7.1 迪米特法则的规则："></a>1.7.1 迪米特法则的规则：</h3><ol>
+<li>一个对象应该只与它的直接朋友交互。</li>
+<li>对象的朋友包括：<ul>
+<li>它本身（<code>this</code>）</li>
+<li>以参数形式传入的对象</li>
+<li>创建的对象</li>
+<li>由该对象的实例变量直接持有的对象</li>
+</ul>
+</li>
+</ol>
+<p>迪米特法则有助于减少系统中不同部分之间的依赖关系，从而使得各个部分可以独立地开发和测试。遵循迪米特法则的代码更容易维护和扩展，因为每个类只关注自己的职责，而不是依赖于系统中的其他类。</p>
+<blockquote>
+<p>尽量只依赖于最细粒度的参数，能传基本类型就不传对象，能用直接方法就不要进一步调用。</p>
+</blockquote>
+<h3 id="1-7-2-Java代码示例："><a href="#1-7-2-Java代码示例：" class="headerlink" title="1.7.2 Java代码示例："></a>1.7.2 Java代码示例：</h3><p>下面是一个违反迪米特法则的例子，以及一个遵循该法则的修正例子。</p>
+<h4 id="1-7-2-1-违反迪米特法则的示例："><a href="#1-7-2-1-违反迪米特法则的示例：" class="headerlink" title="1.7.2.1 违反迪米特法则的示例："></a>1.7.2.1 违反迪米特法则的示例：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Person</span> &#123;<br>    <span class="hljs-keyword">private</span> String name;<br>    <span class="hljs-comment">// 省略其他属性和方法</span><br>    <span class="hljs-keyword">public</span> String <span class="hljs-title function_">getName</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> name;<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Company</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">printPersonName</span><span class="hljs-params">(Person person)</span> &#123;<br>        System.out.println(person.getName()); <span class="hljs-comment">// 正确</span><br>        System.out.println(person.getName().length()); <span class="hljs-comment">// 违反LoD，因为对getName的返回值进行了操作</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Company</code>类不仅使用了<code>Person</code>对象的<code>getName</code>方法，还进一步调用了<code>String</code>对象的方法来获取名字的长度。这违反了迪米特法则，因为<code>Company</code>类对<code>Person</code>对象的内部细节（即名字字符串的长度）有了解。</p>
+<h4 id="1-7-2-2-遵循迪米特法则的修正示例："><a href="#1-7-2-2-遵循迪米特法则的修正示例：" class="headerlink" title="1.7.2.2 遵循迪米特法则的修正示例："></a>1.7.2.2 遵循迪米特法则的修正示例：</h4><p>为了遵循迪米特法则，我们可以修改<code>Person</code>类，使其提供所需信息的长度，而不是让<code>Company</code>类去获取。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Person</span> &#123;<br>    <span class="hljs-keyword">private</span> String name;<br>    <span class="hljs-comment">// 省略其他属性和方法</span><br>    <span class="hljs-keyword">public</span> String <span class="hljs-title function_">getName</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> name;<br>    &#125;<br><br>    <span class="hljs-comment">// 新增方法，提供名字的长度信息</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">getNameLength</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> name.length();<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Company</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">printPersonName</span><span class="hljs-params">(Person person)</span> &#123;<br>        System.out.println(person.getName()); <span class="hljs-comment">// 正确</span><br>        System.out.println(person.getNameLength()); <span class="hljs-comment">// 遵循LoD，Person类提供名字长度</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个修正后的例子中，<code>Company</code>类通过调用<code>Person</code>对象的<code>getNameLength</code>方法来获取名字的长度，而不是直接操作<code>getName</code>方法返回的字符串。这样，<code>Company</code>类就不需要了解<code>Person</code>对象内部的实现细节，符合迪米特法则的要求。</p>
+<p>通过这种方式，迪米特法则有助于我们设计出松耦合、高内聚的类，使得代码更易于理解和维护。</p>
+<h1 id="2-设计模式"><a href="#2-设计模式" class="headerlink" title="2 设计模式"></a>2 设计模式</h1><p>设计模式是软件工程中常用的解决特定问题的模板。它们分为三大类：<strong>创建型（Creational）、结构型（Structural）和行为型（Behavioral）</strong>。</p>
+<h2 id="2-1-创建型"><a href="#2-1-创建型" class="headerlink" title="2.1 创建型"></a>2.1 创建型</h2><p>创建型设计模式主要关注对象的创建过程，封装对象的创建逻辑，并从具体实现中解耦，以使程序更加灵活。</p>
+<p>以下是几种常见的创建型设计模式：</p>
+<ol>
+<li><strong>单例模式（Singleton）</strong>：确保一个类只有一个实例，并提供一个全局访问点。</li>
+<li><strong>工厂方法模式（Factory Method）</strong>：定义一个接口用于创建对象，让子类决定要实例化的类是哪一个。工厂方法让类的实例化推迟到子类中进行。</li>
+<li><strong>抽象工厂模式（Abstract Factory）</strong>：提供一个接口，用于创建一系列相关或依赖对象的家族，而不需要明确指定具体类。</li>
+<li><strong>建造者模式（Builder）</strong>：将复杂对象的构建与其表示分离，允许通过指定复杂对象的类型和内容来一步步构造一个复杂对象。</li>
+<li><strong>原型模式（Prototype）</strong>：通过复制现有的实例来创建新的实例。</li>
+</ol>
+<h3 id="2-1-1-工厂方法模式"><a href="#2-1-1-工厂方法模式" class="headerlink" title="2.1.1 工厂方法模式"></a>2.1.1 工厂方法模式</h3><p>工厂方法模式（Factory Method Pattern）是一种创建型设计模式，其核心思想是定义一个创建对象的接口，但让子类决定要实例化的类是哪一个。工厂方法让类的实例化推迟到子类中进行，从而使得扩展成为可能，而不需要修改现有的代码。</p>
+<h4 id="2-1-1-1-工厂方法模式的主要角色："><a href="#2-1-1-1-工厂方法模式的主要角色：" class="headerlink" title="2.1.1.1 工厂方法模式的主要角色："></a>2.1.1.1 工厂方法模式的主要角色：</h4><ol>
+<li><strong>抽象工厂（Creator）</strong>：提供一个创建产品的接口。</li>
+<li><strong>具体工厂（Concrete Creator）</strong>：实现抽象工厂的接口以生成一个具体的产品。</li>
+<li><strong>抽象产品（Product）</strong>：定义了产品的接口。</li>
+<li><strong>具体产品（Concrete Product）</strong>：实现了抽象产品的接口，是工厂方法模式创建的对象。</li>
+</ol>
+<h4 id="2-1-1-2-结构清晰的文本描述："><a href="#2-1-1-2-结构清晰的文本描述：" class="headerlink" title="2.1.1.2 结构清晰的文本描述："></a>2.1.1.2 结构清晰的文本描述：</h4><p>工厂方法模式通过定义一个抽象的工厂类，将具体的实例化操作推迟到子类中实现。这样做的好处是，当需要添加新的产品时，只需添加一个相应的具体工厂类，而无需修改已有的工厂类和产品类。这提高了系统的扩展性和灵活性。</p>
+<h4 id="2-1-1-3-Java代码示例："><a href="#2-1-1-3-Java代码示例：" class="headerlink" title="2.1.1.3 Java代码示例："></a>2.1.1.3 Java代码示例：</h4><p>工厂方法模式可以通过一个水果工厂的例子来进一步说明。假设我们有一个抽象的“水果”产品，以及几种不同的具体水果，每种水果都由一个具体的工厂来创建。</p>
+<h4 id="2-1-1-4-抽象产品（Product）："><a href="#2-1-1-4-抽象产品（Product）：" class="headerlink" title="2.1.1.4 抽象产品（Product）："></a>2.1.1.4 抽象产品（Product）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="2-1-1-5-具体产品（Concrete-Product）："><a href="#2-1-1-5-具体产品（Concrete-Product）：" class="headerlink" title="2.1.1.5 具体产品（Concrete Product）："></a>2.1.1.5 具体产品（Concrete Product）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Apple</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Apple tree is growing&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Orange</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Orange tree is growing&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="2-1-1-6-抽象工厂（Creator）："><a href="#2-1-1-6-抽象工厂（Creator）：" class="headerlink" title="2.1.1.6 抽象工厂（Creator）："></a>2.1.1.6 抽象工厂（Creator）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="2-1-1-7-具体工厂（Concrete-Creator）："><a href="#2-1-1-7-具体工厂（Concrete-Creator）：" class="headerlink" title="2.1.1.7 具体工厂（Concrete Creator）："></a>2.1.1.7 具体工厂（Concrete Creator）：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AppleFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Apple</span>();<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrangeFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Orange</span>();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="2-1-1-8-客户端代码："><a href="#2-1-1-8-客户端代码：" class="headerlink" title="2.1.1.8 客户端代码："></a>2.1.1.8 客户端代码：</h4><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Client</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>        FruitFactory factory;<br><br>        <span class="hljs-comment">// 根据需求选择不同的工厂</span><br>        <span class="hljs-keyword">if</span> (<span class="hljs-string">&quot;apple&quot;</span>.equals(System.getProperty(<span class="hljs-string">&quot;fruit&quot;</span>))) &#123;<br>            factory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AppleFactory</span>();<br>        &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-string">&quot;orange&quot;</span>.equals(System.getProperty(<span class="hljs-string">&quot;fruit&quot;</span>))) &#123;<br>            factory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">OrangeFactory</span>();<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<span class="hljs-string">&quot;Invalid fruit type&quot;</span>);<br>        &#125;<br><br>        <span class="hljs-type">Fruit</span> <span class="hljs-variable">fruit</span> <span class="hljs-operator">=</span> factory.createFruit();<br>        fruit.grow();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，我们定义了一个<code>Fruit</code>接口，它有一个<code>grow</code>方法，用以模拟水果生长的行为。<code>Apple</code>和<code>Orange</code>类实现了<code>Fruit</code>接口，代表了两种具体的水果。</p>
+<p><code>FruitFactory</code>是一个抽象工厂接口，它定义了一个方法<code>createFruit</code>，用于创建<code>Fruit</code>对象。<code>AppleFactory</code>和<code>OrangeFactory</code>是具体工厂，它们分别实现了<code>createFruit</code>方法，以创建<code>Apple</code>和<code>Orange</code>对象。</p>
+<p>客户端代码通过传递的参数决定使用哪种工厂来创建水果对象。在实际应用中，这个参数可以来自用户输入、配置文件或环境变量等。</p>
+<p>工厂方法模式的关键在于，它将对象的创建逻辑封装在工厂类中，而不是在客户端代码中直接创建对象。这样做的好处是，当需要添加新的产品时，只需要添加相应的具体工厂类，而不需要修改客户端代码或抽象工厂接口，从而提高了系统的可扩展性和可维护性。</p>
+<h3 id="2-1-2-抽象工厂模式"><a href="#2-1-2-抽象工厂模式" class="headerlink" title="2.1.2 抽象工厂模式"></a>2.1.2 抽象工厂模式</h3><p>抽象工厂模式（Abstract Factory Pattern）是一种创建型设计模式，它提供了一种方式，可以创建一系列相关或相互依赖的对象，而不需要指定它们的具体类。这种模式通常用于当需要生成多个系列的产品族时，但每次仅需要生成单个系列中的一个产品。</p>
+<h4 id="2-1-2-1-抽象工厂模式的主要角色："><a href="#2-1-2-1-抽象工厂模式的主要角色：" class="headerlink" title="2.1.2.1 抽象工厂模式的主要角色："></a>2.1.2.1 抽象工厂模式的主要角色：</h4><ol>
+<li><strong>抽象工厂（Abstract Factory）</strong>：定义一个接口用于创建一组相关的产品。</li>
+<li><strong>具体工厂（Concrete Factory）</strong>：实现抽象工厂接口，生成一组具体的产品。</li>
+<li><strong>抽象产品（Abstract Product）</strong>：定义了产品的接口。</li>
+<li><strong>具体产品（Concrete Product）</strong>：实现了抽象产品的接口，是抽象工厂能够创建的对象。</li>
+</ol>
+<h4 id="2-1-2-2-结构清晰的文本描述："><a href="#2-1-2-2-结构清晰的文本描述：" class="headerlink" title="2.1.2.2 结构清晰的文本描述："></a>2.1.2.2 结构清晰的文本描述：</h4><p>抽象工厂模式的核心是将产品族中的对象创建过程封装在相应的工厂类中。客户端不需要知道具体的产品是如何创建的，只需要知道它们属于同一个产品族。这样，当需要切换到另一个产品族时，只需要更改工厂类即可，而不需要修改客户端代码。</p>
+<h4 id="2-1-2-3-Java代码示例："><a href="#2-1-2-3-Java代码示例：" class="headerlink" title="2.1.2.3 Java代码示例："></a>2.1.2.3 Java代码示例：</h4><h5 id="2-1-2-3-1-抽象产品（Abstract-Product）："><a href="#2-1-2-3-1-抽象产品（Abstract-Product）：" class="headerlink" title="2.1.2.3.1 抽象产品（Abstract Product）："></a>2.1.2.3.1 抽象产品（Abstract Product）：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span>;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Color</span> &#123;<br>    <span class="hljs-keyword">void</span> <span class="hljs-title function_">fill</span><span class="hljs-params">()</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h5 id="2-1-2-3-2-具体产品（Concrete-Product）："><a href="#2-1-2-3-2-具体产品（Concrete-Product）：" class="headerlink" title="2.1.2.3.2 具体产品（Concrete Product）："></a>2.1.2.3.2 具体产品（Concrete Product）：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Apple</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Apple tree is growing&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Orange</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Fruit</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">grow</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Orange tree is growing&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Red</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Color</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fill</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Filling with red color&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Green</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Color</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">fill</span><span class="hljs-params">()</span> &#123;<br>        System.out.println(<span class="hljs-string">&quot;Filling with green color&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h5 id="2-1-2-3-3-抽象工厂（Abstract-Factory）："><a href="#2-1-2-3-3-抽象工厂（Abstract-Factory）：" class="headerlink" title="2.1.2.3.3 抽象工厂（Abstract Factory）："></a>2.1.2.3.3 抽象工厂（Abstract Factory）：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span>;<br>    Color <span class="hljs-title function_">createColor</span><span class="hljs-params">()</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h5 id="2-1-2-3-4-具体工厂（Concrete-Factory）："><a href="#2-1-2-3-4-具体工厂（Concrete-Factory）：" class="headerlink" title="2.1.2.3.4 具体工厂（Concrete Factory）："></a>2.1.2.3.4 具体工厂（Concrete Factory）：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AppleFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Apple</span>();<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Color <span class="hljs-title function_">createColor</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Red</span>();<br>    &#125;<br>&#125;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OrangeFactory</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">FruitFactory</span> &#123;<br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Fruit <span class="hljs-title function_">createFruit</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Orange</span>();<br>    &#125;<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> Color <span class="hljs-title function_">createColor</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Green</span>();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h5 id="2-1-2-3-5-客户端代码："><a href="#2-1-2-3-5-客户端代码：" class="headerlink" title="2.1.2.3.5 客户端代码："></a>2.1.2.3.5 客户端代码：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Client</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>        FruitFactory factory;<br><br>        <span class="hljs-comment">// 根据需求选择不同的工厂</span><br>        <span class="hljs-keyword">if</span> (<span class="hljs-string">&quot;apple&quot;</span>.equals(System.getProperty(<span class="hljs-string">&quot;fruit&quot;</span>))) &#123;<br>            factory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AppleFactory</span>();<br>        &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-string">&quot;orange&quot;</span>.equals(System.getProperty(<span class="hljs-string">&quot;fruit&quot;</span>))) &#123;<br>            factory = <span class="hljs-keyword">new</span> <span class="hljs-title class_">OrangeFactory</span>();<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<span class="hljs-string">&quot;Invalid fruit type&quot;</span>);<br>        &#125;<br><br>        <span class="hljs-type">Fruit</span> <span class="hljs-variable">fruit</span> <span class="hljs-operator">=</span> factory.createFruit();<br>        <span class="hljs-type">Color</span> <span class="hljs-variable">color</span> <span class="hljs-operator">=</span> factory.createColor();<br><br>        fruit.grow();<br>        color.fill();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，我们定义了两个产品族：<code>Fruit</code>和<code>Color</code>。每个产品族都有自己的抽象产品（<code>Fruit</code>和<code>Color</code>）和具体产品（<code>Apple</code>, <code>Orange</code>, <code>Red</code>, <code>Green</code>）。</p>
+<p><code>FruitFactory</code>是一个抽象工厂，它定义了两个方法：<code>createFruit()</code>和<code>createColor()</code>，分别用于创建水果和颜色。<code>AppleFactory</code>和<code>OrangeFactory</code>是具体工厂，它们实现了<code>FruitFactory</code>接口，并提供了创建相应产品族中的对象的方法。</p>
+<p>客户端代码通过传递的参数决定使用哪种工厂来创建对象。在实际应用中，这个参数可以来自用户输入、配置文件或环境变量等。</p>
+<p>抽象工厂模式非常适合于当你需要生产一系列产品，而这些产品之间存在相关性或相互依赖性时。通过使用抽象工厂模式，你可以避免硬编码具体的产品类，从而提高系统的灵活性和可扩展性。</p>
+<h3 id="2-1-3-建造者模式"><a href="#2-1-3-建造者模式" class="headerlink" title="2.1.3 建造者模式"></a>2.1.3 建造者模式</h3><p>建造者模式（Builder Pattern）是一种创建型设计模式，用于创建一个复杂对象。它允许通过指定复杂对象的类型和内容来逐步构造一个复杂对象，并允许它分步骤进行。该模式隐藏了对象创建的细节，同时提供了一种创建对象的灵活方式。</p>
+<p>建造者模式主要包含以下几个角色：</p>
+<ol>
+<li><strong>产品（Product）</strong>：需要创建的复杂对象。</li>
+<li><strong>建造者（Builder）</strong>：创建产品的过程和步骤。</li>
+<li><strong>指挥者（Director）</strong>：管理建造过程，它知道如何使用建造者来构造产品。</li>
+<li><strong>具体建造者（Concrete Builder）</strong>：实现建造者接口，创建具体产品。</li>
+</ol>
+<p>当建造者（Builder）和指挥者（Director）都是内部类时，这种设计通常用于当建造过程和指挥逻辑都与外部类紧密相关，且不需要在外部类之外独立存在的情况。内部类提供了一种将相关操作封装在同一个类作用域内的方法，这有助于隐藏实现细节，并且使得外部类的使用更简洁。</p>
+<h4 id="2-1-3-1-Java代码示例："><a href="#2-1-3-1-Java代码示例：" class="headerlink" title="2.1.3.1 Java代码示例："></a>2.1.3.1 Java代码示例：</h4><h5 id="2-1-3-1-1-外部类，包含产品、建造者和指挥者内部类："><a href="#2-1-3-1-1-外部类，包含产品、建造者和指挥者内部类：" class="headerlink" title="2.1.3.1.1 外部类，包含产品、建造者和指挥者内部类："></a>2.1.3.1.1 外部类，包含产品、建造者和指挥者内部类：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ComputerFactory</span> &#123;<br><br>    <span class="hljs-comment">// 产品类</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Computer</span> &#123;<br>        <span class="hljs-keyword">private</span> String cpu;<br>        <span class="hljs-keyword">private</span> String ram;<br>        <span class="hljs-keyword">private</span> String hardDisk;<br><br>        <span class="hljs-comment">// 构造方法、getter和setter省略</span><br>        <span class="hljs-keyword">public</span> <span class="hljs-title function_">Computer</span><span class="hljs-params">(String cpu, String ram, String hardDisk)</span> &#123;<br>            <span class="hljs-built_in">this</span>.cpu = cpu;<br>            <span class="hljs-built_in">this</span>.ram = ram;<br>            <span class="hljs-built_in">this</span>.hardDisk = hardDisk;<br>        &#125;<br><br>        <span class="hljs-meta">@Override</span><br>        <span class="hljs-keyword">public</span> String <span class="hljs-title function_">toString</span><span class="hljs-params">()</span> &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Computer&#123;&quot;</span> +<br>                    <span class="hljs-string">&quot;cpu=&#x27;&quot;</span> + cpu + <span class="hljs-string">&#x27;\&#x27;&#x27;</span> +<br>                    <span class="hljs-string">&quot;, ram=&#x27;&quot;</span> + ram + <span class="hljs-string">&#x27;\&#x27;&#x27;</span> +<br>                    <span class="hljs-string">&quot;, hardDisk=&#x27;&quot;</span> + hardDisk + <span class="hljs-string">&#x27;\&#x27;&#x27;</span> +<br>                    <span class="hljs-string">&#x27;&#125;&#x27;</span>;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 建造者内部类</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ComputerBuilder</span> &#123;<br>        <span class="hljs-keyword">private</span> String cpu;<br>        <span class="hljs-keyword">private</span> String ram;<br>        <span class="hljs-keyword">private</span> String hardDisk;<br><br>        <span class="hljs-keyword">public</span> ComputerBuilder <span class="hljs-title function_">setCPU</span><span class="hljs-params">(String cpu)</span> &#123;<br>            <span class="hljs-built_in">this</span>.cpu = cpu;<br>            <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>;<br>        &#125;<br><br>        <span class="hljs-keyword">public</span> ComputerBuilder <span class="hljs-title function_">setRAM</span><span class="hljs-params">(String ram)</span> &#123;<br>            <span class="hljs-built_in">this</span>.ram = ram;<br>            <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>;<br>        &#125;<br><br>        <span class="hljs-keyword">public</span> ComputerBuilder <span class="hljs-title function_">setHardDisk</span><span class="hljs-params">(String hardDisk)</span> &#123;<br>            <span class="hljs-built_in">this</span>.hardDisk = hardDisk;<br>            <span class="hljs-keyword">return</span> <span class="hljs-built_in">this</span>;<br>        &#125;<br><br>        <span class="hljs-keyword">public</span> Computer <span class="hljs-title function_">build</span><span class="hljs-params">()</span> &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Computer</span>(cpu, ram, hardDisk);<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 指挥者内部类</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ComputerDirector</span> &#123;<br>        <span class="hljs-keyword">public</span> Computer <span class="hljs-title function_">construct</span><span class="hljs-params">()</span> &#123;<br>            <span class="hljs-type">ComputerBuilder</span> <span class="hljs-variable">builder</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ComputerBuilder</span>();<br>            <span class="hljs-comment">// 组装计算机</span><br>            <span class="hljs-keyword">return</span> builder<br>                    .setCPU(<span class="hljs-string">&quot;Intel Core i7&quot;</span>)<br>                    .setRAM(<span class="hljs-string">&quot;16GB&quot;</span>)<br>                    .setHardDisk(<span class="hljs-string">&quot;1TB SSD&quot;</span>)<br>                    .build();<br>        &#125;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h5 id="2-1-3-1-2-客户端代码："><a href="#2-1-3-1-2-客户端代码：" class="headerlink" title="2.1.3.1.2 客户端代码："></a>2.1.3.1.2 客户端代码：</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Client</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> &#123;<br>        <span class="hljs-comment">// 使用ComputerFactory的指挥者构建计算机</span><br>        <span class="hljs-type">Computer</span> <span class="hljs-variable">computer</span> <span class="hljs-operator">=</span> ComputerFactory.ComputerDirector.construct();<br>        System.out.println(computer);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在这个例子中，<code>Computer</code> 是最终要构建的产品。<code>ComputerFactory</code> 包含了两个内部类：<code>ComputerBuilder</code>（建造者）和 <code>ComputerDirector</code>（指挥者）。建造者负责逐步构建产品，而指挥者负责指导建造过程。</p>
+<p>客户端代码通过 <code>ComputerFactory.ComputerDirector.construct()</code> 来构建 <code>Computer</code> 对象。由于建造者和指挥者都是内部类，它们可以直接访问 <code>ComputerFactory</code> 的成员，包括私有成员，这使得建造过程更加直接和高效。</p>
+<p>使用内部类实现建造者和指挥者模式，可以使得代码更加紧凑，同时保持了封装性。这种设计适用于建造逻辑和指挥逻辑仅在特定上下文中使用，不需要在外部类之外独立存在的情况。</p>
+<h3 id="2-1-4-单例模式"><a href="#2-1-4-单例模式" class="headerlink" title="2.1.4 单例模式"></a>2.1.4 单例模式</h3><h1 id="3-参考文献"><a href="#3-参考文献" class="headerlink" title="3 参考文献"></a>3 参考文献</h1><ol>
+<li><a target="_blank" rel="noopener" href="https://www.itbaima.cn/document/6386mh7anqt4tzyv">https://www.itbaima.cn/document/6386mh7anqt4tzyv</a></li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" class="category-chain-item">后端开发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Java/">#Java</a>
+      
+        <a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">#设计模式</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Java设计模式</div>
+      <div>https://alleyf.github.io/2024/05/0002ccdaebd2.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年5月12日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/06/7f9cb5d753a7.html" title="A survey of large language models">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">A survey of large language models</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/05/20a55b7b98e2.html" title="latex手册">
+                        <span class="hidden-mobile">latex手册</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2024/05/0002ccdaebd2.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

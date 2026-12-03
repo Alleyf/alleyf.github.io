@@ -1,0 +1,1020 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="0.1.1.1 📋 ​​论文元信息速览表​​   关键项 内容    ​​标题​​ Large Language Models-guided Dynamic Adaptation for Temporal Knowledge Graph Reasoning   ​​作者天团​​ 王佳璞（北工大）、孙凯（北工大）、罗林浩（莫纳什）、魏伟（港大）等   ​​核心武器​​ ​​LLM-DA框架​​（大">
+<meta property="og:type" content="article">
+<meta property="og:title" content="让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技​——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单">
+<meta property="og:url" content="https://alleyf.github.io/2025/10/98188abf8521.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="0.1.1.1 📋 ​​论文元信息速览表​​   关键项 内容    ​​标题​​ Large Language Models-guided Dynamic Adaptation for Temporal Knowledge Graph Reasoning   ​​作者天团​​ 王佳璞（北工大）、孙凯（北工大）、罗林浩（莫纳什）、魏伟（港大）等   ​​核心武器​​ ​​LLM-DA框架​​（大">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/250">
+<meta property="article:published_time" content="2025-10-10T11:44:02.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:50:28.371Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/250">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技​——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单 - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技​——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-10-10 19:44" pubdate>
+          2025年10月10日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          19 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技​——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h4 id="0-1-1-1-📋-​​论文元信息速览表​​"><a href="#0-1-1-1-📋-​​论文元信息速览表​​" class="headerlink" title="0.1.1.1 📋 ​​论文元信息速览表​​"></a>0.1.1.1 📋 ​<strong>​论文元信息速览表​</strong>​</h4><table>
+<thead>
+<tr>
+<th>关键项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>​<strong>​标题​</strong>​</td>
+<td>Large Language Models-guided Dynamic Adaptation for Temporal Knowledge Graph Reasoning</td>
+</tr>
+<tr>
+<td>​<strong>​作者天团​</strong>​</td>
+<td>王佳璞（北工大）、孙凯（北工大）、罗林浩（莫纳什）、魏伟（港大）等</td>
+</tr>
+<tr>
+<td>​<strong>​核心武器​</strong>​</td>
+<td>​<strong>​LLM-DA框架​</strong>​（大模型引导的动态适应方法）</td>
+</tr>
+<tr>
+<td>​<strong>​代码开源​</strong>​</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jiapuwang/LLM-DA.git">GitHub传送门</a></td>
+</tr>
+<tr>
+<td>​<strong>​终极目标​</strong>​</td>
+<td>让AI精准预测未来事件（比如”拜登哪天会发推特骂特朗普”😏）</td>
+</tr>
+<tr>
+<td>​<strong>​学术顶会​</strong>​</td>
+<td>NeurIPS 2024（AI界奥斯卡提名！）</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="0-1-2-🧠-​​一、为啥要搞”时序知识图谱”？​​"><a href="#0-1-2-🧠-​​一、为啥要搞”时序知识图谱”？​​" class="headerlink" title="0.1.2 🧠 ​​一、为啥要搞”时序知识图谱”？​​"></a>0.1.2 🧠 ​<strong>​一、为啥要搞”时序知识图谱”？​</strong>​</h3><blockquote>
+<p>​<strong>​传统知识图谱​</strong>​：像静态通讯录，只记录”马云是阿里巴巴创始人”</p>
+<p>​<strong>​时序知识图谱(TKG)​</strong>​：像朋友圈动态流，记录”马云2023年辞任董事→2024年投资AI农业”⏳</p>
+</blockquote>
+<p>​<strong>​痛点吐槽​</strong>​：</p>
+<ul>
+<li><p>​<strong>​深度学习派​</strong>​：预测准但像黑盒算命，问就是”玄学”（🙅♂️解释权归AI所有）</p>
+</li>
+<li><p>​<strong>​规则推理派​</strong>​：逻辑清晰但跟不上时代（规则更新速度≈树懒爬行）</p>
+</li>
+</ul>
+<hr>
+<h3 id="0-1-3-💡-​​二、LLM-DA的骚操作：让大模型当”规则进化导师”​​"><a href="#0-1-3-💡-​​二、LLM-DA的骚操作：让大模型当”规则进化导师”​​" class="headerlink" title="0.1.3 💡 ​​二、LLM-DA的骚操作：让大模型当”规则进化导师”​​"></a>0.1.3 💡 ​<strong>​二、LLM-DA的骚操作：让大模型当”规则进化导师”​</strong>​</h3><h4 id="0-1-3-1-​​核心三连招​​（附论文原图实况解说👇）"><a href="#0-1-3-1-​​核心三连招​​（附论文原图实况解说👇）" class="headerlink" title="0.1.3.1 ​​核心三连招​​（附论文原图实况解说👇）"></a>0.1.3.1 ​<strong>​核心三连招​</strong>​（附论文原图实况解说👇）</h4><p>​<strong>​Step 1️⃣：历史数据”考古” → 大模型提炼黄金规则​</strong>​</p>
+<blockquote>
+<p>用​<strong>​约束马尔可夫随机游走​</strong>​在历史事件中挖宝（像玩时间线版《刺客信条》）</p>
+</blockquote>
+<p><img src="https://hunyuan-plugin-private-1258344706.cos.ap-nanjing.myqcloud.com/pdf_youtu/img/39c6b19d1755046df5799e5675f8bb82-image.png?q-sign-algorithm=sha1&q-ak=AKID372nLgqocp7HZjfQzNcyGOMTN3Xp6FEA&q-sign-time=1760095816;2075455816&q-key-time=1760095816;2075455816&q-header-list=host&q-url-param-list=&q-signature=091e21664d7f8995ba3493c6d0908a2d64cb1095" srcset="/img/loading.gif" lazyload></p>
+<p>​<strong>​学术裁缝灵感​</strong>​：</p>
+<blockquote>
+<p>✅ ​<strong>​规则生成Prompt黑科技​</strong>​：让ChatGPT当”规则发明家”（喂历史事件+候选关系）</p>
+<figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs 1c">你是个TKGR老司机！请基于<span class="hljs-string">&quot;国家A经济援助国家B&quot;</span>的历史记录，  <br>生成像<span class="hljs-string">&quot;经济援助←签订贸易协议&amp;领导人互访&quot;</span>这样的因果规则！<br></code></pre></td></tr></table></figure>
+</blockquote>
+<hr>
+<p>​<strong>​Step 2️⃣：动态规则进化 → 大模型在线”打补丁”​</strong>​</p>
+<blockquote>
+<p>​<strong>​关键发现​</strong>​：知识图谱的分布随时间漂移（像微博热搜榜每分钟刷新）</p>
+</blockquote>
+<p><img src="https://hunyuan-plugin-private-1258344706.cos.ap-nanjing.myqcloud.com/pdf_youtu/img/3e586dfdf28bea29d3fc7e2f299d5493-image.png?q-sign-algorithm=sha1&q-ak=AKID372nLgqocp7HZjfQzNcyGOMTN3Xp6FEA&q-sign-time=1760095819;2075455819&q-key-time=1760095819;2075455819&q-header-list=host&q-url-param-list=&q-signature=07e91bfc478195e70928b1bb7a820fac2c5e628c" srcset="/img/loading.gif" lazyload></p>
+<p>​<strong>​骚操作​</strong>​：</p>
+<ol>
+<li><p>用​<strong>​置信度评分​</strong>​揪出”过气规则”（例：旧规则”制裁→断交”在新数据中不准）</p>
+</li>
+<li><p>用最新事件给大模型发”补丁任务”：</p>
+</li>
+</ol>
+<figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs 1c">紧急更新！旧规则<span class="hljs-string">&quot;制裁→断交&quot;</span>现在翻车了，  <br>根据<span class="hljs-number">2024</span>年新数据（制裁后反而联合军演），生成新规则！<br></code></pre></td></tr></table></figure>
+
+<hr>
+<p>​<strong>​Step 3️⃣：双引擎推理 → 规则派+图神经网络” hybrid双打”​</strong>​</p>
+<blockquote>
+<p>​<strong>​规则派​</strong>​：用逻辑链推导候选答案（如：A访B + B与C谈判 → 预测A与C合作）</p>
+<p>​<strong>​图神经网络派​</strong>​：捕捉邻居节点暗箱操作（像偷看朋友圈共同好友）</p>
+<p>​<strong>​融合公式​</strong>​：最终得分 &#x3D; 规则推理分×0.9 + 图模型分×0.1（论文实测最佳配方）</p>
+</blockquote>
+<pre><code class=" mermaid">graph LR  
+A[查询：普京和谁2025年会谈？] --&gt; B&#123;规则推理引擎&#125;  
+A --&gt; C&#123;图神经网络引擎&#125;  
+B --&gt; D[候选1：马克龙 得分0.92]  
+C --&gt; E[候选2：拜登 得分0.88]  
+D --&gt; F[加权总分：0.92 * 0.9 + 0.88 * 0.1 = 0.916]  
+E --&gt; G[加权总分：0.88 * 0.9 + 0.92 * 0.1 = 0.884]  
+F --&gt; H[输出TOP1：马克龙]
+</code></pre>
+
+<hr>
+<h3 id="0-1-4-🏆-​​三、实验结果：把前辈模型按在地上摩擦​​"><a href="#0-1-4-🏆-​​三、实验结果：把前辈模型按在地上摩擦​​" class="headerlink" title="0.1.4 🏆 ​​三、实验结果：把前辈模型按在地上摩擦​​"></a>0.1.4 🏆 ​<strong>​三、实验结果：把前辈模型按在地上摩擦​</strong>​</h3><table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>方法</th>
+<th>MRR（得分越高越强）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ICEWS14</td>
+<td>传统SOTA</td>
+<td>0.328</td>
+</tr>
+<tr>
+<td></td>
+<td>​<strong>​LLM-DA​</strong>​</td>
+<td>​<strong>​0.379​</strong>​↑15.5%</td>
+</tr>
+<tr>
+<td>ICEWS05-15</td>
+<td>大模型baseline</td>
+<td>0.241</td>
+</tr>
+<tr>
+<td></td>
+<td>​<strong>​LLM-DA​</strong>​</td>
+<td>​<strong>​0.297​</strong>​↑23.2%</td>
+</tr>
+</tbody></table>
+<p>​<strong>​暴打同行名场面​</strong>​：</p>
+<ul>
+<li><p>预测”2024中美关系事件”准确率超传统方法 ​<strong>​23%​</strong>​（外交部直呼内行）</p>
+</li>
+<li><p>动态适应后规则质量↑↑↑（旧规则淘汰率高达60%！）</p>
+</li>
+</ul>
+<p><img src="https://hunyuan-plugin-private-1258344706.cos.ap-nanjing.myqcloud.com/pdf_youtu/img/b6b47f532f339d84e32c4e98a4a493ce-image.png?q-sign-algorithm=sha1&q-ak=AKID372nLgqocp7HZjfQzNcyGOMTN3Xp6FEA&q-sign-time=1760095827;2075455827&q-key-time=1760095827;2075455827&q-header-list=host&q-url-param-list=&q-signature=8bb28a4ae3fd1784f10ae82b491655ba39137f25" srcset="/img/loading.gif" lazyload></p>
+<hr>
+<h3 id="0-1-5-💥-​​四、研一必薅的创新点（学术裁缝缝纫指南）​​"><a href="#0-1-5-💥-​​四、研一必薅的创新点（学术裁缝缝纫指南）​​" class="headerlink" title="0.1.5 💥 ​​四、研一必薅的创新点（学术裁缝缝纫指南）​​"></a>0.1.5 💥 ​<strong>​四、研一必薅的创新点（学术裁缝缝纫指南）​</strong>​</h3><ol>
+<li><p>​<strong>​让大模型当”规则矿工”​</strong>​ ⛏️</p>
+<ul>
+<li><p>​<strong>​裁缝复用场景​</strong>​：医疗事件预测&#x2F;金融风险传导分析</p>
+</li>
+<li><p>​<strong>​精髓​</strong>​：用Prompt控制LLM生成结构化规则（省去手写规则的血泪史）</p>
+</li>
+</ul>
+</li>
+<li><p>​<strong>​规则动态进化机制​</strong>​ 🔄</p>
+<ul>
+<li><p>​<strong>​抄作业重点​</strong>​：</p>
+<ul>
+<li><p>置信度阈值过滤过气规则（论文设θ&#x3D;0.01）</p>
+</li>
+<li><p>用当前数据给LLM发”规则更新任务”（需设计迭代式Prompt）</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>​<strong>​上下文关系选择器​</strong>​ 🎯</p>
+<ul>
+<li><p>​<strong>​偷师技巧​</strong>​：</p>
+  <figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-comment"># 用Sentence-BERT计算关系相似度（学术裁缝可直接调用）  </span><br>top_k_relations = sorted(relations, <span class="hljs-attribute">key</span>=lambda r: cosine_sim(rule_head, r), <span class="hljs-attribute">reverse</span>=<span class="hljs-literal">True</span>)[:k]<br></code></pre></td></tr></table></figure></li>
+</ul>
+</li>
+<li><p>​<strong>​免微调白嫖大模型​</strong>​ 🎫</p>
+<ul>
+<li>​<strong>​穷人实验室福音​</strong>​：整个框架只需调用ChatGPT API（论文用gpt-3.5-turbo-0215）</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="0-1-6-🚀-​​五、总结：一条让科研狗少掉头发的明路​​"><a href="#0-1-6-🚀-​​五、总结：一条让科研狗少掉头发的明路​​" class="headerlink" title="0.1.6 🚀 ​​五、总结：一条让科研狗少掉头发的明路​​"></a>0.1.6 🚀 ​<strong>​五、总结：一条让科研狗少掉头发的明路​</strong>​</h3><blockquote>
+<p>​<strong>​LLM-DA &#x3D; 大模型知识抽取 + 规则动态进化 + 多源推理融合​</strong>​</p>
+<p>相当于给AI装了：</p>
+<ul>
+<li><p>​<strong>​时光机​</strong>​（分析历史规律）</p>
+</li>
+<li><p>​<strong>​热搜追踪器​</strong>​（实时更新知识）</p>
+</li>
+<li><p>​<strong>​侦探+预言家双职业​</strong>​（规则+图神经网络混合推理）</p>
+</li>
+</ul>
+</blockquote>
+<p>​<strong>​研一行动指南​</strong>​：</p>
+<p>1️⃣ 赶紧clone<a target="_blank" rel="noopener" href="https://github.com/jiapuwang/LLM-DA.git">开源代码</a></p>
+<p>2️⃣ 把”动态适应策略”迁移到你的任务（比如预测股市&#x2F;疫情传播）</p>
+<p>3️⃣ 发论文时记得说”受腾讯LLM-DA启发”（手动狗头）</p>
+<blockquote>
+<p>​<strong>​名言警句​</strong>​：</p>
+<p>“没有过时的规则，只有不会更新的LLM打工人！” ——By 在实验室肝论文的你 😭</p>
+</blockquote>
+<p>（表情包彩蛋：请脑补AI左手拿历史书，右手刷抖音热搜，脚下还踩着”过气规则”垃圾桶的画面）</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/" class="category-chain-item">科研学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/research/">#research</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>让AI学会时间管理 腾讯元宝揭秘时序知识图谱推理黑科技​——当大模型遇上动态规则进化，预测未来事件像刷朋友圈一样简单</div>
+      <div>https://alleyf.github.io/2025/10/98188abf8521.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年10月10日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2025/10/17c77e1f0dcb.html" title="A Survey on Temporal Knowledge Graph Representation Learning and Applications">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">A Survey on Temporal Knowledge Graph Representation Learning and Applications</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/10/8c4ee73a5802.html" title="《时序图谱遇上大模型 TGL-LLM如何用 时空双修 突破预测瓶颈》">
+                        <span class="hidden-mobile">《时序图谱遇上大模型 TGL-LLM如何用 时空双修 突破预测瓶颈》</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2025/10/98188abf8521.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>

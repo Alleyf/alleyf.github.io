@@ -1,0 +1,1070 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <link rel="icon" href="http://img.fcs.cloudns.ch/pics/202311162214229.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="fcs">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="基于大语言模型的时序知识图谱推理研究开题研究方向探讨汇报人：范财胜所属单位：华中科技大学汇报时间：2025-09-09联系方式：&#99;&#115;&#x66;&#97;&#110;&#64;&#x68;&#x75;&#115;&#x74;&#x2e;&#101;&#x64;&#117;&#46;&#x63;&#110;       研究背景与动机 核心研究问题 拟采用方法与技术路线">
+<meta property="og:type" content="article">
+<meta property="og:title" content="基于大语言模型的时序知识图谱推理研究">
+<meta property="og:url" content="https://alleyf.github.io/2025/09/02fbf66e902a.html">
+<meta property="og:site_name" content="alleyf">
+<meta property="og:description" content="基于大语言模型的时序知识图谱推理研究开题研究方向探讨汇报人：范财胜所属单位：华中科技大学汇报时间：2025-09-09联系方式：&#99;&#115;&#x66;&#97;&#110;&#64;&#x68;&#x75;&#115;&#x74;&#x2e;&#101;&#x64;&#117;&#46;&#x63;&#110;       研究背景与动机 核心研究问题 拟采用方法与技术路线">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://picsum.photos/800/250">
+<meta property="article:published_time" content="2025-09-08T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-03-08T16:47:28.302Z">
+<meta property="article:author" content="alleyf">
+<meta property="article:tag" content="科研">
+<meta property="article:tag" content="NLP，KG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://picsum.photos/800/250">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>基于大语言模型的时序知识图谱推理研究 - alleyf</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alleyf.github.io","root":"/","version":"1.9.2","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":true,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"d57048846da607439cf11718741f2eb0","google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?d57048846da607439cf11718741f2eb0";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start --><script> let HEXO_MMEDIA_DATA = { js: [], css: [], aplayerData: [], metingData: [], artPlayerData: [], dplayerData: []}; </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.0.0"><link rel="alternate" href="/atom.xml" title="alleyf" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Mr.Alleyf</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首页
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                归档
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分类
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                标签
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/gallery/">
+                <i class="iconfont icon-images"></i>
+                画廊
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                RSS
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" target="_blank" rel="noopener" href="https://github.com/Alleyf">
+                <i class="iconfont icon-github-fill"></i>
+                Github
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                关于
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/">
+                <i class="iconfont icon-link-fill"></i>
+                友链
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://random-api.czl.net/pic/czlwb') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="基于大语言模型的时序知识图谱推理研究"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        fcs
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-09-09 00:00" pubdate>
+          2025年9月9日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          5.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          47 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">基于大语言模型的时序知识图谱推理研究</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2 个月前
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <!-- _class: cover_a -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+<!-- _paginate: "" -->
+
+<h1 id="基于大语言模型的时序知识图谱推理研究"><a href="#基于大语言模型的时序知识图谱推理研究" class="headerlink" title="基于大语言模型的时序知识图谱推理研究"></a>基于大语言模型的时序知识图谱推理研究</h1><h5 id="开题研究方向探讨"><a href="#开题研究方向探讨" class="headerlink" title="开题研究方向探讨"></a>开题研究方向探讨</h5><p>汇报人：<a href="http://alleyf.github.io/">范财胜</a><br>所属单位：华中科技大学<br>汇报时间：2025-09-09<br>联系方式：<a href="mailto:&#99;&#115;&#x66;&#97;&#110;&#64;&#x68;&#x75;&#115;&#x74;&#x2e;&#101;&#x64;&#117;&#46;&#x63;&#110;">&#99;&#115;&#x66;&#97;&#110;&#64;&#x68;&#x75;&#115;&#x74;&#x2e;&#101;&#x64;&#117;&#46;&#x63;&#110;</a></p>
+<hr>
+<!-- _class: cols2_ol_ci fglass toc_a -->
+<!-- _footer: "" -->
+<!-- _header: "CONTENT" -->
+
+<ul>
+<li><a href="#%F0%9F%93%9C%20%E7%A0%94%E7%A9%B6%E8%83%8C%E6%99%AF%E4%B8%8E%E5%8A%A8%E6%9C%BA">研究背景与动机</a></li>
+<li><a href="#%E2%9D%93%20%E6%A0%B8%E5%BF%83%E7%A0%94%E7%A9%B6%E9%97%AE%E9%A2%98">核心研究问题</a></li>
+<li><a href="#%F0%9F%93%8A%20%E6%8B%9F%E9%87%87%E7%94%A8%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF">拟采用方法与技术路线</a></li>
+<li><a href="#%E2%9A%A0%EF%B8%8F%20%E9%A2%84%E6%9C%9F%E6%8C%91%E6%88%98%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88">预期挑战与解决方案</a></li>
+<li><a href="#%F0%9F%92%AC%20%E5%BC%80%E6%94%BE%E8%AE%A8%E8%AE%BA%E4%B8%8E%E5%AF%BB%E6%B1%82%E5%BB%BA%E8%AE%AE">开放讨论与寻求建议</a></li>
+</ul>
+<h1 id="1-📜-研究背景与动机"><a href="#1-📜-研究背景与动机" class="headerlink" title="1 📜 研究背景与动机"></a>1 📜 研究背景与动机</h1><!-- _class: navbar -->
+<!-- _header: \ **[📜研究背景与动机](#3)** *[核心研究问题](#8)* *[拟采用方法](#9)* *[预期挑战](#14)*  *[开放讨论](#17)* -->
+
+<h2 id="1-1-研究现状"><a href="#1-1-研究现状" class="headerlink" title="1.1 研究现状"></a>1.1 研究现状</h2><p>知识图谱（Knowledge Graph, KG）作为一种结构化的数据表示形式，通过实体和关系构成的三元组 $⟨s,r,o⟩$ 来描述现实世界中的事实。传统的静态知识图谱无法有效反映现实世界的动态演变，例如社交网络关系、公司并购事件、或流行病传播等。为了捕捉这种时变的特性，2016年<strong>时序知识图谱（Temporal Knowledge Graph, TKG）</strong> 应运而生。TKG 将事实扩展为四元组  $⟨s,r,o,t⟩$，其中 s、 o 分别代表主体和客体实体，r 代表关系，t 代表时间戳，可以是离散的时间点或连续的时间区间。这种数据结构能够更精确地描绘事件发生的时间，使得对现实世界的建模更加真实和细致。  </p>
+<blockquote>
+<ul>
+<li><code>(研究员 A, 合作, 研究员 B, 2024-01)</code></li>
+<li><code>(研究员 C, 工作单位为, D 大学, 2022)</code></li>
+</ul>
+</blockquote>
+<p><strong>时序知识图谱推理（Temporal Knowledge Graph Reasoning, TKGR）</strong> 是该领域的核心任务之一，其目标是在给定历史事实的情况下，预测图中缺失或未来的事实。该任务与静态知识图谱推理的根本区别在于，TKGR 不仅需要学习图结构中的空间依赖性，还要捕捉实体和关系在时间维度上的动态演化模式。  </p>
+<hr>
+<p>然而，传统的 TKGR 方法，如基于图神经网络（GNN）或规则挖掘的模型，虽然在特定基准上取得了显著进展，但普遍存在以下局限性：</p>
+<ul>
+<li><strong>缺乏可解释性：</strong> 多数深度学习模型是“黑盒”，难以解释其推理过程与决策依据。这在需要高可信度的应用场景（如金融、医疗、司法）中是致命的缺陷。  </li>
+<li><strong>泛化能力弱：</strong> 传统模型主要学习历史数据的统计关联性，而非深层的因果关系。这使得它们在面对数据分布偏移或未来新事件时（即外推任务）表现脆弱。  </li>
+<li><strong>知识时效性差：</strong> 传统模型通常需要耗时耗力地重新训练才能整合新知识。</li>
+</ul>
+<p>  </p>
+<p>大语言模型（Large Language Model, LLM）的出现为解决上述难题提供了新的思路。LLM 凭借其在海量文本数据上预训练所获得的强大自然语言理解、常识推理和跨领域知识，被视为增强 TKG 推理能力的关键。<strong>LLM 与 TKG 的融合被认为是“软性”与“硬性”知识的互补</strong>：LLM 提供灵活、强大的语言理解和推理能力，而 TKG 提供结构化、精确、可溯源的知识。</p>
+<hr>
+<p><img src="http://img.fcs.cloudns.ch/pics/20250909103006191.png" srcset="/img/loading.gif" lazyload alt="#c  h:512 w:512|350"><br><del>使用LLM对TKG推理示例</del></p>
+<blockquote>
+<p>在（a）和（b）中，为LLM提供了不同的历史，促使LLMS为预测的事实推理了不同的答案。</p>
+</blockquote>
+<h2 id="1-2-研究动机"><a href="#1-2-研究动机" class="headerlink" title="1.2 研究动机"></a>1.2 研究动机</h2><ul>
+<li><strong>基础能力层</strong>：LLM 如何有效融入 TKG 推理，以平衡准确性、可解释性和计算效率。</li>
+<li><strong>下游应用层</strong>：<ul>
+<li>构建科研时序知识图谱进行科研态势预测或者科研项目（合作者）推荐。</li>
+<li>构建法律法规和司法案件时序知识图谱进行判决预测。</li>
+</ul>
+</li>
+</ul>
+<h1 id="2-❓-核心研究问题"><a href="#2-❓-核心研究问题" class="headerlink" title="2 ❓ 核心研究问题"></a>2 ❓ 核心研究问题</h1><!-- _class: navbar -->
+<!-- _header: \ *[研究背景与动机](#3)* **[❓核心研究问题](#8)** *[拟采用方法](#9)* *[预期挑战](#14)*  *[开放讨论](#17)* -->
+
+
+<ul>
+<li><p><strong>如何设计一个框架，让 LLM 能够“理解”并“利用”TKG 中的时序结构和演化模式？</strong><br>   <em>例如，是将 TKG 子图转化为 Prompt(KG-LLM)，还是让 LLM 学习 TKG 的嵌入表示？</em></p>
+</li>
+<li><p><strong>LLM 在 TKG 推理中应承担何种角色？</strong><br>   <em>是作为最终的预测器（Generator），还是作为中间的推理规划器（Planner），或是用于生成可解释的推理链？</em></p>
+</li>
+<li><p><strong>该框架能否为社科科研乃至其它领域的应用提供有效支撑？</strong><br>   <em>该框架对知识图谱推理能力的增强是否适用于通用领域，对垂直领域的适配有没有特殊要求或者局限性（数据层面：数据稀疏、领域特性：可解释性要求强）？</em></p>
+</li>
+</ul>
+<h1 id="3-📊-拟采用方法与技术路线"><a href="#3-📊-拟采用方法与技术路线" class="headerlink" title="3 📊 拟采用方法与技术路线"></a>3 📊 拟采用方法与技术路线</h1><!-- _class: navbar -->
+<!-- _header: \ *[研究背景与动机](#3)* *[核心研究问题](#8)* **[📊拟采用方法与技术路线](#9)** *[预期挑战](#14)*  *[开放讨论](#17)* -->
+
+
+<h2 id="3-1-核心架构设想"><a href="#3-1-核心架构设想" class="headerlink" title="3.1 核心架构设想"></a>3.1 核心架构设想</h2><table>
+<thead>
+<tr>
+<th>技术路线</th>
+<th>规则提取与动态适应路线</th>
+<th>时序感知检索增强生成（Temporal - aware RAG）路线</th>
+<th>链式历史推理与 Graph - LLM 混合路线</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代表模型</td>
+<td>&#x3D;&#x3D;LLM-DA (NeurIPS 2024)&#x3D;&#x3D;</td>
+<td>&#x3D;&#x3D;TimeR4 (EMNLP 2024)、GenTKGQA (ACL Findings 2024)&#x3D;&#x3D;</td>
+<td>&#x3D;&#x3D;CoH (ACL 2024)、TGL-LLM (arXiv 2025)&#x3D;&#x3D;</td>
+</tr>
+<tr>
+<td>核心方法</td>
+<td><strong>利用 LLMs 从历史数据提取时序逻辑规则，并通过动态适应策略（dynamic adaptation strategy）更新规则集，以应对时序分布偏移。</strong></td>
+<td><strong>通过检索历史事实来增强 LLMs 生成。该路线强调时序约束过滤和负采样。</strong></td>
+<td><strong>链式推理将复杂任务分解为可管理步骤，解决了 LLM 上下文长度限制，融合图结构信号与 LLM 生成。</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<table>
+<thead>
+<tr>
+<th>技术路线</th>
+<th>规则提取与动态适应路线</th>
+<th>时序感知检索增强生成（Temporal - aware RAG）路线</th>
+<th>链式历史推理与 Graph - LLM 混合路线</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>优势</td>
+<td><strong>高可解释性（逻辑规则路径）；无需昂贵模型微调，能高效处理知识更新；零样本适应性强，适用于稀疏 TKGs。</strong></td>
+<td><strong>显著提升复杂问答性能；鲁棒性强，可处理多粒度时序信息；无需全量训练，资源高效。</strong></td>
+<td><strong>捕捉多跳历史，提供可解释的推理链；擅长处理长尾实体和跨域泛化问题。</strong></td>
+</tr>
+<tr>
+<td>局限</td>
+<td><code>LLM 规则生成过程依然是“黑盒”；规则质量高度依赖 LLM 生成能力；在处理某些长尾实体时准确率可能低于65%；存在幻觉率，规则验证需额外检查。</code></td>
+<td><code>检索延迟可能较高；对齐失败率较高；可能忽略多跳推理路径。</code></td>
+<td><code>多步调用可能累积误差；历史长度过长可能引入噪声；依赖资源密集型微调；部分研究中训练时间较长。</code></td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>&#x3D;&#x3D;动态环境（如实时新闻 TKG），需要可解释的外推预测；资源中等，对持续更新要求高的任务。&#x3D;&#x3D;</td>
+<td>&#x3D;&#x3D;复杂的时序问答（如事件跨年查询），多模态事实检索；隐式问题强，部署延迟敏感。&#x3D;&#x3D;</td>
+<td>&#x3D;&#x3D;稀疏多跳历史（如社会网络），长尾实体预测；需要高可解释性的场景，但计算密集。&#x3D;&#x3D;</td>
+</tr>
+</tbody></table>
+<h2 id="3-2-关键技术点"><a href="#3-2-关键技术点" class="headerlink" title="3.2 关键技术点"></a>3.2 关键技术点</h2><p><strong>时序 Prompt 工程</strong>：如何将时间戳、时序关系和演化模式有效编码为 LLM 可理解的 Prompt，以确保生成结果符合时序约束？</p>
+<pre><code class="hljs">例如：如何设计Prompt模板（如“在t=2023年，基于历史链[A→B→C]，预测下一事件”）以捕捉多粒度时序（日/月/年）并减少幻觉？
+    
+</code></pre>
+<p><strong>可解释性机制</strong>：如何设计输出推理链条或逻辑规则的机制，以增强 TKGs 推理的可追溯性和可验证性？</p>
+<pre><code class="hljs">例如：如何在CoH或LLM-DA中生成可解释的推理路径，并验证其与子图匹配的一致性？
+    
+</code></pre>
+<p><strong>幻觉缓解策略</strong>：如何通过外部知识（如检索或图信号）或约束机制（如负采样、时间过滤）减少 LLM 在 TKGs 推理中的幻觉？</p>
+<pre><code class="hljs">例如：如何在RAG中优化负采样生成，降低O(n^2)复杂性并减少对齐失败率？
+</code></pre>
+<hr>
+<p><strong>多跳推理优化</strong>：如何设计算法或架构以支持复杂多跳推理，捕捉长期历史依赖，同时控制计算复杂性？</p>
+<pre><code class="hljs">例如：如何通过链式提示或子图分解，提升多跳外推场景的Hits@1(回答排序第一且正确的比例)？
+    
+</code></pre>
+<p><strong>长尾实体与稀疏数据处理</strong>：如何提升 LLM 在稀疏 TKGs 或长尾实体上的推理性能，克服数据不平衡问题？</p>
+<pre><code class="hljs">例如：如何通过嵌入增强或规则泛化，改善长尾实体推理的准确率？
+    
+</code></pre>
+<p><strong>资源效率与可扩展性</strong>：如何在资源受限环境中（如单 GPU 或边缘设备）优化 LLM-TKG 推理，降低训练&#x2F;推理时间？</p>
+<pre><code class="hljs">例如：如何通过参数高效微调（如LoRA）或检索剪枝，使推理延迟从&gt;1s降至毫秒级，适用于实时新闻TKGs？
+</code></pre>
+<h1 id="4-⚠️-预期挑战与解决方案"><a href="#4-⚠️-预期挑战与解决方案" class="headerlink" title="4 ⚠️ 预期挑战与解决方案"></a>4 ⚠️ 预期挑战与解决方案</h1><!-- _class: navbar -->
+<!-- _header: \ *[研究背景与动机](#3)* *[核心研究问题](#8)* *[拟采用方法](#9)* **[⚠️预期挑战与解决方案](#14)**  *[开放讨论](#17)* -->
+
+
+<table>
+<thead>
+<tr>
+<th align="left">挑战 (Challenge)</th>
+<th align="left">描述 (Description)</th>
+<th align="left">解决方案 (Solutions)</th>
+<th align="left">相关研究 (Related Work)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>时序-语义鸿沟 (Temporal-Semantic Gap)</strong></td>
+<td align="left">LLM擅长处理自然语言的语义，但对精确的时间戳、时序依赖和动态演化模式缺乏原生理解能力。&#x3D;&#x3D;如何将TKG中结构化的时序信息（如“2024-01-01”）有效“翻译”成LLM能理解并利用的语义信号&#x3D;&#x3D;，是一个核心难题。</td>
+<td align="left"><strong>时序Prompt工程：</strong> 设计专门的提示模板，将时间信息编码为自然语言描述（如“在2024年初”、“事件发生后的三个月内”）。</td>
+<td align="left">《Pre-trained Language Model with Prompts for TKG Completion》 (PPT) 通过将时间间隔转化为提示词。<br>《SToKE》通过构建事件演化树（EET）将 TKG 结构化为序列，使 LLM 能处理。</td>
+</tr>
+</tbody></table>
+<hr>
+<table>
+<thead>
+<tr>
+<th align="left">挑战 (Challenge)</th>
+<th align="left">描述 (Description)</th>
+<th align="left">解决方案 (Solutions)</th>
+<th align="left">相关研究 (Related Work)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>数据稀疏与长尾实体 (Data Sparsity &amp; Long-tail Entities)</strong></td>
+<td align="left">&#x3D;&#x3D;TKG中大量实体是“长尾”的，仅有少量观测数据&#x3D;&#x3D;。LLM的微调严重依赖数据，面对新实体或稀疏实体时容易失效。</td>
+<td align="left"><strong>少样本&#x2F;零样本学习：</strong> 采用元学习（Meta-Learning）框架，让模型学会“如何从少量样本中学习”。</td>
+<td align="left">《Learning to Sample and Aggregate: Few-shot Reasoning over TKGs》 (MetaTKGR) 提出元学习框架，动态采样和聚合邻居信息。</td>
+</tr>
+<tr>
+<td align="left"><strong>灾难性遗忘 (Catastrophic Forgetting)</strong></td>
+<td align="left">TKG是动态演化的，新事件不断涌现。&#x3D;&#x3D;在持续学习新知识的过程中，模型可能会遗忘旧的重要模式&#x3D;&#x3D;，导致历史知识的性能下降。</td>
+<td align="left"><strong>经验回放：</strong> 有选择地存储和重放过去的关键事件或实体表示。<br><strong>正则化技术：</strong> 引入正则化项，约束模型参数的更新，保护对旧知识重要的参数。</td>
+<td align="left">《History Repeats: Overcoming Catastrophic Forgetting…》提出基于聚类的经验回放和时间正则化。</td>
+</tr>
+</tbody></table>
+<hr>
+<table>
+<thead>
+<tr>
+<th align="left">挑战 (Challenge)</th>
+<th align="left">描述 (Description)</th>
+<th align="left">解决方案 (Solutions)</th>
+<th align="left">相关研究 (Related Work)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>复杂推理能力不足 (Insufficient Complex Reasoning)</strong></td>
+<td align="left">&#x3D;&#x3D;LLM可能擅长单跳推理，但在处理需要多跳、因果或反事实的复杂时序推理时表现不佳&#x3D;&#x3D;。例如，难以捕捉“事件A是事件B的前驱”这种间接依赖。</td>
+<td align="left"><strong>思维链提示：</strong> 设计Prompt引导LLM生成中间推理步骤。<br><strong>引入外部推理模块：</strong> 将 LLM 与专门的时序推理模型（如 TiRGN, CENET）结合，让 LLM 负责语义理解，专用模块负责复杂时序计算。</td>
+<td align="left">《Chain-of-History…》逐步探索高阶历史，从而使LLM在TKG预测中能够有效利用高阶历史信息</td>
+</tr>
+<tr>
+<td align="left"><strong>可解释性与可信度 (Explainability &amp; Trustworthiness)</strong></td>
+<td align="left">&#x3D;&#x3D;LLM常被视为“黑盒”，其推理过程不透明&#x3D;&#x3D;。在法律、金融等高风险领域，用户需要知道“为什么”会得出某个预测结果。</td>
+<td align="left"><strong>规则引导的推理：</strong> 将LLM的输出与从TKG中挖掘的时序逻辑规则（如TLogic）相结合，用规则为LLM的预测提供解释。</td>
+<td align="left">《TLogic…》强调了提供基于因果或逻辑的可解释性。</td>
+</tr>
+</tbody></table>
+<h1 id="5-💬-开放讨论与寻求建议"><a href="#5-💬-开放讨论与寻求建议" class="headerlink" title="5 💬 开放讨论与寻求建议"></a>5 💬 开放讨论与寻求建议</h1><!-- _class: navbar -->
+<!-- _header: \ *[研究背景与动机](#3)* *[核心研究问题](#8)* *[拟采用方法](#9)* *[预期挑战](#14)*  **[💬 开放讨论与寻求建议](#17)** -->
+
+
+<blockquote>
+<ul>
+<li>该研究的可行性和应用场景的适配性（&#x3D;&#x3D;是否适合司法判决预测、或者科研项目合作者推荐，效果提升是否显著&#x3D;&#x3D;）？</li>
+<li>在上述三种架构技术路线中，<strong>您认为哪一种更具研究价值和可行性</strong>？</li>
+<li>根据上述调研结果，该研究在此基础上<code>有哪些潜在创新点和侧重点</code>？</li>
+</ul>
+</blockquote>
+<h1 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h1><!-- _class: navbar -->
+
+
+<p>[1] Wei, W., et al. “Large Language Models-guided Dynamic Adaptation for Temporal Knowledge Graph Reasoning.” NeurIPS, 2024. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2405.14170">arXiv:2405.14170</a>.<br>[2] Jin, Z., et al. “Time-aware Retrieval-Augmented Large Language Models for Temporal Knowledge Graph Question Answering.” EMNLP, 2024.<br>[3] Wang, Y., et al. “Chain-of-History Reasoning for Temporal Knowledge Graph Forecasting.” ACL Findings, 2024. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.14382">arXiv:2402.14382</a>.<br>[4] Li, X., et al. “Chain of History: Learning and Forecasting with LLMs for Temporal Knowledge Graph Completion.” <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2401.06072">arXiv:2401.06072</a>, 2024.<br>[5] Chen, H., et al. “Integrate Temporal Graph Learning into LLM-based Temporal Knowledge Graph Model.” <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2501.11911">arXiv:2501.11911</a>, 2025.<br>[6] Li, M., et al. “Two-stage Generative Question Answering on Temporal Knowledge Graphs.” ACL Findings, 2024. <a target="_blank" rel="noopener" href="https://aclanthology.org/2024.findings-acl.401">ACL Anthology</a><br>[7] Zhang, L., et al. “Large Language Model with Iteratively Prompt for Temporal Knowledge Graph Completion.” Neurocomputing, 2025.</p>
+<h1 id="感谢聆听，期待您的宝贵意见与指导！"><a href="#感谢聆听，期待您的宝贵意见与指导！" class="headerlink" title="感谢聆听，期待您的宝贵意见与指导！"></a>感谢聆听，期待您的宝贵意见与指导！</h1><!-- _class: cover_d -->
+<!-- _paginate: "" -->
+<!-- _footer: 明德厚学，求是创新 -->
+<!-- _header: ![](http://img.fcs.cloudns.ch/pics/20250909102020298.png) -->
+
+
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%A7%91%E7%A0%94%E5%AD%A6%E4%B9%A0/" class="category-chain-item">科研学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%A7%91%E7%A0%94/">#科研</a>
+      
+        <a href="/tags/NLP%EF%BC%8CKG/">#NLP，KG</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>基于大语言模型的时序知识图谱推理研究</div>
+      <div>https://alleyf.github.io/2025/09/02fbf66e902a.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>fcs</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年9月9日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年3月9日</div>
+        </div>
+      
+      <div class="license-meta-item">
+        <div>许可协议</div>
+        <div>
+          
+            
+            
+              <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+              <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                <i class="iconfont icon-by"></i>
+              </span>
+              </a>
+            
+          
+        </div>
+      </div>
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2025/09/d5495e3d8642.html" title="">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile"></span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/06/654aeb5639a3.html" title="20250622_后端学习清单">
+                        <span class="hidden-mobile">20250622_后端学习清单</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  <article id="comments" lazyload>
+    
+  <div id="SOHUCS" sid='https://alleyf.github.io/2025/09/02fbf66e902a.html'></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#SOHUCS', function() {
+      Fluid.utils.createScript("https://changyan.sohu.com/upload/changyan.js", function() {
+        window.changyan.api.config({"appid":"cywgJDzz0","appkey":"***REMOVED***"})
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+  </article>
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://github.com/Alleyf" target="_blank" rel="nofollow noopener"><span>Alleyf</span></a> <i class="iconfont icon-love"></i> <a href="https://home-three-red.vercel.app/" target="_blank" rel="nofollow noopener"><span>Homepage</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+    <!-- 备案信息 ICP for China -->
+    <div class="beian">
+  <span>
+    <a href="http://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">
+      陕ICP备2022010038号
+    </a>
+  </span>
+  
+    
+      <span>
+        <a
+          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=2022010038"
+          rel="nofollow noopener"
+          class="beian-police"
+          target="_blank"
+        >
+          
+            <span style="visibility: hidden; width: 0">|</span>
+            <img src="http://img.fcs.cloudns.ch/pics/202311161820757.png" srcset="/img/loading.gif" lazyload alt="police-icon"/>
+          
+          <span>陕公网安备2022010038号</span>
+        </a>
+      </span>
+    
+  
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      collapseDepth   : CONFIG.toc.collapseDepth || 0,
+      scrollSmooth    : true,
+      headingsOffset  : -boardTop
+    });
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.1/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<!-- hexo injector body_end start --><script src="/assets/mmedia/mmedia-loader.js"></script><!-- hexo injector body_end end --><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"https://npm.elemecdn.com/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json"},"display":{"position":"right","width":200,"height":350,"hOffset":-15,"vOffset":-15},"mobile":{"show":true},"react":{"opacity":0.7},"dialog":{"enable":true,"hitokoto":true},"log":false});</script></body>
+</html>
