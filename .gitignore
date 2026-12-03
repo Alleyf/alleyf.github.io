@@ -12,6 +12,7 @@ themes/
 .obsidian/plugins/obsidian-publisher/data.json
 .obsidian/plugins/obsidian-local-rest-api/data.json
 .obsidian/plugins/obsidian42-brat/data.json
+.obsidian/plugins/khoj/data.json
 
 # .obsidian/plugins/home-tab/data.json
 # .obsidian/workspace.json

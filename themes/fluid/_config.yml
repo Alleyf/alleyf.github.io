@@ -775,7 +775,7 @@ disqus:
 # See: https://github.com/gitalk/gitalk#options
 gitalk:
   clientID: "636f2864e051a199b91c"
-  clientSecret: "***REMOVED***"
+  clientSecret: ""
   repo: "Gitalk"
   owner: "Alleyf"
   admin: ["Alleyf"]
@@ -835,7 +835,7 @@ waline:
 # http://changyan.kuaizhan.com
 changyan:
   appid: "cywgJDzz0"
-  appkey: "***REMOVED***"
+  appkey: ""
 
 # 来必力 Livere
 # 基于第三方的服务
