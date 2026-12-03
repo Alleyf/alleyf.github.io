@@ -30,7 +30,7 @@
         "weixin": {
           "success": true,
           "postId": "100000410",
-          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000410&***REMOVED***&lang=zh_CN",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000410&token=REMOVED&lang=zh_CN",
           "message": "草稿已保存，请在微信公众号后台手动发布",
           "timestamp": 1767804426188
         }
@@ -49,7 +49,7 @@
         "weixin": {
           "success": true,
           "postId": "100000409",
-          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000409&***REMOVED***&lang=zh_CN",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000409&token=REMOVED&lang=zh_CN",
           "message": "草稿已保存，请在微信公众号后台手动发布",
           "timestamp": 1767804384072
         }
@@ -68,7 +68,7 @@
         "weixin": {
           "success": true,
           "postId": "100000400",
-          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000400&***REMOVED***&lang=zh_CN",
+          "draftLink": "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=77&appmsgid=100000400&token=REMOVED&lang=zh_CN",
           "message": "草稿已保存，请在微信公众号后台手动发布",
           "timestamp": 1767789316176
         }

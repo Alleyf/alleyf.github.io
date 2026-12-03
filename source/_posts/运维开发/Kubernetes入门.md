@@ -734,7 +734,7 @@ kubeadm join 192.68.19.100:6443 --token <master控制台的token>
  --discovery-token-ca-cert-hash <master控制台的hash>
 
 
-kubeadm join 192.68.19.100:6443 --token ***REMOVED***  --discovery-token-ca-cert-hash sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+kubeadm join 192.68.19.100:6443 --token YOUR_KUBEADM_TOKEN  --discovery-token-ca-cert-hash sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
 #如果初始化的token不小心清空了 ，可以通过如下命令获取或者里新申请

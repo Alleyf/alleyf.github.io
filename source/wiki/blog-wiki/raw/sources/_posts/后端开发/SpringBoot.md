@@ -4105,14 +4105,14 @@ public class Main {
 可以看到最后得到的 JWT 令牌就长这样：
 
 ```
-***REMOVED***
+<JWT_TOKEN>
 ```
 
 我们可以使用 Base64 将其还原为原本的样子：
 
 ```java
 public static void main(String[] args) {
-        String jwtToken = "***REMOVED***";
+        String jwtToken = "<JWT_TOKEN>";
         String[] split = jwtToken.split("\\.");
         for (int i = 0; i < split.length - 1; i++) {
             String s = split[i];
@@ -4148,7 +4148,7 @@ public static void main(String[] args) {
 SpringSecurity 中并没有为我们提供预设的 JWT 校验模块（只有 OAuth2 模块才有，但是知识太超前了，我们暂时不讲解）这里我们只能手动进行整合，JWT 可以存放在 Cookie 或是请求头中，不过不管哪种方式，我们都可以通过 Request 获取到对应的 JWT 令牌，这里我们使用比较常见的请求头携带 JWT 的方案，客户端发起的请求中会携带这样的的特殊请求头：
 
 ```
-Authorization: Bearer ***REMOVED***
+Authorization: Bearer <JWT_TOKEN>
 ```
 
 这里的 Authorization 请求头就是携带 JWT 的专用属性，值的格式为"Bearer Token"，前面的 Bearer 代表身份验证方式，默认情况下有两种：
@@ -4679,7 +4679,7 @@ hutool-jwt：高度封装的jwt包
     }
     @Test  
     public void parseToken() {
-        String token = "***REMOVED***";  
+        String token = "<JWT_TOKEN>";  
         if (JWTUtil.verify(token, secret.getBytes())) {  
             cn.hutool.jwt.JWT jwt = JWTUtil.parseToken(token);  
             System.out.println(jwt.getHeaders());  
@@ -4711,7 +4711,7 @@ hutool-jwt：高度封装的jwt包
     }
     @Test
     public void parseJwtToken() {
-        String token = "***REMOVED***";
+        String token = "<JWT_TOKEN>";
         // 解析JWT令牌
         JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(secret)).build();
         DecodedJWT decodedJWT = jwtVerifier.verify(token);
